@@ -100,3 +100,15 @@ main{max-width:none;padding:40px max(56px,calc((100vw - 1240px)/2)) 80px}
 .claim .cta{max-width:320px}
 .claim .more{margin-top:16px}
 @media (min-width:960px){.blurb{font-size:19px;margin-bottom:22px}.claim{padding:30px}}
+.auth{max-width:420px}
+.form{display:grid;gap:8px;margin-top:22px}
+.form label{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ball);margin-top:10px}
+.form input{background:var(--ink);color:var(--on-ball);border:0;border-radius:12px;padding:0 16px;height:52px;font:inherit;font-size:17px;width:100%}
+.form .cta{border:0;cursor:pointer;width:100%;font-family:var(--font-display)}
+.form .cta:disabled,.pillbtn:disabled{opacity:.6}
+.textlink{background:none;border:0;padding:0;min-height:44px;color:var(--muted);font:inherit;font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:4px;cursor:pointer;text-align:left}
+.sso{display:grid;gap:10px;margin-top:14px;padding-top:20px;border-top:1px solid var(--chalk)}
+.pillbtn{background:none;color:var(--ink);border:1.5px solid var(--chalk);border-radius:999px;min-height:50px;font:inherit;font-weight:600;font-size:15px;cursor:pointer}
+.formnote{font-size:14px;color:var(--ink);margin-top:10px}
+@media (max-width:959px){.nav .wide{display:none}}
+@media (max-width:400px){.nav{gap:9px}.nav a{font-size:11px;letter-spacing:.05em}}
