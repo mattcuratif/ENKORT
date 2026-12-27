@@ -20,7 +20,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <div className="tram" aria-hidden="true" />
           {children}
           <div className="signoff" aria-hidden="true"><div className="so-mark">ENKORT</div><div className="so-tag">Play, more.</div></div>
-          <p className="foot">Melbourne trial. Prices come from each venue's public pages and can change. Enkort is not yet taking bookings: each venue links to its own booking page.</p>
+          <p className="foot">Melbourne trial. Prices come from each venue's public pages and can change. Booking on Enkort opens soon.</p>
         </main>
       </body>
     </html>

@@ -34,11 +34,7 @@ export default async function Venue({ params }: { params: Promise<{ id: string }
         <div className="kv" key={e.name}><span>{e.name}</span><strong>{money(e.price)}</strong></div>
       ))}
       <div className="kv"><span>Suburb</span><span>{v.suburb}</span></div>
-      {v.bookingUrl ? (
-        <a className="cta" href={v.bookingUrl} target="_blank" rel="noopener">Book at the venue</a>
-      ) : (
-        <p className="lede" style={{ marginTop: 20 }}>We are still adding this venue's booking link.</p>
-      )}
+      <p className="lede" style={{ marginTop: 20 }}>Booking on Enkort opens soon. You will book and pay here, in one tap.</p>
       <div className="sec eyebrow">Run this venue?</div>
       <p className="lede" style={{ marginTop: 10 }}>Venues will be able to claim their page to set prices, hours and offers. Claiming opens soon.</p>
     </>
