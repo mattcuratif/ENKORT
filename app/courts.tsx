@@ -22,6 +22,7 @@ export default function Courts({ priced, listed, mapKey, exact, children }: { pr
   const [here, setHere] = useState<{ lat: number; lng: number; label: string } | null>(null);
   const [typed, setTyped] = useState("");
   const [miss, setMiss] = useState(false);
+  const [finding, setFinding] = useState(false);
   const [state, setState] = useState<"idle" | "asking" | "denied" | "unsupported">("idle");
 
   const locate = () => {
@@ -39,13 +40,28 @@ export default function Courts({ priced, listed, mapKey, exact, children }: { pr
     navigator.permissions?.query({ name: "geolocation" }).then((s) => { if (s.state === "granted") locate(); }).catch(() => {});
   }, []);
 
-  // Typed suburb: matched on this device against a built-in list, so nothing is sent anywhere.
-  const pick = (value: string) => {
-    const q = value.trim().toLowerCase();
-    if (!q) return;
-    const hit = SUBURBS.find((x) => x[0].toLowerCase() === q) || SUBURBS.find((x) => x[0].toLowerCase().startsWith(q));
+  const suburb = (value: string) => {
+    const hit = SUBURBS.find((x) => x[0].toLowerCase() === value.trim().toLowerCase());
     if (hit) { setHere({ lat: hit[1], lng: hit[2], label: hit[0] }); setTyped(hit[0]); setMiss(false); setState("idle"); }
-    else setMiss(true);
+    return !!hit;
+  };
+
+  // A suburb on the built-in list is matched on this device. Anything else (a street address, a postcode,
+  // a landmark) is looked up, with the suburb list as the fallback if the lookup is unavailable.
+  const pick = async (value: string) => {
+    const q = value.trim();
+    if (!q || finding || suburb(q)) return;
+    setFinding(true);
+    try {
+      const res = await fetch("/api/where", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ q }) });
+      if (res.ok) {
+        const at = await res.json();
+        setHere({ lat: at.lat, lng: at.lng, label: at.label }); setMiss(false); setState("idle");
+        return;
+      }
+    } catch { /* fall through to the suburb list */ } finally { setFinding(false); }
+    const near = SUBURBS.find((x) => x[0].toLowerCase().startsWith(q.toLowerCase()));
+    if (near) suburb(near[0]); else setMiss(true);
   };
 
   const order = (xs: Court[]) =>
@@ -68,9 +84,9 @@ export default function Courts({ priced, listed, mapKey, exact, children }: { pr
       <form className="where" onSubmit={(e) => { e.preventDefault(); pick(typed); }}>
         <label htmlFor="suburb">Where are you?</label>
         <div className="wherebox">
-          <input id="suburb" list="suburbs" value={typed} placeholder="Type your suburb" autoComplete="off" enterKeyHint="search"
-            onChange={(e) => { setTyped(e.target.value); setMiss(false); if (SUBURBS.some((x) => x[0] === e.target.value)) pick(e.target.value); }} />
-          <button type="submit">Go</button>
+          <input id="suburb" list="suburbs" value={typed} placeholder="Your address or suburb" autoComplete="street-address" enterKeyHint="search"
+            onChange={(e) => { setTyped(e.target.value); setMiss(false); if (SUBURBS.some((x) => x[0] === e.target.value)) suburb(e.target.value); }} />
+          <button type="submit" disabled={finding}>{finding ? "…" : "Go"}</button>
         </div>
         <datalist id="suburbs">{SUBURBS.map((x) => <option key={x[0]} value={x[0]} />)}</datalist>
       </form>
@@ -78,9 +94,9 @@ export default function Courts({ priced, listed, mapKey, exact, children }: { pr
         {state === "asking" ? "Finding you…" : "or use my location"}
       </button>
       <div role="status">
-        {miss && <p className="note">We don't know that suburb yet. Try one nearby.</p>}
-        {state === "denied" && <p className="note">Location is off for this site, so type your suburb above.</p>}
-        {state === "unsupported" && <p className="note">This browser can't share your location, so type your suburb above.</p>}
+        {miss && <p className="note">We couldn't find that. Try your street address with the suburb.</p>}
+        {state === "denied" && <p className="note">Location is off for this site, so type your address above.</p>}
+        {state === "unsupported" && <p className="note">This browser can't share your location, so type your address above.</p>}
         {here && <p className="note">Nearest to {here.label} first. {exact ? "Distances are in a straight line." : "Distances run between suburb centres."}</p>}
         {mapDown && <p className="note">The map can't load right now, so here is the list.</p>}
       </div>
