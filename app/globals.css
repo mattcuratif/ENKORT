@@ -135,3 +135,8 @@ form>.cta{width:100%;max-width:320px;border:0;cursor:pointer}
 .formnote{font-size:14px;color:var(--ink);margin-top:10px}
 @media (max-width:959px){.nav .wide{display:none}}
 @media (max-width:400px){.nav{gap:9px}.nav a{font-size:11px;letter-spacing:.05em}}
+.book{margin:0 0 22px}
+.book .eyebrow{margin-bottom:4px}
+.book .note{margin-top:14px}
+.book .cta{margin-top:22px}
+.book .textlink{display:block;margin-top:6px}

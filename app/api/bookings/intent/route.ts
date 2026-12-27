@@ -1,36 +1,71 @@
+import { db, playerFrom } from "@/lib/db";
 import { fail, feeBps, stripe } from "@/lib/stripe";
 import { accountIdFor, findVenue, transfersStatus } from "@/lib/venue-accounts";
+import { melbourneInstant, sayWhen, startProblem } from "@/lib/when";
 
-// Starts payment for one hour of court at a venue. Every amount is worked out here from ENKORT's own venue data, in cents.
-// Destination charge: the player pays ENKORT, ENKORT keeps its fee, Stripe forwards the rest to the venue.
+// Starts a booking: one hour of court at a venue, at the time the player asked for.
+// Every amount is worked out here from ENKORT's own venue data, in cents. Nothing about price comes from the browser.
+// The booking is saved as pending first, then the payment is created against it, so a payment can never exist without its booking.
 export async function POST(request: Request) {
   const body = await request.json().catch(() => null);
   const venue = findVenue(body?.venueId);
   if (!venue) return fail("Unknown venue");
   if (!venue.price) return fail("This venue has no published price");
-  const attempt = typeof body?.attempt === "string" && /^[0-9a-f-]{36}$/.test(body.attempt) ? body.attempt : null;
+  const attempt = typeof body?.attempt === "string" && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(body.attempt) ? body.attempt : null;
   if (!attempt) return fail("Missing booking attempt id");
+  const start = melbourneInstant(body?.date, body?.time);
+  if (!start) return fail("Pick a date and a start time");
+  const problem = startProblem(start, new Date());
+  if (problem) return fail(problem);
+  const end = new Date(start.getTime() + 60 * 60_000);
+
   try {
-    const accountId = await accountIdFor(venue.id);
-    if (!accountId) return fail("This venue is not taking bookings on Enkort yet", 409);
-    if ((await transfersStatus(accountId)) !== "active") return fail("This venue has not finished its payment setup", 409);
+    const player = await playerFrom(request);
+    if (!player) return fail("Sign in to book", 401);
+
     const amount = Math.round(venue.price * 100);
     const fee = Math.round((amount * feeBps()) / 10000);
+
+    // A venue that has finished Stripe onboarding is paid its share straight away (destination charge).
+    // Any other venue: ENKORT takes the payment, places the booking with the venue, and pays the venue itself.
+    const accountId = await accountIdFor(venue.id);
+    const direct = accountId !== null && (await transfersStatus(accountId)) === "active";
+
+    // Players made before the trigger existed have no profile row; a booking needs one.
+    const profile = await db().from("players").upsert({ id: player.id }, { onConflict: "id", ignoreDuplicates: true });
+    if (profile.error) throw new Error(profile.error.message);
+
+    const saved = await db()
+      .from("bookings")
+      .upsert(
+        { player_id: player.id, venue_id: venue.id, starts_at: start.toISOString(), ends_at: end.toISOString(), court_cents: amount, addons_cents: 0, amount_cents: amount, fee_cents: fee, attempt_id: attempt },
+        { onConflict: "attempt_id", ignoreDuplicates: true },
+      );
+    if (saved.error) throw new Error(saved.error.message);
+    const row = await db().from("bookings").select("id, player_id, venue_id, starts_at, status").eq("attempt_id", attempt).single();
+    if (row.error) throw new Error(row.error.message);
+    // The attempt id is made in the browser. If it already belongs to someone else's booking, or a different one, refuse it.
+    if (row.data.player_id !== player.id || row.data.venue_id !== venue.id || new Date(row.data.starts_at).getTime() !== start.getTime()) return fail("Start the booking again", 409);
+    if (row.data.status !== "pending") return fail("This booking has already been paid for", 409);
+
     const intent = await stripe().paymentIntents.create(
       {
         amount,
         currency: "aud",
         automatic_payment_methods: { enabled: true },
-        application_fee_amount: fee,
-        transfer_data: { destination: accountId },
-        description: `Court, one hour: ${venue.name}`,
-        metadata: { enkort_venue: venue.id, enkort_attempt: attempt },
+        ...(direct ? { application_fee_amount: fee, transfer_data: { destination: accountId } } : {}),
+        ...(player.email ? { receipt_email: player.email } : {}),
+        description: `Court, one hour: ${venue.name}, ${sayWhen(start)}`,
+        metadata: { enkort_venue: venue.id, enkort_attempt: attempt, enkort_booking: row.data.id, enkort_paid_to: direct ? "venue" : "enkort" },
       },
-      { idempotencyKey: `enkort-booking-${venue.id}-${attempt}` },
+      { idempotencyKey: `enkort-booking-${attempt}` },
     );
-    return Response.json({ clientSecret: intent.client_secret, venue: venue.name, amount, fee, toVenue: amount - fee });
+    const linked = await db().from("bookings").update({ stripe_payment_intent_id: intent.id }).eq("id", row.data.id);
+    if (linked.error) throw new Error(linked.error.message);
+
+    return Response.json({ clientSecret: intent.client_secret, venue: venue.name, when: sayWhen(start), amount, fee, toVenue: amount - fee, direct });
   } catch (e) {
     console.error("booking-intent", e);
-    return fail("Could not start the payment. Try again shortly.", 502);
+    return fail("Could not start the booking. Try again shortly.", 502);
   }
 }

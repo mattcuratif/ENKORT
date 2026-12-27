@@ -1,0 +1,38 @@
+import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+
+// Server-only Supabase client. It uses the secret key, which bypasses row level security, so it must never reach the browser.
+let admin: SupabaseClient | null = null;
+
+export function db(): SupabaseClient {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const key = process.env.SUPABASE_SECRET_KEY;
+  if (!url || !key) throw new Error("Supabase is not configured");
+  admin ??= createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } });
+  return admin;
+}
+
+// The signed-in player behind a request. The browser sends its Supabase access token; Supabase checks it, nothing here trusts it unchecked.
+export async function playerFrom(request: Request): Promise<{ id: string; email: string | null } | null> {
+  const header = request.headers.get("authorization") ?? "";
+  const token = header.startsWith("Bearer ") ? header.slice(7).trim() : "";
+  if (!token) return null;
+  const { data, error } = await db().auth.getUser(token);
+  if (error || !data.user) return null;
+  return { id: data.user.id, email: data.user.email ?? null };
+}
+
+export type BookingStatus = "pending" | "paid" | "cancelled" | "refunded" | "failed";
+
+// Mirrors a Stripe payment onto its booking. Safe to run more than once.
+// A paid or refunded booking is never moved back to pending or failed by a late or repeated event.
+export async function markBooking(paymentIntentId: string, status: BookingStatus): Promise<void> {
+  const allowedFrom: Record<BookingStatus, BookingStatus[]> = {
+    pending: [],
+    paid: ["pending", "failed"],
+    failed: ["pending"],
+    refunded: ["paid"],
+    cancelled: ["pending", "failed"],
+  };
+  const { error } = await db().from("bookings").update({ status }).eq("stripe_payment_intent_id", paymentIntentId).in("status", allowedFrom[status]);
+  if (error) throw new Error(error.message);
+}

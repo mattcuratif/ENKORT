@@ -5,7 +5,15 @@ import { supabase } from "@/lib/supabase";
 
 type Booking = { id: string; starts_at: string; status: string; amount_cents: number; venues: { name: string } | null };
 
-const when = (iso: string) => new Date(iso).toLocaleString("en-AU", { weekday: "short", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
+const STATUS: Record<string, string> = {
+  pending: "Not paid",
+  paid: "Paid, confirming with the venue",
+  failed: "Payment failed",
+  refunded: "Refunded",
+  cancelled: "Cancelled",
+};
+
+const when = (iso: string) => new Date(iso).toLocaleString("en-AU", { timeZone: "Australia/Melbourne", weekday: "short", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
 
 export default function Account() {
   const db = supabase();
@@ -69,7 +77,7 @@ export default function Account() {
           bookings.map((b) => (
             <div className="kv" key={b.id}>
               <span>{b.venues?.name ?? "Court"}, {when(b.starts_at)}</span>
-              <span>{"A$" + (b.amount_cents / 100).toFixed(2)} · {b.status}</span>
+              <span>{"A$" + (b.amount_cents / 100).toFixed(2)} · {STATUS[b.status] ?? b.status}</span>
             </div>
           ))
         )}

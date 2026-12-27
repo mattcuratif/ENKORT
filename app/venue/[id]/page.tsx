@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import venues from "@/data/venues.json";
+import Book from "./book";
 
 const money = (n: number) => "A$" + (n % 1 ? n.toFixed(2) : n);
 const find = (id: string) => venues.find((v) => v.id === id);
@@ -28,7 +29,7 @@ export default async function Venue({ params }: { params: Promise<{ id: string }
       <div className="eyebrow brass" style={{ marginTop: 22 }}>{v.area || v.suburb}</div>
       <h1 className="title">{v.name}</h1>
       {v.blurb && <p className="lede blurb">{v.blurb}</p>}
-      <p className="lede vnote">Booking on Enkort opens soon. You will book and pay here, in one tap.</p>
+      {v.price ? <Book venueId={v.id} price={v.price} /> : <p className="lede vnote">This venue does not publish a price, so it cannot be booked on Enkort yet.</p>}
       </div>
       <div className="results">
       {v.price && (

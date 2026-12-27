@@ -1,0 +1,131 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { loadStripe, type Stripe } from "@stripe/stripe-js";
+import { Elements, PaymentElement, useElements, useStripe } from "@stripe/react-stripe-js";
+import { supabase } from "@/lib/supabase";
+import { DAYS_AHEAD, FIRST_START, LAST_START, ZONE, melbourneDate } from "@/lib/when";
+
+const money = (cents: number) => "A$" + (cents / 100).toFixed(2);
+type Quote = { clientSecret: string; venue: string; when: string; amount: number };
+type Day = { value: string; label: string };
+
+const TIMES = Array.from({ length: (LAST_START - FIRST_START) / 30 + 1 }, (_, i) => {
+  const m = FIRST_START + i * 30;
+  const h = Math.floor(m / 60);
+  const value = `${String(h).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
+  return { value, label: `${h % 12 || 12}:${String(m % 60).padStart(2, "0")} ${h < 12 ? "am" : "pm"}` };
+});
+
+function Pay({ quote, onBack }: { quote: Quote; onBack: () => void }) {
+  const stripe = useStripe();
+  const elements = useElements();
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+
+  async function pay(e: React.FormEvent) {
+    e.preventDefault();
+    if (!stripe || !elements) return;
+    setBusy(true);
+    setError("");
+    const { error } = await stripe.confirmPayment({ elements, confirmParams: { return_url: `${window.location.origin}/book/done` } });
+    if (error) {
+      setError(error.message || "The payment did not go through.");
+      setBusy(false);
+    }
+  }
+
+  return (
+    <form onSubmit={pay}>
+      <div className="stripebox"><PaymentElement /></div>
+      <button className="cta" type="submit" disabled={!stripe || busy}>{busy ? "Paying…" : `Pay ${money(quote.amount)}`}</button>
+      <button type="button" className="textlink" disabled={busy} onClick={onBack}>Change the time</button>
+      <div role="status">{error && <p className="formnote">{error}</p>}</div>
+    </form>
+  );
+}
+
+export default function Book({ venueId, price }: { venueId: string; price: number }) {
+  const db = supabase();
+  const key = process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY;
+  const [days, setDays] = useState<Day[]>([]);
+  const [date, setDate] = useState("");
+  const [time, setTime] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const [quote, setQuote] = useState<Quote | null>(null);
+  const [stripe, setStripe] = useState<Promise<Stripe | null> | null>(null);
+
+  // The list of days depends on today's date, so it is built in the browser after the page loads, not when the page is built.
+  useEffect(() => {
+    const now = Date.now();
+    const label = new Intl.DateTimeFormat("en-AU", { timeZone: ZONE, weekday: "short", day: "numeric", month: "short" });
+    const list = Array.from({ length: DAYS_AHEAD }, (_, i) => {
+      const at = new Date(now + i * 86_400_000);
+      return { value: melbourneDate(at), label: i === 0 ? "Today" : i === 1 ? "Tomorrow" : label.format(at) };
+    });
+    // A day is 23 or 25 hours long when the clocks change, so drop any date that comes up twice.
+    const unique = list.filter((d, i) => list.findIndex((x) => x.value === d.value) === i);
+    setDays(unique);
+    setDate(unique[0].value);
+  }, []);
+
+  // Booking only shows where sandbox payments and sign in are both switched on.
+  if (!db || !key || !key.startsWith("pk_test_")) return <p className="lede vnote">Booking on Enkort opens soon. You will book and pay here, in one tap.</p>;
+
+  async function start(e: React.FormEvent) {
+    e.preventDefault();
+    if (!db || !key) return;
+    setBusy(true);
+    setError("");
+    try {
+      const { data } = await db.auth.getSession();
+      const token = data.session?.access_token;
+      if (!token) return location.assign(`/login?next=${encodeURIComponent(location.pathname)}`);
+      const res = await fetch("/api/bookings/intent", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
+        body: JSON.stringify({ venueId, date, time, attempt: crypto.randomUUID() }),
+      });
+      const body = await res.json();
+      if (res.status === 401) return location.assign(`/login?next=${encodeURIComponent(location.pathname)}`);
+      if (!res.ok) throw new Error(body.error);
+      setStripe(loadStripe(key));
+      setQuote(body as Quote);
+    } catch (err) {
+      setError(err instanceof Error && err.message ? err.message : "Something went wrong. Try again.");
+    }
+    setBusy(false);
+  }
+
+  if (quote && stripe) {
+    return (
+      <div className="panel book">
+        <div className="eyebrow brass">Sandbox · test cards only</div>
+        <div className="kv"><span>{quote.venue}, court, one hour</span><strong>{money(quote.amount)}</strong></div>
+        <div className="kv"><span>When</span><span>{quote.when}</span></div>
+        <Elements stripe={stripe} options={{ clientSecret: quote.clientSecret, appearance: { theme: "flat", variables: { colorPrimary: "#0F3D2E", colorText: "#0A2C21", colorBackground: "#F4F0E6", borderRadius: "12px" } } }}>
+          <Pay quote={quote} onBack={() => setQuote(null)} />
+        </Elements>
+      </div>
+    );
+  }
+
+  return (
+    <form className="panel book" onSubmit={start}>
+      <div className="eyebrow brass">Sandbox · test cards only</div>
+      <label htmlFor="day">Day</label>
+      <select id="day" required value={date} onChange={(e) => setDate(e.target.value)}>
+        {days.map((d) => <option key={d.value} value={d.value}>{d.label}</option>)}
+      </select>
+      <label htmlFor="time">Start time, one hour</label>
+      <select id="time" required value={time} onChange={(e) => setTime(e.target.value)}>
+        <option value="" disabled>Pick a time</option>
+        {TIMES.map((t) => <option key={t.value} value={t.value}>{t.label}</option>)}
+      </select>
+      <button className="cta" type="submit" disabled={busy || days.length === 0}>{busy ? "One moment…" : `Book for ${money(Math.round(price * 100))}`}</button>
+      <p className="note">You are asking for this time. Enkort confirms the court with the venue, and refunds you in full if the venue cannot take it.</p>
+      <div role="status">{error && <p className="formnote">{error}</p>}</div>
+    </form>
+  );
+}
