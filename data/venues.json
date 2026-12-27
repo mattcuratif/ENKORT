@@ -41,8 +41,8 @@
   "suburb": "Melbourne",
   "area": "Queens Road",
   "price": 45,
-  "priceNote": "peak; A$34 off-peak",
-  "info": null,
+  "priceNote": "peak hours",
+  "info": "A$34 an hour off-peak",
   "extras": [
    {
     "name": "Racquet hire, each",
@@ -668,8 +668,8 @@
   "suburb": "Bulleen",
   "area": null,
   "price": 20,
-  "priceNote": "clay court; hard court A$26, lights extra",
-  "info": "public court hire",
+  "priceNote": "a clay court",
+  "info": "Hard court A$26 an hour · lights A$10 an hour",
   "extras": [],
   "bookingUrl": null,
   "lat": -37.7686,
