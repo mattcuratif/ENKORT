@@ -24,8 +24,15 @@ async function lookup(spots: Spot[], key: string): Promise<Pins> {
       const data = await res.json();
       // A refused key or missing billing fails every venue: throw so the failure is not cached.
       if (data.status === "REQUEST_DENIED" || data.status === "OVER_QUERY_LIMIT") throw new Error("Geocoding " + data.status);
-      const at = data.results?.[0]?.geometry?.location;
-      if (at && km(s.lat, s.lng, at.lat, at.lng) <= MAX_KM_FROM_SUBURB) pins[s.id] = { lat: at.lat, lng: at.lng };
+      const hit = data.results?.[0];
+      const at = hit?.geometry?.location;
+      // Google answers an unknown venue name with the suburb itself. Those are area results, not places, so they are refused.
+      const area = !hit || hit.geometry?.location_type === "APPROXIMATE" ||
+        (hit.types ?? []).some((t: string) => ["locality", "sublocality", "postal_code", "political", "route"].includes(t));
+      const far = at ? km(s.lat, s.lng, at.lat, at.lng) : null;
+      const ok = !!at && !area && far !== null && far <= MAX_KM_FROM_SUBURB;
+      if (ok) pins[s.id] = { lat: at.lat, lng: at.lng };
+      console.log(`venuePins ${ok ? "OK  " : "MISS"} ${s.id} | ${s.name}, ${s.suburb} | ${hit?.formatted_address ?? data.status} | ${hit?.geometry?.location_type ?? "-"} | ${(hit?.types ?? []).join(",")} | ${far === null ? "-" : far.toFixed(2) + " km"}${hit?.partial_match ? " | partial" : ""}`);
     }));
   }
   return pins;
