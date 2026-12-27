@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { loadStripe, type Stripe } from "@stripe/stripe-js";
 import { Elements, PaymentElement, useElements, useStripe } from "@stripe/react-stripe-js";
 import { supabase } from "@/lib/supabase";
-import { DAYS_AHEAD, FIRST_START, LAST_START, ZONE, melbourneDate } from "@/lib/when";
+import { DAYS_AHEAD, FIRST_START, LAST_START, ZONE, melbourneDate, melbourneMinutes } from "@/lib/when";
 
 const money = (cents: number) => "A$" + (cents / 100).toFixed(2);
 type Quote = { clientSecret: string; venue: string; when: string; amount: number };
@@ -14,7 +14,7 @@ const TIMES = Array.from({ length: (LAST_START - FIRST_START) / 30 + 1 }, (_, i)
   const m = FIRST_START + i * 30;
   const h = Math.floor(m / 60);
   const value = `${String(h).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
-  return { value, label: `${h % 12 || 12}:${String(m % 60).padStart(2, "0")} ${h < 12 ? "am" : "pm"}` };
+  return { value, minutes: m, label: `${h % 12 || 12}:${String(m % 60).padStart(2, "0")} ${h < 12 ? "am" : "pm"}` };
 });
 
 function Pay({ quote, onBack }: { quote: Quote; onBack: () => void }) {
@@ -49,6 +49,8 @@ export default function Book({ venueId, price }: { venueId: string; price: numbe
   const db = supabase();
   const key = process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY;
   const [days, setDays] = useState<Day[]>([]);
+  // Today's date in Melbourne and the earliest start still open today (an hour from now), so times already gone are not offered.
+  const [today, setToday] = useState({ date: "", earliest: 0 });
   const [date, setDate] = useState("");
   const [time, setTime] = useState("");
   const [busy, setBusy] = useState(false);
@@ -65,7 +67,10 @@ export default function Book({ venueId, price }: { venueId: string; price: numbe
       return { value: melbourneDate(at), label: i === 0 ? "Today" : i === 1 ? "Tomorrow" : label.format(at) };
     });
     // A day is 23 or 25 hours long when the clocks change, so drop any date that comes up twice.
-    const unique = list.filter((d, i) => list.findIndex((x) => x.value === d.value) === i);
+    const earliest = melbourneMinutes(new Date(now)) + 60;
+    setToday({ date: melbourneDate(new Date(now)), earliest });
+    // Once the last start of the day is less than an hour away, today is no longer offered.
+    const unique = list.filter((d, i) => list.findIndex((x) => x.value === d.value) === i).filter((d, i) => i > 0 || earliest <= LAST_START);
     setDays(unique);
     // A player sent off to sign in comes back to the day and time they had picked.
     let kept: { venueId?: string; date?: string; time?: string } = {};
@@ -75,7 +80,8 @@ export default function Book({ venueId, price }: { venueId: string; price: numbe
     } catch {}
     const mine = kept.venueId === venueId;
     setDate(mine && unique.some((d) => d.value === kept.date) ? kept.date! : unique[0].value);
-    if (mine && TIMES.some((t) => t.value === kept.time)) setTime(kept.time!);
+    const keptDay = mine && unique.some((d) => d.value === kept.date) ? kept.date! : unique[0].value;
+    if (mine && TIMES.some((t) => t.value === kept.time && (keptDay !== melbourneDate(new Date(now)) || t.minutes >= earliest))) setTime(kept.time!);
   }, [venueId]);
 
   // Booking only shows where sandbox payments and sign in are both switched on.
@@ -126,17 +132,19 @@ export default function Book({ venueId, price }: { venueId: string; price: numbe
     );
   }
 
+  const open = TIMES.filter((t) => date !== today.date || t.minutes >= today.earliest);
+
   return (
     <form className="panel book" onSubmit={start}>
       <div className="eyebrow brass">Sandbox · test cards only</div>
       <label htmlFor="day">Day</label>
-      <select id="day" required value={date} onChange={(e) => setDate(e.target.value)}>
+      <select id="day" required value={date} onChange={(e) => { setDate(e.target.value); if (e.target.value === today.date && TIMES.some((t) => t.value === time && t.minutes < today.earliest)) setTime(""); }}>
         {days.map((d) => <option key={d.value} value={d.value}>{d.label}</option>)}
       </select>
       <label htmlFor="time">Start time, one hour</label>
       <select id="time" required value={time} onChange={(e) => setTime(e.target.value)}>
         <option value="" disabled>Pick a time</option>
-        {TIMES.map((t) => <option key={t.value} value={t.value}>{t.label}</option>)}
+        {open.map((t) => <option key={t.value} value={t.value}>{t.label}</option>)}
       </select>
       <button className="cta" type="submit" disabled={busy || days.length === 0}>{busy ? "One moment…" : `Book for ${money(Math.round(price * 100))}`}</button>
       <p className="note">You are asking for this time. Enkort confirms the court with the venue, and refunds you in full if the venue cannot take it.</p>

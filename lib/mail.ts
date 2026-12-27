@@ -20,7 +20,7 @@ export async function sendBookingPaid(to: string, booking: PaidBooking): Promise
   const ref = booking.id.slice(0, 8).toUpperCase();
   const note = "Enkort now confirms the court with the venue. If the venue cannot take this time, you are refunded in full.";
   const text = [
-    "Get on court.",
+    "CONGRATULATIONS. You're ENKORT.",
     "",
     `${booking.venue}, court, one hour`,
     when,
@@ -32,27 +32,33 @@ export async function sendBookingPaid(to: string, booking: PaidBooking): Promise
     `Your bookings: ${SITE}/account`,
     "",
     "ENKORT",
+    "Get on court.",
     "Play, more.",
   ].join("\n");
-  const row = (k: string, v: string) => `<tr><td style="padding:10px 0;border-bottom:1px solid #D9D2C0;color:#5B6B63;font-size:14px">${k}</td><td style="padding:10px 0;border-bottom:1px solid #D9D2C0;text-align:right;font-size:16px;font-weight:600">${esc(v)}</td></tr>`;
-  const html = `<div style="background:#F4F0E6;padding:32px 16px;font-family:Helvetica,Arial,sans-serif;color:#0A2C21">
-<div style="max-width:520px;margin:0 auto">
-<div style="font-size:22px;font-weight:800;letter-spacing:.18em">ENKORT</div>
-<div style="font-size:11px;letter-spacing:.14em;color:#9A7B3F;margin-top:4px">GET ON COURT.</div>
-<div style="border-top:1px solid #C9A96A;border-bottom:1px solid #C9A96A;height:3px;margin:18px 0 26px"></div>
-<div style="font-size:30px;font-weight:800;line-height:1.1">Paid.</div>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:20px;border-collapse:collapse">
-${row("Venue", booking.venue)}${row("When", when)}${row("Court, one hour", money(booking.amountCents))}${row("Booking reference", ref)}
+  const row = (k: string, v: string) => `<tr><td style="padding:12px 0;border-bottom:1px solid #2A5A47;color:#C9D6CC;font-size:13px;letter-spacing:.04em">${k}</td><td style="padding:12px 0;border-bottom:1px solid #2A5A47;text-align:right;font-size:16px;font-weight:700;color:#F4F0E6">${esc(v)}</td></tr>`;
+  const html = `<div style="margin:0;padding:32px 16px;background:#0A2C21;font-family:Arial,Helvetica,sans-serif">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;margin:0 auto;background:#0F3D2E;border-radius:16px">
+<tr><td style="padding:32px 32px 0">
+<div style="font-size:26px;font-weight:800;letter-spacing:1px;color:#F4F0E6">ENKORT</div>
+<div style="margin-top:6px;font-size:11px;font-weight:700;letter-spacing:2px;color:#C9A96A">GET ON COURT.</div>
+<div style="margin-top:16px;border-top:1px solid #C9A96A;border-bottom:1px solid #C9A96A;height:4px;font-size:0;line-height:0">&nbsp;</div>
+</td></tr>
+<tr><td style="padding:30px 32px 0">
+<div style="font-size:13px;font-weight:700;letter-spacing:4px;color:#C9A96A">CONGRATULATIONS.</div>
+<div style="margin-top:10px;font-size:38px;font-weight:800;line-height:1.05;color:#F4F0E6">You're ENKORT.</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:26px;border-collapse:collapse">
+${row("Venue", booking.venue)}${row("When", when)}${row("Court, one hour, paid", money(booking.amountCents))}${row("Booking reference", ref)}
 </table>
-<p style="font-size:15px;line-height:1.5;margin:24px 0">${note}</p>
+<p style="font-size:14px;line-height:1.5;margin:24px 0;color:#D9D5CB">${note}</p>
 <a href="${SITE}/account" style="display:inline-block;background:#C9A96A;color:#0A2C21;font-weight:800;text-decoration:none;border-radius:12px;padding:14px 22px">Your bookings</a>
-<div style="margin-top:36px;font-size:11px;letter-spacing:.14em;color:#9A7B3F">PLAY, MORE.</div>
-</div></div>`;
+</td></tr>
+<tr><td style="padding:30px 32px 30px;font-size:11px;font-weight:700;letter-spacing:2px;color:#C9A96A">PLAY, MORE.</td></tr>
+</table></div>`;
   try {
     const res = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ from: FROM, to: [to], subject: `Paid: ${booking.venue}, ${when}`, text, html }),
+      body: JSON.stringify({ from: FROM, to: [to], subject: `You're ENKORT: ${booking.venue}, ${when}`, text, html }),
     });
     if (!res.ok) console.error("booking-email", res.status, await res.text());
   } catch (e) {
