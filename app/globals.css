@@ -133,6 +133,9 @@ form>.cta{width:100%;max-width:320px;border:0;cursor:pointer}
 .sso{display:grid;gap:10px;margin-top:14px;padding-top:20px;border-top:1px solid var(--chalk)}
 .pillbtn{background:none;color:var(--ink);border:1.5px solid var(--chalk);border-radius:999px;min-height:50px;font:inherit;font-weight:600;font-size:15px;cursor:pointer}
 .formnote{font-size:14px;color:var(--ink);margin-top:10px}
+.newhere{display:grid;gap:10px;margin-top:14px;padding-top:20px;border-top:1px solid var(--chalk)}
+.newhere span{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ball)}
+.newhere .pillbtn{width:100%;max-width:320px;min-height:56px;font-family:var(--font-display);font-weight:800;font-size:18px;border-color:var(--ball);color:var(--ball)}
 @media (max-width:959px){.nav .wide{display:none}}
 @media (max-width:400px){.nav{gap:9px}.nav a{font-size:11px;letter-spacing:.05em}}
 .stripebox{background:var(--ink);color:var(--on-ball);border-radius:16px;padding:18px;margin-top:22px}

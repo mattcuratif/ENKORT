@@ -1,4 +1,5 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import { sendBookingPaid } from "./mail";
 
 // Server-only Supabase client. It uses the secret key, which bypasses row level security, so it must never reach the browser.
 let admin: SupabaseClient | null = null;
@@ -33,6 +34,23 @@ export async function markBooking(paymentIntentId: string, status: BookingStatus
     refunded: ["paid"],
     cancelled: ["pending", "failed"],
   };
-  const { error } = await db().from("bookings").update({ status }).eq("stripe_payment_intent_id", paymentIntentId).in("status", allowedFrom[status]);
+  const { data, error } = await db()
+    .from("bookings")
+    .update({ status })
+    .eq("stripe_payment_intent_id", paymentIntentId)
+    .in("status", allowedFrom[status])
+    .select("id, player_id, starts_at, amount_cents, venues(name)");
   if (error) throw new Error(error.message);
+  // The update only returns a row the first time a booking becomes paid, so the player is emailed once
+  // however many times Stripe or the browser reports the same payment.
+  const row = data?.[0];
+  if (status === "paid" && row?.player_id) {
+    try {
+      const { data: found } = await db().auth.admin.getUserById(row.player_id);
+      const venue = row.venues as unknown as { name: string } | null;
+      if (found.user?.email) await sendBookingPaid(found.user.email, { id: row.id, venue: venue?.name ?? "Court", startsAt: row.starts_at, amountCents: row.amount_cents });
+    } catch (e) {
+      console.error("booking-email", e);
+    }
+  }
 }
