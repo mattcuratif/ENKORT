@@ -22,10 +22,14 @@ export default async function Venue({ params }: { params: Promise<{ id: string }
   const v = find((await params).id);
   if (!v) notFound();
   return (
-    <>
+    <div className="venue">
+      <div className="side">
       <a className="back" href="/">Back to courts</a>
       <div className="eyebrow brass" style={{ marginTop: 22 }}>{v.area || v.suburb}</div>
       <h1 className="title">{v.name}</h1>
+      <p className="lede vnote">Booking on Enkort opens soon. You will book and pay here, in one tap.</p>
+      </div>
+      <div className="results">
       {v.price && (
         <div className="kv"><span>Court, one hour{v.priceNote ? `, ${v.priceNote}` : ""}</span><strong>{money(v.price)}</strong></div>
       )}
@@ -40,9 +44,9 @@ export default async function Venue({ params }: { params: Promise<{ id: string }
           <p className="lede" style={{ marginTop: 10 }}>{v.also.join(" · ")}. The venue does not publish prices for these.</p>
         </>
       )}
-      <p className="lede" style={{ marginTop: 20 }}>Booking on Enkort opens soon. You will book and pay here, in one tap.</p>
       <div className="sec eyebrow">Run this venue?</div>
       <p className="lede" style={{ marginTop: 10 }}>Venues will be able to claim their page to set prices, hours and offers. Claiming opens soon.</p>
-    </>
+      </div>
+    </div>
   );
 }

@@ -15,7 +15,7 @@ function km(aLat: number, aLng: number, bLat: number, bLng: number) {
   return 12742 * Math.asin(Math.sqrt(h));
 }
 
-export default function Courts({ priced, listed }: { priced: Court[]; listed: Court[] }) {
+export default function Courts({ priced, listed, children }: { priced: Court[]; listed: Court[]; children?: React.ReactNode }) {
   const [here, setHere] = useState<{ lat: number; lng: number; label: string } | null>(null);
   const [typed, setTyped] = useState("");
   const [miss, setMiss] = useState(false);
@@ -59,7 +59,9 @@ export default function Courts({ priced, listed }: { priced: Court[]; listed: Co
   );
 
   return (
-    <>
+    <div className="home">
+      <div className="side">
+      {children}
       <form className="where" onSubmit={(e) => { e.preventDefault(); pick(typed); }}>
         <label htmlFor="suburb">Where are you?</label>
         <div className="wherebox">
@@ -70,7 +72,7 @@ export default function Courts({ priced, listed }: { priced: Court[]; listed: Co
         <datalist id="suburbs">{SUBURBS.map((x) => <option key={x[0]} value={x[0]} />)}</datalist>
       </form>
       <button className="uselocation" onClick={locate} disabled={state === "asking"}>
-        {state === "asking" ? "Finding you…" : "or use my phone's location"}
+        {state === "asking" ? "Finding you…" : "or use my location"}
       </button>
       <div role="status">
         {miss && <p className="note">We don't know that suburb yet. Try one nearby.</p>}
@@ -78,9 +80,12 @@ export default function Courts({ priced, listed }: { priced: Court[]; listed: Co
         {state === "unsupported" && <p className="note">This browser can't share your location, so type your suburb above.</p>}
         {here && <p className="note">Nearest to {here.label} first. Distances run between suburb centres.</p>}
       </div>
-      <div className="list">{order(priced).map(row)}</div>
-      <div className="sec eyebrow">More venues, price not published</div>
-      <div className="list" style={{ marginTop: 12 }}>{order(listed).map(row)}</div>
-    </>
+      </div>
+      <div className="results">
+        <div className="list">{order(priced).map(row)}</div>
+        <div className="sec eyebrow">More venues, price not published</div>
+        <div className="list" style={{ marginTop: 12 }}>{order(listed).map(row)}</div>
+      </div>
+    </div>
   );
 }

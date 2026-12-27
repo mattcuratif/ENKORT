@@ -40,3 +40,26 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--ball);outline-o
 .so-tag{font-weight:600;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ball);margin-top:12px}
 .foot{font-size:13px;color:var(--muted);margin-top:26px}
 a:focus-visible{outline:3px solid var(--ball);outline-offset:3px;border-radius:6px}
+.vnote{margin:0 0 22px}
+@media (min-width:960px){
+main{max-width:none;padding:40px max(56px,calc((100vw - 1240px)/2)) 80px}
+.courtbg{width:560px;top:-150px;right:max(-120px,calc((100vw - 1500px)/2));opacity:.1}
+.brand{font-size:30px}
+.tram{margin:22px 0 64px}
+.home,.venue{display:grid;grid-template-columns:minmax(340px,400px) minmax(0,1fr);gap:80px;align-items:start}
+.side{position:sticky;top:40px}
+.hero{font-size:76px;margin:10px 0 18px}
+.title{font-size:54px;margin:8px 0 22px}
+.lede{font-size:17px}
+.results>.list:first-child{margin-top:0}
+.results>.kv:first-child{border-top:1px solid var(--chalk)}
+.row{padding:20px 0;transition:padding .15s}
+.row:hover strong{color:var(--ball)}
+.vnote{margin:0}
+.signoff{margin:110px 0 10px}
+.so-mark{font-size:132px;-webkit-text-stroke-width:1.5px}
+.foot{text-align:center}
+}
+@media (min-width:1240px){
+.home .list{display:grid;grid-template-columns:1fr 1fr;column-gap:48px}
+}
