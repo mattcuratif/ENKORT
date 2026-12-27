@@ -9,20 +9,19 @@ export default function Home() {
     <a className="row" key={v.id} href={`/venue/${v.id}`}>
       <div>
         <strong>{v.name}</strong>
-        <span>{v.area || v.suburb}{v.info ? " · " + v.info : ""}</span>
+        <span>{v.area || v.suburb}{v.priceNote ? " · for " + v.priceNote : ""}</span>
       </div>
       {v.price ? <div className="price">{money(v.price)}</div> : <div className="pill">View</div>}
     </a>
   );
   return (
     <>
-      <div className="eyebrow">Melbourne · {venues.length} venues</div>
-      <h1>Find a court.</h1>
-      <p className="lede">Every court you can hire in inner Melbourne, in one place.</p>
-      <div className="sec eyebrow"><span>Price per hour</span><span>{priced.length}</span></div>
-      {priced.map(row)}
-      <div className="sec eyebrow"><span>More venues</span><span>{listed.length}</span></div>
-      {listed.map(row)}
+      <div className="eyebrow brass">{venues.length} venues · Melbourne</div>
+      <h1 className="hero">Find a court.</h1>
+      <p className="lede">Every court you can hire in inner Melbourne, with the price for an hour.</p>
+      <div className="list">{priced.map(row)}</div>
+      <div className="sec eyebrow">More venues, price not published</div>
+      <div className="list" style={{ marginTop: 12 }}>{listed.map(row)}</div>
     </>
   );
 }
