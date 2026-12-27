@@ -28,7 +28,8 @@
    "Lights",
    "Toilets",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "princes",
@@ -55,7 +56,8 @@
    "Lights",
    "Toilets",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "tw",
@@ -88,7 +90,8 @@
   "from": false,
   "facilities": [
    "Lights"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "albert",
@@ -109,7 +112,8 @@
   "address": null,
   "exact": false,
   "from": false,
-  "facilities": []
+  "facilities": [],
+  "hire": "public"
  },
  {
   "id": "melbpark",
@@ -142,7 +146,8 @@
   "from": false,
   "facilities": [
    "Lights"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "richmond",
@@ -170,7 +175,8 @@
   "address": null,
   "exact": false,
   "from": false,
-  "facilities": []
+  "facilities": [],
+  "hire": "public"
  },
  {
   "id": "elwood",
@@ -191,7 +197,8 @@
   "from": false,
   "facilities": [
    "Lights"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "eastmalvern",
@@ -219,7 +226,8 @@
    "Lights",
    "Toilets",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "kew",
@@ -253,7 +261,8 @@
    "Toilets",
    "Free parking",
    "Wheelchair access"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "mayors",
@@ -281,7 +290,8 @@
    "Toilets",
    "Free parking",
    "Wheelchair access"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "northcote",
@@ -309,7 +319,8 @@
    "Lights",
    "Toilets",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "camberwell",
@@ -334,7 +345,8 @@
    "Lights",
    "Toilets",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "northpark",
@@ -357,7 +369,8 @@
    "Lights",
    "Toilets",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "gracepark",
@@ -383,7 +396,8 @@
   "address": null,
   "exact": false,
   "from": false,
-  "facilities": []
+  "facilities": [],
+  "hire": "public"
  },
  {
   "id": "balwyncc",
@@ -406,7 +420,8 @@
    "Toilets",
    "Free parking",
    "Wheelchair access"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "boroondara",
@@ -425,7 +440,8 @@
   "address": null,
   "exact": false,
   "from": false,
-  "facilities": []
+  "facilities": [],
+  "hire": "public"
  },
  {
   "id": "malverntc",
@@ -449,7 +465,8 @@
   "address": null,
   "exact": false,
   "from": false,
-  "facilities": []
+  "facilities": [],
+  "hire": "public"
  },
  {
   "id": "ashburton",
@@ -475,7 +492,8 @@
   "facilities": [
    "Toilets",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "camjunction",
@@ -504,7 +522,8 @@
    "Toilets",
    "Free parking",
    "Wheelchair access"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "deepdene",
@@ -528,7 +547,8 @@
   "address": null,
   "exact": false,
   "from": false,
-  "facilities": []
+  "facilities": [],
+  "hire": "public"
  },
  {
   "id": "canterbury",
@@ -540,14 +560,20 @@
   "info": "4 synthetic clay courts, lit",
   "extras": [],
   "bookingUrl": "https://play.tennis.com.au/canterburytc",
-  "lat": -37.8267,
-  "lng": 145.098,
-  "also": [],
+  "lat": -37.82264,
+  "lng": 145.08886,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids",
+   "AO Holiday Programs"
+  ],
   "blurb": "4 synthetic clay courts, lit in Surrey Hills.",
   "address": null,
-  "exact": false,
+  "exact": true,
   "from": false,
-  "facilities": []
+  "facilities": [],
+  "hire": "public"
  },
  {
   "id": "balwynpark",
@@ -575,7 +601,8 @@
    "Lights",
    "Toilets",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "kooyong",
@@ -596,7 +623,8 @@
   "address": null,
   "exact": false,
   "from": false,
-  "facilities": []
+  "facilities": [],
+  "hire": "public"
  },
  {
   "id": "murrumbeena",
@@ -622,7 +650,8 @@
    "Toilets",
    "Free parking",
    "Wheelchair access"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "gleneira",
@@ -648,7 +677,8 @@
   "facilities": [
    "Toilets",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "brooklyn",
@@ -675,7 +705,8 @@
    "Lights",
    "Toilets",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "glenhuntly",
@@ -703,7 +734,8 @@
    "Toilets",
    "Free parking",
    "Wheelchair access"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "glenorme",
@@ -730,7 +762,8 @@
   "facilities": [
    "Lights",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "ardrie",
@@ -749,7 +782,8 @@
   "address": null,
   "exact": false,
   "from": false,
-  "facilities": []
+  "facilities": [],
+  "hire": "public"
  },
  {
   "id": "stmarys",
@@ -768,7 +802,8 @@
   "address": null,
   "exact": false,
   "from": false,
-  "facilities": []
+  "facilities": [],
+  "hire": "public"
  },
  {
   "id": "penpraze",
@@ -787,7 +822,8 @@
   "address": null,
   "exact": false,
   "from": false,
-  "facilities": []
+  "facilities": [],
+  "hire": "public"
  },
  {
   "id": "bayview",
@@ -806,7 +842,8 @@
   "address": null,
   "exact": false,
   "from": false,
-  "facilities": []
+  "facilities": [],
+  "hire": "public"
  },
  {
   "id": "elsternwick",
@@ -835,7 +872,8 @@
    "Toilets",
    "Free parking",
    "Wheelchair access"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "aplawn",
@@ -856,7 +894,8 @@
   "from": false,
   "facilities": [
    "Lights"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "carmelite",
@@ -880,7 +919,8 @@
   "address": null,
   "exact": false,
   "from": false,
-  "facilities": []
+  "facilities": [],
+  "hire": "public"
  },
  {
   "id": "portmelb",
@@ -892,14 +932,20 @@
   "info": "night tennis",
   "extras": [],
   "bookingUrl": null,
-  "lat": -37.8327,
-  "lng": 144.9221,
-  "also": [],
+  "lat": -37.83713,
+  "lng": 144.9354,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids",
+   "AO Holiday Programs"
+  ],
   "blurb": null,
   "address": null,
-  "exact": false,
+  "exact": true,
   "from": false,
-  "facilities": []
+  "facilities": [],
+  "hire": "public"
  },
  {
   "id": "princeshill",
@@ -928,7 +974,8 @@
    "Toilets",
    "Free parking",
    "Wheelchair access"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "unimelb",
@@ -947,7 +994,8 @@
   "address": null,
   "exact": false,
   "from": false,
-  "facilities": []
+  "facilities": [],
+  "hire": "public"
  },
  {
   "id": "kensington",
@@ -973,7 +1021,8 @@
   "facilities": [
    "Lights",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "ascotvale",
@@ -995,7 +1044,8 @@
   "address": null,
   "exact": false,
   "from": false,
-  "facilities": []
+  "facilities": [],
+  "hire": "public"
  },
  {
   "id": "westbrunswick",
@@ -1023,7 +1073,8 @@
    "Lights",
    "Toilets",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "bulleen",
@@ -1047,7 +1098,8 @@
    "Toilets",
    "Free parking",
    "Wheelchair access"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "powlett",
@@ -1069,7 +1121,8 @@
   "facilities": [
    "Lights",
    "Toilets"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "flagstaff",
@@ -1088,7 +1141,8 @@
   "address": null,
   "exact": false,
   "from": false,
-  "facilities": []
+  "facilities": [],
+  "hire": "public"
  },
  {
   "id": "carlton",
@@ -1111,7 +1165,8 @@
    "Lights",
    "Toilets",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "royalpark",
@@ -1139,7 +1194,8 @@
    "Toilets",
    "Free parking",
    "Wheelchair access"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "orrong",
@@ -1158,7 +1214,8 @@
   "address": null,
   "exact": false,
   "from": false,
-  "facilities": []
+  "facilities": [],
+  "hire": "public"
  },
  {
   "id": "fitzroy",
@@ -1185,7 +1242,8 @@
    "Lights",
    "Toilets",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "grand",
@@ -1204,7 +1262,8 @@
   "address": null,
   "exact": false,
   "from": false,
-  "facilities": []
+  "facilities": [],
+  "hire": "public"
  },
  {
   "id": "park",
@@ -1223,7 +1282,8 @@
   "address": null,
   "exact": false,
   "from": false,
-  "facilities": []
+  "facilities": [],
+  "hire": "public"
  },
  {
   "id": "glencairn",
@@ -1251,7 +1311,8 @@
    "Lights",
    "Toilets",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "glencairnfraserreserve",
@@ -1278,7 +1339,8 @@
   "facilities": [
    "Lights",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "johncainmemorialpark",
@@ -1302,7 +1364,8 @@
    "Toilets",
    "Free parking",
    "Wheelchair access"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "riverside",
@@ -1331,7 +1394,8 @@
    "Toilets",
    "Free parking",
    "Wheelchair access"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "donaldmcleanreserve",
@@ -1353,7 +1417,8 @@
   "facilities": [
    "Lights",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "chelsworthpark",
@@ -1380,7 +1445,8 @@
   "facilities": [
    "Lights",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "maribyrnongpark",
@@ -1405,7 +1471,8 @@
   "facilities": [
    "Lights",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "eastcoburg",
@@ -1431,7 +1498,8 @@
   "from": true,
   "facilities": [
    "Lights"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "coburg",
@@ -1459,7 +1527,8 @@
    "Lights",
    "Toilets",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "maidstone",
@@ -1484,7 +1553,8 @@
   "from": true,
   "facilities": [
    "Lights"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "gardiner",
@@ -1513,7 +1583,8 @@
    "Toilets",
    "Free parking",
    "Wheelchair access"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "williamstowncentral",
@@ -1539,7 +1610,8 @@
   "from": true,
   "facilities": [
    "Lights"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "eaglemont",
@@ -1562,7 +1634,8 @@
    "Lights",
    "Toilets",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "williamstown",
@@ -1590,7 +1663,8 @@
    "Lights",
    "Free parking",
    "Wheelchair access"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "eastcamberwell",
@@ -1618,7 +1692,8 @@
    "Toilets",
    "Free parking",
    "Wheelchair access"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "willisonpark",
@@ -1642,7 +1717,8 @@
   "address": "Culliton Road",
   "exact": true,
   "from": true,
-  "facilities": []
+  "facilities": [],
+  "hire": "public"
  },
  {
   "id": "dunstanpark",
@@ -1663,7 +1739,8 @@
   "from": true,
   "facilities": [
    "Lights"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "essendon",
@@ -1690,7 +1767,8 @@
   "facilities": [
    "Lights",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "merlynston",
@@ -1719,7 +1797,8 @@
    "Toilets",
    "Free parking",
    "Wheelchair access"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "cranross",
@@ -1748,7 +1827,8 @@
    "Toilets",
    "Free parking",
    "Wheelchair access"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "strathmore",
@@ -1776,7 +1856,8 @@
    "Lights",
    "Toilets",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "buckleypark",
@@ -1803,7 +1884,8 @@
    "Lights",
    "Toilets",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "douttagalla",
@@ -1825,7 +1907,8 @@
   "facilities": [
    "Lights",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "stjohnscatholic",
@@ -1842,7 +1925,8 @@
   "also": [
    "Coaching",
    "Cardio Tennis",
-   "Hot Shots Tennis for kids"
+   "Hot Shots Tennis for kids",
+   "AO Holiday Programs"
   ],
   "blurb": "Three synthetic grass courts, at 54 Yarra Street. Lights for night play.",
   "address": "54 Yarra Street",
@@ -1852,7 +1936,8 @@
    "Lights",
    "Toilets",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "veneto",
@@ -1876,7 +1961,8 @@
   "address": "191 Bulleen Rd",
   "exact": true,
   "from": true,
-  "facilities": []
+  "facilities": [],
+  "hire": "public"
  },
  {
   "id": "stjamesivanhoe",
@@ -1895,7 +1981,8 @@
   "address": "Corner of Liberty Parade & Banksia Street",
   "exact": true,
   "from": true,
-  "facilities": []
+  "facilities": [],
+  "hire": "public"
  },
  {
   "id": "koonungparkpublic",
@@ -1914,7 +2001,8 @@
   "address": "7 Balwyn Road",
   "exact": true,
   "from": true,
-  "facilities": []
+  "facilities": [],
+  "hire": "public"
  },
  {
   "id": "fawkner2",
@@ -1942,7 +2030,8 @@
    "Toilets",
    "Free parking",
    "Wheelchair access"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "brooklyn2",
@@ -1969,7 +2058,8 @@
   "facilities": [
    "Lights",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "hurlinghampark",
@@ -1997,7 +2087,8 @@
    "Lights",
    "Toilets",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "rosanna",
@@ -2022,7 +2113,8 @@
   "facilities": [
    "Lights",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "lakeview",
@@ -2049,7 +2141,8 @@
   "facilities": [
    "Lights",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "avondaleheights",
@@ -2076,7 +2169,8 @@
   "facilities": [
    "Lights",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "burwood",
@@ -2102,7 +2196,8 @@
   "facilities": [
    "Lights",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "kingsbury",
@@ -2130,7 +2225,8 @@
    "Lights",
    "Toilets",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "hadfield",
@@ -2154,7 +2250,8 @@
    "Toilets",
    "Free parking",
    "Wheelchair access"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "banyule",
@@ -2180,7 +2277,8 @@
   "facilities": [
    "Toilets",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "keiloreast",
@@ -2208,7 +2306,8 @@
    "Lights",
    "Free parking",
    "Wheelchair access"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "lauristonlawn",
@@ -2237,7 +2336,8 @@
    "Toilets",
    "Free parking",
    "Wheelchair access"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "chadstone",
@@ -2265,7 +2365,8 @@
    "Toilets",
    "Free parking",
    "Wheelchair access"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "sunshinepark",
@@ -2292,7 +2393,8 @@
   "facilities": [
    "Lights",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "macleod",
@@ -2319,7 +2421,8 @@
   "facilities": [
    "Lights",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "caulfieldrecreation",
@@ -2342,7 +2445,8 @@
    "Lights",
    "Toilets",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "airportwest",
@@ -2369,7 +2473,8 @@
   "facilities": [
    "Lights",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "dendypark",
@@ -2396,7 +2501,8 @@
    "Lights",
    "Toilets",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "moombapark",
@@ -2425,7 +2531,8 @@
    "Toilets",
    "Free parking",
    "Wheelchair access"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "boxhill",
@@ -2452,7 +2559,8 @@
   "facilities": [
    "Lights",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "keonpark",
@@ -2481,7 +2589,8 @@
    "Toilets",
    "Free parking",
    "Wheelchair access"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "viewbank",
@@ -2508,7 +2617,8 @@
   "facilities": [
    "Lights",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "victorypark",
@@ -2532,7 +2642,8 @@
   "address": null,
   "exact": true,
   "from": true,
-  "facilities": []
+  "facilities": [],
+  "hire": "public"
  },
  {
   "id": "wattlebentleigh",
@@ -2556,7 +2667,8 @@
   "address": "1 Arthur St",
   "exact": true,
   "from": true,
-  "facilities": []
+  "facilities": [],
+  "hire": "public"
  },
  {
   "id": "altona",
@@ -2585,7 +2697,8 @@
    "Toilets",
    "Free parking",
    "Wheelchair access"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "bentleighreserve",
@@ -2609,7 +2722,8 @@
   "address": "1 Authur St",
   "exact": true,
   "from": true,
-  "facilities": []
+  "facilities": [],
+  "hire": "public"
  },
  {
   "id": "oakleigh",
@@ -2637,7 +2751,8 @@
    "Lights",
    "Toilets",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "mccglenirisvalley",
@@ -2665,7 +2780,8 @@
    "Lights",
    "Toilets",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "essexheights",
@@ -2692,7 +2808,8 @@
    "Lights",
    "Toilets",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "stkevinstemplestowe",
@@ -2715,7 +2832,8 @@
    "Lights",
    "Toilets",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "albion",
@@ -2742,7 +2860,8 @@
    "Lights",
    "Toilets",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "bundoora",
@@ -2769,7 +2888,8 @@
   "facilities": [
    "Lights",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "coatesville",
@@ -2798,7 +2918,8 @@
    "Toilets",
    "Free parking",
    "Wheelchair access"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "keilorpark",
@@ -2824,7 +2945,8 @@
   "facilities": [
    "Lights",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "doncaster",
@@ -2848,7 +2970,8 @@
   "address": "802 Doncaster Road",
   "exact": true,
   "from": true,
-  "facilities": []
+  "facilities": [],
+  "hire": "public"
  },
  {
   "id": "kingspark",
@@ -2872,7 +2995,8 @@
    "Toilets",
    "Free parking",
    "Wheelchair access"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "yallambie",
@@ -2900,7 +3024,8 @@
    "Lights",
    "Toilets",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "centenarypark",
@@ -2927,7 +3052,8 @@
   "facilities": [
    "Lights",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "watsonia",
@@ -2951,7 +3077,8 @@
    "Toilets",
    "Free parking",
    "Wheelchair access"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "tullamarine",
@@ -2979,7 +3106,8 @@
    "Lights",
    "Toilets",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "highmooruniting",
@@ -3002,7 +3130,8 @@
    "Lights",
    "Toilets",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "koonungpark",
@@ -3025,7 +3154,8 @@
    "Lights",
    "Toilets",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "maccabi",
@@ -3051,7 +3181,8 @@
   "facilities": [
    "Lights",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "thomastown",
@@ -3075,7 +3206,8 @@
   "address": "Rowen Street",
   "exact": true,
   "from": true,
-  "facilities": []
+  "facilities": [],
+  "hire": "public"
  },
  {
   "id": "templestowepark",
@@ -3104,7 +3236,8 @@
    "Toilets",
    "Free parking",
    "Wheelchair access"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "gracevalley",
@@ -3133,7 +3266,8 @@
    "Toilets",
    "Free parking",
    "Wheelchair access"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "montmorency",
@@ -3162,7 +3296,8 @@
    "Toilets",
    "Free parking",
    "Wheelchair access"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "royalavenuesandringham",
@@ -3186,7 +3321,8 @@
   "address": "30 Royal Avenue",
   "exact": true,
   "from": true,
-  "facilities": []
+  "facilities": [],
+  "hire": "public"
  },
  {
   "id": "stalbanseast",
@@ -3212,7 +3348,8 @@
   "facilities": [
    "Lights",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "serpell",
@@ -3235,7 +3372,8 @@
   "address": "Burleigh Drive",
   "exact": true,
   "from": true,
-  "facilities": []
+  "facilities": [],
+  "hire": "public"
  },
  {
   "id": "greengully",
@@ -3262,7 +3400,8 @@
    "Lights",
    "Free parking",
    "Wheelchair access"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "stchristopherssyndal",
@@ -3291,7 +3430,8 @@
    "Toilets",
    "Free parking",
    "Wheelchair access"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "stmarysgreensborough",
@@ -3318,7 +3458,8 @@
   "facilities": [
    "Lights",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "lalor",
@@ -3347,7 +3488,8 @@
    "Toilets",
    "Free parking",
    "Wheelchair access"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "greensborough",
@@ -3372,7 +3514,8 @@
    "Lights",
    "Toilets",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "clarinda",
@@ -3400,7 +3543,8 @@
    "Lights",
    "Toilets",
    "Wheelchair access"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "westmeadows",
@@ -3428,7 +3572,8 @@
    "Lights",
    "Toilets",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "glenburn",
@@ -3457,7 +3602,8 @@
    "Toilets",
    "Free parking",
    "Wheelchair access"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "millparkjenkinsreserve",
@@ -3480,7 +3626,8 @@
   "address": "Jenkins Reserve",
   "exact": true,
   "from": true,
-  "facilities": []
+  "facilities": [],
+  "hire": "public"
  },
  {
   "id": "donvale",
@@ -3509,7 +3656,8 @@
    "Toilets",
    "Free parking",
    "Wheelchair access"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "lavertonpark",
@@ -3536,7 +3684,8 @@
    "Lights",
    "Free parking",
    "Wheelchair access"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "nottinghillpinewood",
@@ -3565,7 +3714,8 @@
    "Toilets",
    "Free parking",
    "Wheelchair access"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "deerpark",
@@ -3588,7 +3738,8 @@
   "address": "Sassella Park",
   "exact": true,
   "from": true,
-  "facilities": []
+  "facilities": [],
+  "hire": "public"
  },
  {
   "id": "karingaldrivegreensbor",
@@ -3616,7 +3767,8 @@
    "Lights",
    "Toilets",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "altonagreenpark",
@@ -3638,7 +3790,8 @@
   "facilities": [
    "Lights",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "vermontsouth",
@@ -3666,7 +3819,8 @@
    "Lights",
    "Toilets",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "mitcham",
@@ -3690,7 +3844,8 @@
   "address": "Walker Park",
   "exact": true,
   "from": true,
-  "facilities": []
+  "facilities": [],
+  "hire": "public"
  },
  {
   "id": "eltham",
@@ -3717,7 +3872,8 @@
    "Lights",
    "Toilets",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "beaumariscommunity",
@@ -3746,7 +3902,8 @@
    "Toilets",
    "Free parking",
    "Wheelchair access"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "epping",
@@ -3773,7 +3930,8 @@
   "facilities": [
    "Lights",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "casadabruzzoepping",
@@ -3797,7 +3955,8 @@
   "address": "55 O Herns Road",
   "exact": true,
   "from": true,
-  "facilities": []
+  "facilities": [],
+  "hire": "public"
  },
  {
   "id": "beaumarislawn",
@@ -3823,7 +3982,8 @@
    "Toilets",
    "Free parking",
    "Wheelchair access"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "delaheyrecreation",
@@ -3850,7 +4010,8 @@
    "Lights",
    "Free parking",
    "Wheelchair access"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "beaumarislawnbodleystr",
@@ -3875,7 +4036,8 @@
    "Lights",
    "Toilets",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "heatherdale",
@@ -3896,7 +4058,8 @@
   "from": true,
   "facilities": [
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "mentone",
@@ -3923,7 +4086,8 @@
   "facilities": [
    "Lights",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "lumreserve",
@@ -3947,7 +4111,8 @@
   "address": "231 Lum Road",
   "exact": true,
   "from": true,
-  "facilities": []
+  "facilities": [],
+  "hire": "public"
  },
  {
   "id": "monashglenvale",
@@ -3966,7 +4131,8 @@
   "address": "915 Waverley Road",
   "exact": true,
   "from": true,
-  "facilities": []
+  "facilities": [],
+  "hire": "public"
  },
  {
   "id": "wheelershill",
@@ -3994,7 +4160,8 @@
    "Lights",
    "Free parking",
    "Wheelchair access"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "wantirna",
@@ -4017,7 +4184,8 @@
   "address": null,
   "exact": true,
   "from": true,
-  "facilities": []
+  "facilities": [],
+  "hire": "public"
  },
  {
   "id": "saltwater",
@@ -4046,7 +4214,8 @@
    "Toilets",
    "Free parking",
    "Wheelchair access"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "springvalenorth",
@@ -4074,7 +4243,8 @@
    "Toilets",
    "Free parking",
    "Wheelchair access"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "research",
@@ -4102,7 +4272,8 @@
    "Lights",
    "Toilets",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "jamiesonwayreserve",
@@ -4124,7 +4295,8 @@
   "facilities": [
    "Lights",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "greenvale",
@@ -4143,7 +4315,8 @@
   "address": "Corner of Somerton and Section Road",
   "exact": true,
   "from": true,
-  "facilities": []
+  "facilities": [],
+  "hire": "public"
  },
  {
   "id": "parkdale",
@@ -4169,7 +4342,8 @@
   "facilities": [
    "Lights",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "warrandyte",
@@ -4197,7 +4371,8 @@
    "Lights",
    "Toilets",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "carolinesprings",
@@ -4225,7 +4400,8 @@
    "Lights",
    "Free parking",
    "Wheelchair access"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "millparksouthmorang",
@@ -4251,7 +4427,8 @@
   "facilities": [
    "Lights",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "ringwoodcentral",
@@ -4280,7 +4457,8 @@
    "Toilets",
    "Free parking",
    "Wheelchair access"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "diamondcreek",
@@ -4308,7 +4486,8 @@
    "Lights",
    "Toilets",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "burdenpark",
@@ -4335,7 +4514,8 @@
   "facilities": [
    "Lights",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "heathmont",
@@ -4361,7 +4541,8 @@
    "Lights",
    "Toilets",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "springvalesouth",
@@ -4382,7 +4563,8 @@
   "from": true,
   "facilities": [
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "knoxgardens",
@@ -4410,7 +4592,8 @@
    "Lights",
    "Free parking",
    "Wheelchair access"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "pointcook",
@@ -4434,7 +4617,8 @@
   "address": "Webster Street Reserve",
   "exact": true,
   "from": false,
-  "facilities": []
+  "facilities": [],
+  "hire": "public"
  },
  {
   "id": "eastringwood",
@@ -4462,7 +4646,8 @@
    "Lights",
    "Toilets",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "dingley",
@@ -4490,7 +4675,8 @@
    "Toilets",
    "Free parking",
    "Wheelchair access"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "mordialloc",
@@ -4514,7 +4700,8 @@
   "address": "Doug Denyer Reserve",
   "exact": true,
   "from": true,
-  "facilities": []
+  "facilities": [],
+  "hire": "public"
  },
  {
   "id": "parkwood",
@@ -4540,7 +4727,8 @@
   "from": true,
   "facilities": [
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "craigieburn",
@@ -4568,7 +4756,8 @@
    "Lights",
    "Toilets",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "scoresby",
@@ -4591,7 +4780,8 @@
    "Lights",
    "Free parking",
    "Wheelchair access"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "nobleparkpickleball",
@@ -4614,7 +4804,8 @@
    "Lights",
    "Free parking",
    "Wheelchair access"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "gracedalepark",
@@ -4638,7 +4829,8 @@
    "Toilets",
    "Free parking",
    "Wheelchair access"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "knoxfieldpickleballand",
@@ -4667,7 +4859,8 @@
    "Toilets",
    "Free parking",
    "Wheelchair access"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "kangarooground",
@@ -4691,7 +4884,8 @@
   "address": "295 Eltham-Yarra Glen Road",
   "exact": true,
   "from": false,
-  "facilities": []
+  "facilities": [],
+  "hire": "public"
  },
  {
   "id": "humecommunity",
@@ -4720,7 +4914,8 @@
    "Toilets",
    "Free parking",
    "Wheelchair access"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "rosswood",
@@ -4747,7 +4942,8 @@
    "Lights",
    "Free parking",
    "Wheelchair access"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "pollyparade",
@@ -4766,7 +4962,8 @@
   "address": "Polly Parade Reserve",
   "exact": true,
   "from": false,
-  "facilities": []
+  "facilities": [],
+  "hire": "public"
  },
  {
   "id": "keysborough",
@@ -4792,7 +4989,8 @@
   "facilities": [
    "Lights",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "cambridge",
@@ -4818,7 +5016,8 @@
   "facilities": [
    "Lights",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "aspendale",
@@ -4845,7 +5044,8 @@
    "Lights",
    "Toilets",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "loistwohigreserve",
@@ -4868,7 +5068,8 @@
    "Lights",
    "Toilets",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "croydon",
@@ -4895,7 +5096,8 @@
    "Lights",
    "Toilets",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "eildonpark",
@@ -4924,7 +5126,8 @@
    "Toilets",
    "Free parking",
    "Wheelchair access"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "wongapark",
@@ -4948,7 +5151,8 @@
   "address": "6 Old Yarra Rd",
   "exact": true,
   "from": true,
-  "facilities": []
+  "facilities": [],
+  "hire": "public"
  },
  {
   "id": "mountaingate",
@@ -4976,7 +5180,8 @@
    "Toilets",
    "Free parking",
    "Wheelchair access"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "dandenong",
@@ -5000,7 +5205,8 @@
    "Toilets",
    "Free parking",
    "Wheelchair access"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "hopperscrossing",
@@ -5027,7 +5233,8 @@
   "facilities": [
    "Lights",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "ferntreegully",
@@ -5056,7 +5263,8 @@
    "Toilets",
    "Free parking",
    "Wheelchair access"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "werribeecentral",
@@ -5080,7 +5288,8 @@
   "address": "Galvin Park",
   "exact": true,
   "from": false,
-  "facilities": []
+  "facilities": [],
+  "hire": "public"
  },
  {
   "id": "chelseaheights",
@@ -5106,7 +5315,8 @@
   "facilities": [
    "Lights",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "millerpark",
@@ -5134,7 +5344,8 @@
    "Lights",
    "Toilets",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "werribee",
@@ -5157,7 +5368,8 @@
    "Lights",
    "Toilets",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "yanyean",
@@ -5186,7 +5398,8 @@
    "Toilets",
    "Free parking",
    "Wheelchair access"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "kalkallorecreationrese",
@@ -5209,7 +5422,8 @@
    "Lights",
    "Toilets",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "merrifieldrecreationre",
@@ -5232,7 +5446,8 @@
    "Lights",
    "Toilets",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "doveton",
@@ -5251,7 +5466,8 @@
   "address": "Robinson Reserve, Frawley Road",
   "exact": true,
   "from": true,
-  "facilities": []
+  "facilities": [],
+  "hire": "public"
  },
  {
   "id": "carrumbeach",
@@ -5280,7 +5496,8 @@
    "Toilets",
    "Free parking",
    "Wheelchair access"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "montrose",
@@ -5307,7 +5524,8 @@
   "facilities": [
    "Lights",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "upweysouth",
@@ -5335,7 +5553,8 @@
    "Lights",
    "Toilets",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "fernycreek",
@@ -5360,7 +5579,8 @@
   "from": true,
   "facilities": [
    "Lights"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "hallam",
@@ -5384,7 +5604,8 @@
    "Toilets",
    "Free parking",
    "Wheelchair access"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "upweytecoma",
@@ -5413,7 +5634,8 @@
    "Toilets",
    "Free parking",
    "Wheelchair access"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "lilydale",
@@ -5441,7 +5663,8 @@
    "Lights",
    "Toilets",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "sunburylawn",
@@ -5470,7 +5693,8 @@
    "Toilets",
    "Free parking",
    "Wheelchair access"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "holyoakeparadereserve",
@@ -5489,7 +5713,8 @@
   "address": "48 Holyoake Parade",
   "exact": true,
   "from": false,
-  "facilities": []
+  "facilities": [],
+  "hire": "public"
  },
  {
   "id": "hamptonpark",
@@ -5512,7 +5737,8 @@
    "Lights",
    "Free parking",
    "Wheelchair access"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "mtcarmel",
@@ -5541,7 +5767,8 @@
    "Toilets",
    "Free parking",
    "Wheelchair access"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "belgrave",
@@ -5560,7 +5787,8 @@
   "address": "Borthwick Park",
   "exact": true,
   "from": true,
-  "facilities": []
+  "facilities": [],
+  "hire": "public"
  },
  {
   "id": "whittleseapickleball",
@@ -5589,7 +5817,8 @@
    "Toilets",
    "Free parking",
    "Wheelchair access"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "carrumdowns",
@@ -5615,7 +5844,8 @@
   "facilities": [
    "Toilets",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "mountevelyn",
@@ -5640,7 +5870,8 @@
    "Lights",
    "Toilets",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "belvederepark",
@@ -5663,7 +5894,8 @@
   "address": "104R East Rd",
   "exact": true,
   "from": true,
-  "facilities": []
+  "facilities": [],
+  "hire": "public"
  },
  {
   "id": "fountaingate",
@@ -5689,7 +5921,8 @@
   "from": true,
   "facilities": [
    "Lights"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "meltonsouth",
@@ -5716,7 +5949,8 @@
   "facilities": [
    "Lights",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "narrewarrennorth",
@@ -5740,7 +5974,8 @@
   "address": "1/11 A Beckett Road",
   "exact": true,
   "from": true,
-  "facilities": []
+  "facilities": [],
+  "hire": "public"
  },
  {
   "id": "selby",
@@ -5767,7 +6002,8 @@
    "Toilets",
    "Free parking",
    "Wheelchair access"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "monbulk",
@@ -5786,7 +6022,8 @@
   "address": "Moores Rd",
   "exact": true,
   "from": true,
-  "facilities": []
+  "facilities": [],
+  "hire": "public"
  },
  {
   "id": "yamalapark",
@@ -5813,7 +6050,8 @@
   "facilities": [
    "Lights",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "brucepark",
@@ -5839,7 +6077,8 @@
   "facilities": [
    "Lights",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "langwarrin",
@@ -5867,7 +6106,8 @@
    "Toilets",
    "Free parking",
    "Wheelchair access"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "beaconsfield",
@@ -5895,7 +6135,8 @@
    "Toilets",
    "Free parking",
    "Wheelchair access"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "overportpark",
@@ -5924,7 +6165,8 @@
    "Toilets",
    "Free parking",
    "Wheelchair access"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "cranbourne",
@@ -5948,7 +6190,8 @@
    "Toilets",
    "Free parking",
    "Wheelchair access"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "clyde",
@@ -5962,7 +6205,12 @@
   "bookingUrl": null,
   "lat": -38.1213,
   "lng": 145.33171,
-  "also": [],
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids",
+   "AO Holiday Programs"
+  ],
   "blurb": "Eight hard courts, at Corner of Vestfold Dr and Eliston Ave. Lights for night play.",
   "address": "Corner of Vestfold Dr and Eliston Ave",
   "exact": true,
@@ -5972,7 +6220,8 @@
    "Toilets",
    "Free parking",
    "Wheelchair access"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "mornington",
@@ -6001,7 +6250,8 @@
    "Toilets",
    "Free parking",
    "Wheelchair access"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "officer",
@@ -6024,7 +6274,8 @@
    "Lights",
    "Toilets",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "pearcedale",
@@ -6043,7 +6294,8 @@
   "address": "720 Baxter-Tooradin Road",
   "exact": true,
   "from": true,
-  "facilities": []
+  "facilities": [],
+  "hire": "public"
  },
  {
   "id": "somerville",
@@ -6067,7 +6319,8 @@
   "address": "Park Lane",
   "exact": true,
   "from": true,
-  "facilities": []
+  "facilities": [],
+  "hire": "public"
  },
  {
   "id": "ripponleaestate",
@@ -6089,7 +6342,8 @@
   "facilities": [
    "Toilets",
    "Wheelchair access"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "ivanhoe",
@@ -6112,7 +6366,8 @@
   "address": "1 John Street",
   "exact": true,
   "from": false,
-  "facilities": []
+  "facilities": [],
+  "hire": "public"
  },
  {
   "id": "eastprestonpark",
@@ -6135,7 +6390,8 @@
   "address": "T.A. Cochrane Reserve",
   "exact": true,
   "from": false,
-  "facilities": []
+  "facilities": [],
+  "hire": "public"
  },
  {
   "id": "glendeargallsaintsmalv",
@@ -6162,7 +6418,8 @@
   "facilities": [
    "Lights",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "southcamberwell",
@@ -6179,13 +6436,15 @@
   "also": [
    "Coaching",
    "Cardio Tennis",
-   "Hot Shots Tennis for kids"
+   "Hot Shots Tennis for kids",
+   "AO Holiday Programs"
   ],
   "blurb": "Four synthetic grass courts, at 332 Burke Road.",
   "address": "332 Burke Road",
   "exact": true,
   "from": false,
-  "facilities": []
+  "facilities": [],
+  "hire": "public"
  },
  {
   "id": "powerstreet",
@@ -6213,7 +6472,8 @@
    "Lights",
    "Toilets",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "caulfieldpark",
@@ -6237,7 +6497,8 @@
   "address": "280C Balaclava Rd",
   "exact": true,
   "from": false,
-  "facilities": []
+  "facilities": [],
+  "hire": "public"
  },
  {
   "id": "rosamond",
@@ -6258,7 +6519,8 @@
   "from": false,
   "facilities": [
    "Toilets"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "kingsville",
@@ -6287,7 +6549,8 @@
    "Toilets",
    "Free parking",
    "Wheelchair access"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "stjamesbrighton",
@@ -6311,7 +6574,8 @@
   "address": "1 St James Close",
   "exact": true,
   "from": false,
-  "facilities": []
+  "facilities": [],
+  "hire": "public"
  },
  {
   "id": "greythornpark",
@@ -6335,7 +6599,8 @@
   "address": "Corner of Robert & Frank St",
   "exact": true,
   "from": false,
-  "facilities": []
+  "facilities": [],
+  "hire": "public"
  },
  {
   "id": "tennisray",
@@ -6354,7 +6619,8 @@
   "address": "19 Dunloe Avenue",
   "exact": true,
   "from": false,
-  "facilities": []
+  "facilities": [],
+  "hire": "public"
  },
  {
   "id": "northsunshine",
@@ -6379,7 +6645,8 @@
   "from": false,
   "facilities": [
    "Lights"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "hampton",
@@ -6403,7 +6670,8 @@
   "address": "5 Grenville St",
   "exact": true,
   "from": false,
-  "facilities": []
+  "facilities": [],
+  "hire": "public"
  },
  {
   "id": "eleypark",
@@ -6417,12 +6685,18 @@
   "bookingUrl": null,
   "lat": -37.84628,
   "lng": 145.13718,
-  "also": [],
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids",
+   "AO Holiday Programs"
+  ],
   "blurb": "Eight synthetic grass courts, at Eley Park.",
   "address": "Eley Park",
   "exact": true,
   "from": false,
-  "facilities": []
+  "facilities": [],
+  "hire": "public"
  },
  {
   "id": "mayfieldpark",
@@ -6445,7 +6719,8 @@
    "Lights",
    "Toilets",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "gladstonepark",
@@ -6466,7 +6741,8 @@
   "from": false,
   "facilities": [
    "Lights"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "mountwaverley",
@@ -6485,7 +6761,8 @@
   "address": "Waverley Reserve",
   "exact": true,
   "from": false,
-  "facilities": []
+  "facilities": [],
+  "hire": "public"
  },
  {
   "id": "keilor",
@@ -6510,7 +6787,8 @@
   "from": false,
   "facilities": [
    "Lights"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "westlalor",
@@ -6538,7 +6816,8 @@
    "Lights",
    "Toilets",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "eastburwood",
@@ -6566,7 +6845,8 @@
    "Lights",
    "Toilets",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "currawong",
@@ -6595,7 +6875,8 @@
    "Toilets",
    "Free parking",
    "Wheelchair access"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "hillcrest",
@@ -6614,7 +6895,8 @@
   "address": "Hillcrest Reserve",
   "exact": true,
   "from": false,
-  "facilities": []
+  "facilities": [],
+  "hire": "public"
  },
  {
   "id": "taylorslakes",
@@ -6642,7 +6924,8 @@
    "Toilets",
    "Free parking",
    "Wheelchair access"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "glenvale",
@@ -6666,7 +6949,8 @@
    "Toilets",
    "Free parking",
    "Wheelchair access"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "wellington",
@@ -6690,7 +6974,8 @@
   "address": "Rupert Drive",
   "exact": true,
   "from": false,
-  "facilities": []
+  "facilities": [],
+  "hire": "public"
  },
  {
   "id": "hillside",
@@ -6714,7 +6999,8 @@
   "address": null,
   "exact": true,
   "from": false,
-  "facilities": []
+  "facilities": [],
+  "hire": "public"
  },
  {
   "id": "knoxcity",
@@ -6742,7 +7028,8 @@
    "Toilets",
    "Free parking",
    "Wheelchair access"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "eynesbury",
@@ -6766,7 +7053,8 @@
    "Toilets",
    "Free parking",
    "Wheelchair access"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "frankstoncentenary",
@@ -6794,7 +7082,8 @@
    "Toilets",
    "Free parking",
    "Wheelchair access"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "berwick",
@@ -6818,7 +7107,8 @@
   "address": "Arch Brown Reserve Buchanan Road",
   "exact": true,
   "from": false,
-  "facilities": []
+  "facilities": [],
+  "hire": "public"
  },
  {
   "id": "mteliza",
@@ -6843,7 +7133,8 @@
   "from": false,
   "facilities": [
    "Lights"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "upperbeaconsfield",
@@ -6871,7 +7162,8 @@
    "Lights",
    "Toilets",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "bendigoregional",
@@ -6899,7 +7191,8 @@
    "Toilets",
    "Free parking",
    "Wheelchair access"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "ironbark",
@@ -6922,7 +7215,8 @@
   "address": "230-238 Don St.",
   "exact": true,
   "from": true,
-  "facilities": []
+  "facilities": [],
+  "hire": "public"
  },
  {
   "id": "strathdalepark",
@@ -6946,7 +7240,8 @@
   "address": "Corner of McIvor Road and Reservoir Road",
   "exact": true,
   "from": true,
-  "facilities": []
+  "facilities": [],
+  "hire": "public"
  },
  {
   "id": "springgully",
@@ -6973,7 +7268,8 @@
    "Lights",
    "Toilets",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "maidengully",
@@ -6999,7 +7295,8 @@
   "from": true,
   "facilities": [
    "Lights"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "strathfieldsaye",
@@ -7026,7 +7323,8 @@
   "facilities": [
    "Toilets",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "maldon",
@@ -7054,7 +7352,8 @@
    "Toilets",
    "Free parking",
    "Wheelchair access"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "castlemainelawn",
@@ -7082,7 +7381,8 @@
    "Lights",
    "Toilets",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "heathcote",
@@ -7108,7 +7408,8 @@
   "facilities": [
    "Toilets",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "anzacpark",
@@ -7129,7 +7430,8 @@
   "address": "Scott Street",
   "exact": true,
   "from": false,
-  "facilities": []
+  "facilities": [],
+  "hire": "public"
  },
  {
   "id": "centralparkhorsham",
@@ -7150,7 +7452,8 @@
   "address": "221 Baillie Street",
   "exact": true,
   "from": false,
-  "facilities": []
+  "facilities": [],
+  "hire": "public"
  },
  {
   "id": "natimuk",
@@ -7169,7 +7472,8 @@
   "address": "48 Jory St",
   "exact": true,
   "from": true,
-  "facilities": []
+  "facilities": [],
+  "hire": "public"
  },
  {
   "id": "kalkee",
@@ -7190,7 +7494,8 @@
   "from": false,
   "facilities": [
    "Lights"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "surfcoastjanjuc",
@@ -7217,7 +7522,8 @@
   "facilities": [
    "Lights",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "surfcoasttorquay",
@@ -7244,7 +7550,8 @@
   "facilities": [
    "Lights",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "surfcoastbellbrae",
@@ -7270,7 +7577,8 @@
   "facilities": [
    "Lights",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "grovedale",
@@ -7299,7 +7607,8 @@
    "Toilets",
    "Free parking",
    "Wheelchair access"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "anglesea",
@@ -7325,7 +7634,8 @@
   "facilities": [
    "Lights",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "barwonheads",
@@ -7344,7 +7654,8 @@
   "address": null,
   "exact": true,
   "from": false,
-  "facilities": []
+  "facilities": [],
+  "hire": "public"
  },
  {
   "id": "highton",
@@ -7372,7 +7683,8 @@
    "Lights",
    "Toilets",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "oceangrove",
@@ -7400,7 +7712,8 @@
    "Lights",
    "Toilets",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "moolap",
@@ -7428,7 +7741,8 @@
    "Lights",
    "Toilets",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "geelongwest",
@@ -7454,7 +7768,8 @@
   "from": false,
   "facilities": [
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "westernheightsuniting",
@@ -7475,7 +7790,8 @@
   "from": true,
   "facilities": [
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "hamlynpark",
@@ -7503,7 +7819,8 @@
    "Lights",
    "Toilets",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "aireysinletanddistrict",
@@ -7525,7 +7842,8 @@
   "facilities": [
    "Lights",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "pointlonsdale",
@@ -7547,7 +7865,8 @@
   "facilities": [
    "Lights",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "sorrentovic",
@@ -7573,7 +7892,8 @@
   "from": true,
   "facilities": [
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "lorne",
@@ -7594,7 +7914,8 @@
   "from": true,
   "facilities": [
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "rye",
@@ -7618,7 +7939,8 @@
   "address": "Elgan Ave",
   "exact": true,
   "from": true,
-  "facilities": []
+  "facilities": [],
+  "hire": "public"
  },
  {
   "id": "boneo",
@@ -7635,7 +7957,8 @@
   "also": [
    "Coaching",
    "Cardio Tennis",
-   "Hot Shots Tennis for kids"
+   "Hot Shots Tennis for kids",
+   "AO Holiday Programs"
   ],
   "blurb": "Five courts: 4 synthetic grass, 1, at Boneo Recreation Reserve. Lights for night play.",
   "address": "Boneo Recreation Reserve",
@@ -7645,7 +7968,8 @@
    "Lights",
    "Free parking",
    "Wheelchair access"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "mtmoriac",
@@ -7666,7 +7990,8 @@
   "from": false,
   "facilities": [
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "wandanaheights",
@@ -7689,7 +8014,8 @@
   "from": false,
   "facilities": [
    "Lights"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "indoor",
@@ -7713,7 +8039,8 @@
    "Toilets",
    "Free parking",
    "Wheelchair access"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "lara",
@@ -7741,7 +8068,8 @@
    "Lights",
    "Free parking",
    "Wheelchair access"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "portarlington",
@@ -7760,7 +8088,8 @@
   "address": "Boat Rd",
   "exact": true,
   "from": false,
-  "facilities": []
+  "facilities": [],
+  "hire": "public"
  },
  {
   "id": "southgisborne",
@@ -7789,7 +8118,8 @@
    "Toilets",
    "Free parking",
    "Wheelchair access"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "riddellscreek",
@@ -7817,7 +8147,8 @@
    "Lights",
    "Toilets",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "gisborne",
@@ -7845,7 +8176,8 @@
    "Lights",
    "Toilets",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "newgisborne",
@@ -7873,7 +8205,8 @@
    "Lights",
    "Toilets",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "macedon",
@@ -7902,7 +8235,8 @@
    "Toilets",
    "Free parking",
    "Wheelchair access"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "wallan",
@@ -7919,7 +8253,8 @@
   "also": [
    "Coaching",
    "Cardio Tennis",
-   "Hot Shots Tennis for kids"
+   "Hot Shots Tennis for kids",
+   "AO Holiday Programs"
   ],
   "blurb": "Eight courts: 6 synthetic grass, 2, at Bentinck Street. Lights for night play.",
   "address": "Bentinck Street",
@@ -7930,7 +8265,8 @@
    "Toilets",
    "Free parking",
    "Wheelchair access"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "bacchusmarshlawn",
@@ -7957,7 +8293,8 @@
   "facilities": [
    "Lights",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "woodend",
@@ -7986,7 +8323,8 @@
    "Toilets",
    "Free parking",
    "Wheelchair access"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "kilmore",
@@ -8014,7 +8352,8 @@
    "Lights",
    "Free parking",
    "Wheelchair access"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "trentham",
@@ -8033,7 +8372,8 @@
   "address": "Market Street",
   "exact": true,
   "from": false,
-  "facilities": []
+  "facilities": [],
+  "hire": "public"
  },
  {
   "id": "ballan",
@@ -8052,7 +8392,8 @@
   "address": "1 Cowie Street",
   "exact": true,
   "from": false,
-  "facilities": []
+  "facilities": [],
+  "hire": "public"
  },
  {
   "id": "tolmie",
@@ -8071,7 +8412,8 @@
   "address": "13 Tolmie-Mahaikah Road",
   "exact": true,
   "from": true,
-  "facilities": []
+  "facilities": [],
+  "hire": "public"
  },
  {
   "id": "mansfieldassociation",
@@ -8099,7 +8441,8 @@
    "Toilets",
    "Free parking",
    "Wheelchair access"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "wangarattalawncroquetp",
@@ -8124,7 +8467,8 @@
    "Lights",
    "Toilets",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "wangarattahardcourtand",
@@ -8147,7 +8491,8 @@
    "Lights",
    "Toilets",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "bright",
@@ -8170,7 +8515,8 @@
    "Lights",
    "Toilets",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "portfairy",
@@ -8192,7 +8538,8 @@
   "facilities": [
    "Lights",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "hamiltonlawn",
@@ -8218,7 +8565,8 @@
    "Lights",
    "Toilets",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "colaclawn",
@@ -8243,7 +8591,8 @@
   "from": false,
   "facilities": [
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "araratcity",
@@ -8265,7 +8614,8 @@
   "facilities": [
    "Lights",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "ballaratlawn",
@@ -8292,7 +8642,8 @@
    "Toilets",
    "Free parking",
    "Wheelchair access"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "ballaratregional",
@@ -8320,7 +8671,8 @@
    "Lights",
    "Toilets",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "warrenheip",
@@ -8342,7 +8694,8 @@
   "address": "Corner of Ti Tree Road & Warrenheip Road",
   "exact": true,
   "from": true,
-  "facilities": []
+  "facilities": [],
+  "hire": "public"
  },
  {
   "id": "buninyongdistrictassoc",
@@ -8369,7 +8722,8 @@
   "facilities": [
    "Lights",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "daylesfordlawn",
@@ -8394,7 +8748,8 @@
   "from": true,
   "facilities": [
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "mtprospectdistrictasso",
@@ -8420,7 +8775,8 @@
    "Toilets",
    "Free parking",
    "Wheelchair access"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "keranglawn",
@@ -8434,7 +8790,10 @@
   "bookingUrl": null,
   "lat": -35.73572,
   "lng": 143.91208,
-  "also": [],
+  "also": [
+   "Coaching",
+   "Hot Shots Tennis for kids"
+  ],
   "blurb": "Eight courts: 6 grass, 2 hard, at 13 Museum Drive. Lights for night play.",
   "address": "13 Museum Drive",
   "exact": true,
@@ -8443,7 +8802,8 @@
    "Lights",
    "Toilets",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "seymourcomplex",
@@ -8471,7 +8831,8 @@
    "Lights",
    "Toilets",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "kiallaparkoldstudents",
@@ -8494,7 +8855,8 @@
    "Lights",
    "Toilets",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "broadford",
@@ -8521,7 +8883,8 @@
    "Toilets",
    "Free parking",
    "Wheelchair access"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "sheppartonlawn",
@@ -8544,7 +8907,8 @@
    "Lights",
    "Toilets",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "drouin",
@@ -8567,7 +8931,8 @@
    "Lights",
    "Toilets",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "bunyip",
@@ -8595,7 +8960,8 @@
    "Toilets",
    "Free parking",
    "Wheelchair access"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "bena",
@@ -8614,7 +8980,8 @@
   "address": "Essex St",
   "exact": true,
   "from": false,
-  "facilities": []
+  "facilities": [],
+  "hire": "public"
  },
  {
   "id": "leongatha",
@@ -8641,7 +9008,8 @@
   "facilities": [
    "Free parking",
    "Wheelchair access"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "kooweerup",
@@ -8668,7 +9036,8 @@
   "facilities": [
    "Lights",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "pakenhamregional",
@@ -8697,7 +9066,8 @@
    "Toilets",
    "Free parking",
    "Wheelchair access"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "morwell",
@@ -8725,7 +9095,8 @@
    "Toilets",
    "Free parking",
    "Wheelchair access"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "churchill",
@@ -8748,7 +9119,8 @@
   "address": "44 Manning Drive",
   "exact": true,
   "from": true,
-  "facilities": []
+  "facilities": [],
+  "hire": "public"
  },
  {
   "id": "tooradin",
@@ -8777,7 +9149,8 @@
    "Toilets",
    "Free parking",
    "Wheelchair access"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "catani",
@@ -8796,7 +9169,8 @@
   "address": "Taplins Rd",
   "exact": true,
   "from": false,
-  "facilities": []
+  "facilities": [],
+  "hire": "public"
  },
  {
   "id": "nyora",
@@ -8820,7 +9194,8 @@
   "address": "Recreation Reserve",
   "exact": true,
   "from": false,
-  "facilities": []
+  "facilities": [],
+  "hire": "public"
  },
  {
   "id": "korumburra",
@@ -8847,7 +9222,8 @@
   "facilities": [
    "Lights",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "maryknoll",
@@ -8870,7 +9246,8 @@
   "address": "Recreation Reserve",
   "exact": true,
   "from": false,
-  "facilities": []
+  "facilities": [],
+  "hire": "public"
  },
  {
   "id": "langlang",
@@ -8896,7 +9273,8 @@
   "from": false,
   "facilities": [
    "Lights"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "pakenhamupper",
@@ -8915,7 +9293,8 @@
   "address": "781-783 Pakenham Road",
   "exact": true,
   "from": false,
-  "facilities": []
+  "facilities": [],
+  "hire": "public"
  },
  {
   "id": "nathalialawn",
@@ -8940,7 +9319,8 @@
    "Lights",
    "Toilets",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "flowerdale",
@@ -8963,7 +9343,8 @@
    "Lights",
    "Toilets",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "rutherglen",
@@ -8988,7 +9369,8 @@
    "Lights",
    "Toilets",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "beechworth",
@@ -9002,7 +9384,12 @@
   "bookingUrl": null,
   "lat": -36.34936,
   "lng": 146.69548,
-  "also": [],
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids",
+   "AO Holiday Programs"
+  ],
   "blurb": "Four hard courts, at 42 Balaclava Road. Lights for night play.",
   "address": "42 Balaclava Road",
   "exact": true,
@@ -9012,7 +9399,8 @@
    "Toilets",
    "Free parking",
    "Wheelchair access"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "wooragee",
@@ -9035,7 +9423,8 @@
    "Lights",
    "Toilets",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "echucavillage",
@@ -9061,7 +9450,8 @@
   "facilities": [
    "Toilets",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "yarrawongalawn",
@@ -9086,7 +9476,8 @@
    "Lights",
    "Toilets",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "echuca",
@@ -9112,7 +9503,8 @@
   "from": true,
   "facilities": [
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "stawell",
@@ -9136,7 +9528,8 @@
    "Toilets",
    "Free parking",
    "Wheelchair access"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "apollobay",
@@ -9157,7 +9550,8 @@
   "from": false,
   "facilities": [
    "Lights"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "mallacootayouthsports",
@@ -9176,7 +9570,8 @@
   "address": "Lions Park",
   "exact": true,
   "from": true,
-  "facilities": []
+  "facilities": [],
+  "hire": "public"
  },
  {
   "id": "sacredheartandstandrew",
@@ -9199,7 +9594,8 @@
    "Lights",
    "Toilets",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "paxhill",
@@ -9223,7 +9619,8 @@
   "address": "Chenhall Crescent",
   "exact": true,
   "from": false,
-  "facilities": []
+  "facilities": [],
+  "hire": "public"
  },
  {
   "id": "wonthaggidistrict",
@@ -9250,7 +9647,8 @@
   "facilities": [
    "Lights",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "hastings",
@@ -9278,7 +9676,8 @@
    "Lights",
    "Toilets",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "mtmarthaesplanade",
@@ -9302,7 +9701,8 @@
   "address": "Corner of Esplanade & Dominion Road",
   "exact": true,
   "from": true,
-  "facilities": []
+  "facilities": [],
+  "hire": "public"
  },
  {
   "id": "cribpoint",
@@ -9325,7 +9725,8 @@
   "address": "Colin Parade",
   "exact": true,
   "from": true,
-  "facilities": []
+  "facilities": [],
+  "hire": "public"
  },
  {
   "id": "balnarring",
@@ -9353,7 +9754,8 @@
    "Lights",
    "Toilets",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "dromana",
@@ -9381,7 +9783,8 @@
    "Lights",
    "Toilets",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "healesville",
@@ -9408,7 +9811,8 @@
   "facilities": [
    "Toilets",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "redhill",
@@ -9437,7 +9841,8 @@
    "Toilets",
    "Free parking",
    "Wheelchair access"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "rosebud",
@@ -9465,7 +9870,8 @@
    "Lights",
    "Toilets",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "phillipisland",
@@ -9492,7 +9898,8 @@
   "facilities": [
    "Lights",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "mainridgetc",
@@ -9520,7 +9927,8 @@
    "Lights",
    "Toilets",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "flindersvictoria",
@@ -9546,7 +9954,8 @@
   "from": true,
   "facilities": [
    "Lights"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "westernport",
@@ -9573,7 +9982,8 @@
   "facilities": [
    "Lights",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "kiewa",
@@ -9595,7 +10005,8 @@
   "facilities": [
    "Toilets",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "mountbeauty",
@@ -9623,7 +10034,8 @@
    "Lights",
    "Toilets",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "baranduda",
@@ -9652,7 +10064,8 @@
    "Toilets",
    "Free parking",
    "Wheelchair access"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "sunnysidepark",
@@ -9675,7 +10088,8 @@
    "Lights",
    "Toilets",
    "Free parking"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "bairnsdale",
@@ -9698,7 +10112,8 @@
   "address": null,
   "exact": true,
   "from": true,
-  "facilities": []
+  "facilities": [],
+  "hire": "public"
  },
  {
   "id": "paynesvilleandpickleba",
@@ -9717,7 +10132,8 @@
   "address": "AJ Freeman Reserve, Main Road",
   "exact": true,
   "from": true,
-  "facilities": []
+  "facilities": [],
+  "hire": "public"
  },
  {
   "id": "cliftoncreek",
@@ -9736,7 +10152,8 @@
   "address": "810 Deptford Road",
   "exact": true,
   "from": false,
-  "facilities": []
+  "facilities": [],
+  "hire": "public"
  },
  {
   "id": "wodongapickleball",
@@ -9764,7 +10181,8 @@
    "Toilets",
    "Free parking",
    "Wheelchair access"
-  ]
+  ],
+  "hire": "public"
  },
  {
   "id": "orbost",
@@ -9783,6 +10201,5086 @@
   "address": "Orbost Recreation Reserve",
   "exact": true,
   "from": false,
-  "facilities": []
+  "facilities": [],
+  "hire": "public"
+ },
+ {
+  "id": "eastcroydon",
+  "name": "East Croydon Tennis Club",
+  "suburb": "East Croydon",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -37.79211,
+  "lng": 145.30339,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids",
+   "AO Holiday Programs"
+  ],
+  "blurb": null,
+  "address": "Charles Allen Reserve, Cnr Hull Road & Sabato Street",
+  "exact": true,
+  "from": false,
+  "facilities": [],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "parkorchards",
+  "name": "Park Orchards Tennis Club",
+  "suburb": "Park Orchards",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -37.77826,
+  "lng": 145.21413,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids",
+   "AO Holiday Programs"
+  ],
+  "blurb": null,
+  "address": "Granard Ave & Park Rd",
+  "exact": true,
+  "from": false,
+  "facilities": [],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "legendpark",
+  "name": "Legend Park Tennis Club",
+  "suburb": "Glen Waverley",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -37.87279,
+  "lng": 145.18133,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids",
+   "AO Holiday Programs"
+  ],
+  "blurb": "Six clay courts, at 85-95 Capital Avenue. Lights for night play.",
+  "address": "85-95 Capital Avenue",
+  "exact": true,
+  "from": false,
+  "facilities": [
+   "Lights"
+  ],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "blackburn",
+  "name": "Blackburn Tennis Club",
+  "suburb": "Blackburn",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -37.82081,
+  "lng": 145.15392,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids",
+   "AO Holiday Programs"
+  ],
+  "blurb": "Seven clay courts, at Corner of Central & Blackburn Rds. Lights for night play.",
+  "address": "Corner of Central & Blackburn Rds",
+  "exact": true,
+  "from": false,
+  "facilities": [
+   "Lights"
+  ],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "vermont",
+  "name": "Vermont Tennis Club",
+  "suburb": "Vermont",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -37.84035,
+  "lng": 145.18853,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids",
+   "AO Holiday Programs"
+  ],
+  "blurb": "Six courts: 4 clay, 2 hard, at Nunkeri Street. Lights for night play.",
+  "address": "Nunkeri Street",
+  "exact": true,
+  "from": false,
+  "facilities": [
+   "Lights"
+  ],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "bayswaternorth",
+  "name": "Bayswater North Tennis Club",
+  "suburb": "Bayswater North",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -37.83154,
+  "lng": 145.27401,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids",
+   "AO Holiday Programs"
+  ],
+  "blurb": null,
+  "address": "267 Canterbury Road",
+  "exact": true,
+  "from": false,
+  "facilities": [],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "southwarrandyte",
+  "name": "South Warrandyte Tennis Club",
+  "suburb": "Warrandyte",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -37.76691,
+  "lng": 145.23907,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids",
+   "AO Holiday Programs"
+  ],
+  "blurb": null,
+  "address": "Colman Rd off Croydon Rd",
+  "exact": true,
+  "from": false,
+  "facilities": [],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "burntbridge",
+  "name": "Burnt Bridge Tennis Club",
+  "suburb": "Ringwood",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -37.79611,
+  "lng": 145.25473,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids",
+   "AO Holiday Programs"
+  ],
+  "blurb": "Six clay courts, at Peter Vergers Reserve, Maroondah Hwy. Lights for night play.",
+  "address": "Peter Vergers Reserve, Maroondah Hwy",
+  "exact": true,
+  "from": false,
+  "facilities": [
+   "Lights"
+  ],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "whiteslanemulgrave",
+  "name": "Whites Lane Mulgrave Tennis Club",
+  "suburb": "Glen Waverley",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -37.89795,
+  "lng": 145.17226,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids",
+   "AO Holiday Programs"
+  ],
+  "blurb": "Six clay courts, at Whites Lane Reserve, Whites Lane. Lights for night play.",
+  "address": "Whites Lane Reserve, Whites Lane",
+  "exact": true,
+  "from": false,
+  "facilities": [
+   "Lights"
+  ],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "northboxhill",
+  "name": "North Box Hill Tennis Club",
+  "suburb": "North Box Hill",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -37.79822,
+  "lng": 145.12344,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids",
+   "AO Holiday Programs"
+  ],
+  "blurb": "Six clay courts, at Frank Sedgman Reserve, 24 Elizabeth St. Lights for night play.",
+  "address": "Frank Sedgman Reserve, 24 Elizabeth St",
+  "exact": true,
+  "from": false,
+  "facilities": [
+   "Lights"
+  ],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "guyturnerreserve",
+  "name": "Guy Turner Reserve Tennis Club",
+  "suburb": "Bayswater",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -37.84559,
+  "lng": 145.25314,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids",
+   "AO Holiday Programs"
+  ],
+  "blurb": "Six clay courts, at Lilac St (Off Bona Vista Rd). Lights for night play.",
+  "address": "Lilac St (Off Bona Vista Rd)",
+  "exact": true,
+  "from": false,
+  "facilities": [
+   "Lights"
+  ],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "sydenham",
+  "name": "Sydenham Tennis Club",
+  "suburb": "Sydenham",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -37.70231,
+  "lng": 144.76417,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids"
+  ],
+  "blurb": "Six synthetic grass courts, at Corner of Overton, Lea Blvd & Community Hub. Lights for night play.",
+  "address": "Corner of Overton, Lea Blvd & Community Hub",
+  "exact": true,
+  "from": false,
+  "facilities": [
+   "Lights"
+  ],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "kurunjangpark",
+  "name": "Kurunjang Park Tennis Club",
+  "suburb": "Melton",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -37.67358,
+  "lng": 144.57498,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids",
+   "AO Holiday Programs"
+  ],
+  "blurb": "Six synthetic grass courts, at Centenary Avenue. Lights for night play.",
+  "address": "Centenary Avenue",
+  "exact": true,
+  "from": false,
+  "facilities": [
+   "Lights"
+  ],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "lancefield",
+  "name": "Lancefield Tennis Club",
+  "suburb": "Lancefield",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -37.27956,
+  "lng": 144.7235,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids",
+   "AO Holiday Programs"
+  ],
+  "blurb": "Six synthetic grass courts, at Chauncey Street. Lights for night play.",
+  "address": "Chauncey Street",
+  "exact": true,
+  "from": false,
+  "facilities": [
+   "Lights"
+  ],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "arnoldscreek",
+  "name": "Arnolds Creek Tennis Centre",
+  "suburb": "Melton West",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -37.66755,
+  "lng": 144.54521,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids"
+  ],
+  "blurb": "Four hard courts, at Claret Ash Blvd, Panorama Drv.",
+  "address": "Claret Ash Blvd, Panorama Drv",
+  "exact": true,
+  "from": false,
+  "facilities": [],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "romsey",
+  "name": "Romsey Tennis Club",
+  "suburb": "Romsey",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -37.35358,
+  "lng": 144.74959,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids",
+   "AO Holiday Programs"
+  ],
+  "blurb": "Five synthetic grass courts, at Park Lane. Lights for night play.",
+  "address": "Park Lane",
+  "exact": true,
+  "from": false,
+  "facilities": [
+   "Lights"
+  ],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "diggersrest",
+  "name": "Diggers Rest Tennis Club",
+  "suburb": "Diggers Rest",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -37.61996,
+  "lng": 144.70723,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids",
+   "AO Holiday Programs"
+  ],
+  "blurb": "Four courts: 2 hard, 2 synthetic grass, at Plumpton Road Reserve. Lights for night play.",
+  "address": "Plumpton Road Reserve",
+  "exact": true,
+  "from": false,
+  "facilities": [
+   "Lights"
+  ],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "kynetondistrict",
+  "name": "Kyneton & District Tennis Club",
+  "suburb": "Kyneton",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -37.24799,
+  "lng": 144.45985,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids",
+   "AO Holiday Programs"
+  ],
+  "blurb": "Ten courts: 2 cushioned hard, 8 synthetic grass, at 8 Victoria Street. Lights for night play.",
+  "address": "8 Victoria Street",
+  "exact": true,
+  "from": false,
+  "facilities": [
+   "Lights"
+  ],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "noblecommunity",
+  "name": "Noble Community Tennis Club",
+  "suburb": "Noble Park",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -37.97836,
+  "lng": 145.16911,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids",
+   "AO Holiday Programs"
+  ],
+  "blurb": "Six clay courts, at Aenone Avenue. Lights for night play.",
+  "address": "Aenone Avenue",
+  "exact": true,
+  "from": false,
+  "facilities": [
+   "Lights"
+  ],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "upperferntreegully",
+  "name": "Upper Ferntree Gully Tennis Club",
+  "suburb": "Upper Ferntree Gully",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -37.89756,
+  "lng": 145.31404,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids",
+   "AO Holiday Programs"
+  ],
+  "blurb": "Three clay courts, at Corner of Talaski Rd & Edward St.",
+  "address": "Corner of Talaski Rd & Edward St",
+  "exact": true,
+  "from": false,
+  "facilities": [],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "gladeswoodreserve",
+  "name": "Gladeswood Reserve Tennis Club",
+  "suburb": "Mulgrave",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -37.93103,
+  "lng": 145.19936,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids",
+   "AO Holiday Programs"
+  ],
+  "blurb": "Four clay courts, at Gladeswood Reserve, Maygrove Way. Lights for night play.",
+  "address": "Gladeswood Reserve, Maygrove Way",
+  "exact": true,
+  "from": false,
+  "facilities": [
+   "Lights"
+  ],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "stpaulsapostle",
+  "name": "St Pauls Apostle Tennis Club",
+  "suburb": "Endeavour Hills",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -37.98032,
+  "lng": 145.25771,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids"
+  ],
+  "blurb": "Three hard courts, at 78 Matthew Flinders Ave. Lights for night play.",
+  "address": "78 Matthew Flinders Ave",
+  "exact": true,
+  "from": false,
+  "facilities": [
+   "Lights"
+  ],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "rowville",
+  "name": "Rowville Tennis Club",
+  "suburb": "Rowville",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -37.94221,
+  "lng": 145.23346,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids"
+  ],
+  "blurb": "Nine clay courts, at Lot 1 Police Rd, (East of Stud Rd). Lights for night play.",
+  "address": "Lot 1 Police Rd, (East of Stud Rd)",
+  "exact": true,
+  "from": false,
+  "facilities": [
+   "Lights"
+  ],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "glenwaverleyuniting",
+  "name": "Glen Waverley Uniting Tennis Club",
+  "suburb": "Glen Waverley",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -37.86662,
+  "lng": 145.1747,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids"
+  ],
+  "blurb": "Six clay courts, at Ashton St.",
+  "address": "Ashton St",
+  "exact": true,
+  "from": false,
+  "facilities": [],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "harkaway",
+  "name": "Harkaway Tennis Club",
+  "suburb": "Harkaway",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -38.00187,
+  "lng": 145.34261,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids",
+   "AO Holiday Programs"
+  ],
+  "blurb": "Four courts: 2 hard, 2 synthetic grass, at 51-53 King Rd. Lights for night play.",
+  "address": "51-53 King Rd",
+  "exact": true,
+  "from": false,
+  "facilities": [
+   "Lights"
+  ],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "casey",
+  "name": "Casey Tennis Centre",
+  "suburb": "Narre Warren",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -38.01732,
+  "lng": 145.29569,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids",
+   "AO Holiday Programs"
+  ],
+  "blurb": "Twelve synthetic grass courts, at Sweeney Reserve, Golf Links Rd. Lights for night play.",
+  "address": "Sweeney Reserve, Golf Links Rd",
+  "exact": true,
+  "from": false,
+  "facilities": [
+   "Lights"
+  ],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "narrewarrensouth",
+  "name": "Narre Warren South Tennis Club",
+  "suburb": "Narre Warren South",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -38.0508,
+  "lng": 145.28858,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids",
+   "AO Holiday Programs"
+  ],
+  "blurb": null,
+  "address": "School Court",
+  "exact": true,
+  "from": false,
+  "facilities": [],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "endeavourhills",
+  "name": "Endeavour Hills Tennis Club",
+  "suburb": "Endeavour Hills",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -37.98683,
+  "lng": 145.261,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids"
+  ],
+  "blurb": "Eight courts: 5 clay, 3 synthetic grass, at Corner of James Cook Drv, & Sydney Parkinson Ave. Lights for night play.",
+  "address": "Corner of James Cook Drv, & Sydney Parkinson Ave",
+  "exact": true,
+  "from": false,
+  "facilities": [
+   "Lights"
+  ],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "monashuniversity",
+  "name": "Monash University Tennis Club",
+  "suburb": "Clayton",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -37.91089,
+  "lng": 145.13708,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids"
+  ],
+  "blurb": "Eight hard courts, at Monash University, Wellington Rd. Lights for night play.",
+  "address": "Monash University, Wellington Rd",
+  "exact": true,
+  "from": false,
+  "facilities": [
+   "Lights"
+  ],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "belgraveheights",
+  "name": "Belgrave Heights Tennis Club",
+  "suburb": "Belgrave Heights",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -37.92654,
+  "lng": 145.35527,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids"
+  ],
+  "blurb": "Five courts: 2 clay, 3 cushioned hard, at Central Park, 82 Colby Dve. Lights for night play.",
+  "address": "Central Park, 82 Colby Dve",
+  "exact": true,
+  "from": false,
+  "facilities": [
+   "Lights"
+  ],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "stcecilia",
+  "name": "St Cecilia Tennis Club",
+  "suburb": "Glen Iris",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -37.84989,
+  "lng": 145.06501,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids",
+   "AO Holiday Programs"
+  ],
+  "blurb": "Two clay courts, at 6 Van Ness Ave.",
+  "address": "6 Van Ness Ave",
+  "exact": true,
+  "from": false,
+  "facilities": [],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "ardrieparkcombchurches",
+  "name": "Ardrie Park Comb. Churches Tennis Club",
+  "suburb": "East Malvern",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -37.87903,
+  "lng": 145.05432,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids",
+   "AO Holiday Programs"
+  ],
+  "blurb": "Four synthetic grass courts, at Ardrie Park, Ardrie Road. Lights for night play.",
+  "address": "Ardrie Park, Ardrie Road",
+  "exact": true,
+  "from": false,
+  "facilities": [
+   "Lights"
+  ],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "sacredheartkew",
+  "name": "Sacred Heart (Kew) Tennis Club",
+  "suburb": "Kew",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -37.80899,
+  "lng": 145.03717,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids",
+   "AO Holiday Programs"
+  ],
+  "blurb": "Four courts: 2 clay, 2 synthetic grass, at 12 St Johns Parade.",
+  "address": "12 St Johns Parade",
+  "exact": true,
+  "from": false,
+  "facilities": [],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "victoriapark",
+  "name": "Victoria Park Tennis Club",
+  "suburb": "Kew",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -37.80236,
+  "lng": 145.04842,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids",
+   "AO Holiday Programs"
+  ],
+  "blurb": "Two synthetic grass courts, at Adeney Avenue. Lights for night play.",
+  "address": "Adeney Avenue",
+  "exact": true,
+  "from": false,
+  "facilities": [
+   "Lights"
+  ],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "northkew",
+  "name": "North Kew Tennis Club",
+  "suburb": "Kew",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -37.79123,
+  "lng": 145.0397,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids",
+   "AO Holiday Programs"
+  ],
+  "blurb": "Four synthetic grass courts, at 177-179 Willsmere Road. Lights for night play.",
+  "address": "177-179 Willsmere Road",
+  "exact": true,
+  "from": false,
+  "facilities": [
+   "Lights"
+  ],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "dunstanpark2",
+  "name": "Dunstan Park Tennis Club",
+  "suburb": "West Preston",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -37.72643,
+  "lng": 145.06629,
+  "also": [
+   "Coaching",
+   "Hot Shots Tennis for kids",
+   "AO Holiday Programs"
+  ],
+  "blurb": null,
+  "address": "34 Dunstan St",
+  "exact": true,
+  "from": false,
+  "facilities": [],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "regent",
+  "name": "Regent Tennis Club",
+  "suburb": "Reservoir",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -37.72495,
+  "lng": 145.00529,
+  "also": [
+   "Coaching",
+   "Hot Shots Tennis for kids"
+  ],
+  "blurb": null,
+  "address": "G E Robinson Park, Garden Street",
+  "exact": true,
+  "from": false,
+  "facilities": [],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "latrobeuniversitybundo",
+  "name": "Latrobe University Tennis Club (Bundoora Campus)",
+  "suburb": "Bundoora",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -37.71968,
+  "lng": 145.05391,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids"
+  ],
+  "blurb": null,
+  "address": "Centreway",
+  "exact": true,
+  "from": false,
+  "facilities": [],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "norrisbank",
+  "name": "Norris Bank Tennis Club",
+  "suburb": "Bundoora",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -37.69503,
+  "lng": 145.04935,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids",
+   "AO Holiday Programs"
+  ],
+  "blurb": null,
+  "address": "Norris Bank Reserve, McLeans Rd",
+  "exact": true,
+  "from": false,
+  "facilities": [],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "narrandjeristadium",
+  "name": "Narrandjeri Stadium - Tennis Centre",
+  "suburb": "Thornbury",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -37.76396,
+  "lng": 145.02589,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids",
+   "AO Holiday Programs"
+  ],
+  "blurb": null,
+  "address": "281 Darebin Road",
+  "exact": true,
+  "from": false,
+  "facilities": [],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "darebincommunitysports",
+  "name": "Darebin Community Sports Stadium - Tennis Centre",
+  "suburb": "Reservoir",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -37.72153,
+  "lng": 145.03011,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids",
+   "AO Holiday Programs"
+  ],
+  "blurb": null,
+  "address": "857 Plenty Rd",
+  "exact": true,
+  "from": false,
+  "facilities": [],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "eyrie",
+  "name": "The Eyrie Tennis Club",
+  "suburb": "Eaglemont",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -37.76517,
+  "lng": 145.06045,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids"
+  ],
+  "blurb": null,
+  "address": null,
+  "exact": true,
+  "from": false,
+  "facilities": [],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "toolamba",
+  "name": "Toolamba Tennis Club",
+  "suburb": "Toolamba",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -36.49059,
+  "lng": 145.3438,
+  "also": [
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids"
+  ],
+  "blurb": "Four synthetic grass courts, at Toolamba Recreation Reserve, Wren Street. Lights for night play.",
+  "address": "Toolamba Recreation Reserve, Wren Street",
+  "exact": true,
+  "from": false,
+  "facilities": [
+   "Lights"
+  ],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "lockington",
+  "name": "Lockington Tennis Club",
+  "suburb": "Lockington",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -36.26577,
+  "lng": 144.53989,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids"
+  ],
+  "blurb": "Ten courts: 8 grass, 2 hard, at Burns Street.",
+  "address": "Burns Street",
+  "exact": true,
+  "from": false,
+  "facilities": [],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "kyvalley",
+  "name": "Kyvalley Tennis Club",
+  "suburb": "Ky Valley",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -36.28499,
+  "lng": 145.0062,
+  "also": [
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids"
+  ],
+  "blurb": "Four synthetic grass courts, at 520 Scobie Road.",
+  "address": "520 Scobie Road",
+  "exact": true,
+  "from": false,
+  "facilities": [],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "stfrancisxaviermontmor",
+  "name": "St Francis Xavier (Montmorency) Tennis Club",
+  "suburb": "Montmorency",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -37.7163,
+  "lng": 145.12665,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids"
+  ],
+  "blurb": null,
+  "address": "Mayona Road",
+  "exact": true,
+  "from": false,
+  "facilities": [],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "ourladyswattlepark",
+  "name": "Our Lady's Wattle Park Tennis Club",
+  "suburb": "Box Hill",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -37.82991,
+  "lng": 145.11145,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids"
+  ],
+  "blurb": null,
+  "address": "299 Elgar Road",
+  "exact": true,
+  "from": false,
+  "facilities": [],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "northbalwyn",
+  "name": "North Balwyn Tennis Club",
+  "suburb": "North Balwyn",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -37.79915,
+  "lng": 145.07766,
+  "also": [
+   "Coaching",
+   "Hot Shots Tennis for kids"
+  ],
+  "blurb": null,
+  "address": "57a Buchanan Ave",
+  "exact": true,
+  "from": false,
+  "facilities": [],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "nets",
+  "name": "Nets Tennis Club",
+  "suburb": "Nunawading",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -37.82031,
+  "lng": 145.17346,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids"
+  ],
+  "blurb": null,
+  "address": "16-20 Silver Grove",
+  "exact": true,
+  "from": false,
+  "facilities": [],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "mtpleasantuniting",
+  "name": "Mt Pleasant Uniting Tennis Club",
+  "suburb": "Forest Hill",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -37.83484,
+  "lng": 145.17798,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids"
+  ],
+  "blurb": null,
+  "address": "333A Canterbury Rd",
+  "exact": true,
+  "from": false,
+  "facilities": [],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "stmarysgborough",
+  "name": "St Marys (Gborough) Tennis Club",
+  "suburb": "Greensborough",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -37.69926,
+  "lng": 145.09989,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids",
+   "AO Holiday Programs"
+  ],
+  "blurb": null,
+  "address": "Kalparrin Gardens, 58-64 Yando St",
+  "exact": true,
+  "from": false,
+  "facilities": [],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "plenty",
+  "name": "Plenty Tennis Club",
+  "suburb": "Plenty",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -37.67125,
+  "lng": 145.12373,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids",
+   "AO Holiday Programs"
+  ],
+  "blurb": null,
+  "address": "Plenty Park, CNR MEMORIAL DRV & YAN YEAN RD",
+  "exact": true,
+  "from": false,
+  "facilities": [],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "stgregorysdonc",
+  "name": "St Gregorys (Donc) Tennis Club",
+  "suburb": "Doncaster",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -37.78079,
+  "lng": 145.12202,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids"
+  ],
+  "blurb": null,
+  "address": "Rear Church, 71 Williamsons Rd",
+  "exact": true,
+  "from": false,
+  "facilities": [],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "stjohnbaptist",
+  "name": "St John The Baptist Tennis Club",
+  "suburb": "Ferntree Gully",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -37.89021,
+  "lng": 145.29586,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids"
+  ],
+  "blurb": null,
+  "address": "5 Brenock Park Drive",
+  "exact": true,
+  "from": false,
+  "facilities": [],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "kaloramamtdandenong",
+  "name": "Kalorama Mt Dandenong Tennis Club",
+  "suburb": "Kalorama",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -37.81691,
+  "lng": 145.38021,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids"
+  ],
+  "blurb": null,
+  "address": "Kalorama Reserve, Mt Dandenong Tourist Rd",
+  "exact": true,
+  "from": false,
+  "facilities": [],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "batterhampark",
+  "name": "Batterham Park Tennis Club",
+  "suburb": "The Basin",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -37.85325,
+  "lng": 145.29984,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids"
+  ],
+  "blurb": null,
+  "address": "Batterham Reserve, Cnr Albert & Miller Rds",
+  "exact": true,
+  "from": false,
+  "facilities": [],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "patch",
+  "name": "The Patch Tennis Club",
+  "suburb": "The Patch",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -37.89086,
+  "lng": 145.39031,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids"
+  ],
+  "blurb": null,
+  "address": "5 The Patch Rd",
+  "exact": true,
+  "from": false,
+  "facilities": [],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "everton",
+  "name": "Everton Tennis Club",
+  "suburb": "Everton",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -36.4353,
+  "lng": 146.54553,
+  "also": [
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids"
+  ],
+  "blurb": "Four hard courts, at 2159 Great Alpine Rd. Lights for night play.",
+  "address": "2159 Great Alpine Rd",
+  "exact": true,
+  "from": false,
+  "facilities": [
+   "Lights"
+  ],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "benalla",
+  "name": "Benalla Lawn Tennis Club",
+  "suburb": "Benalla",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -36.54605,
+  "lng": 145.97773,
+  "also": [
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids"
+  ],
+  "blurb": "24 courts: 22 grass, 2 hard, at Ackerley Ave.",
+  "address": "Ackerley Ave",
+  "exact": true,
+  "from": false,
+  "facilities": [],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "maryborough",
+  "name": "Maryborough Lawn Tennis Club",
+  "suburb": "Maryborough",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -37.04543,
+  "lng": 143.7439,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids"
+  ],
+  "blurb": null,
+  "address": "8 Lake Road",
+  "exact": true,
+  "from": false,
+  "facilities": [],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "southbendigo",
+  "name": "South Bendigo Tennis Club",
+  "suburb": "Bendigo",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -36.77573,
+  "lng": 144.29124,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids",
+   "AO Holiday Programs"
+  ],
+  "blurb": null,
+  "address": "150 Neale St",
+  "exact": true,
+  "from": false,
+  "facilities": [],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "bendigodistrictrsl",
+  "name": "Bendigo District Rsl Tennis Club",
+  "suburb": "Long Gully",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -36.73898,
+  "lng": 144.26895,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids"
+  ],
+  "blurb": null,
+  "address": "73 Havila Road",
+  "exact": true,
+  "from": false,
+  "facilities": [],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "eaglehawk",
+  "name": "Eaglehawk Tennis Club",
+  "suburb": "Eaglehawk",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -36.72256,
+  "lng": 144.24771,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids"
+  ],
+  "blurb": null,
+  "address": "Crowther St",
+  "exact": true,
+  "from": false,
+  "facilities": [],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "axedale",
+  "name": "Axedale Tennis Club",
+  "suburb": "Axedale",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -36.79098,
+  "lng": 144.49976,
+  "also": [
+   "Coaching",
+   "Hot Shots Tennis for kids"
+  ],
+  "blurb": null,
+  "address": "Mitchell Street",
+  "exact": true,
+  "from": false,
+  "facilities": [],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "kenningtonsocial",
+  "name": "Kennington Social Tennis Club",
+  "suburb": "Kennington",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -36.76274,
+  "lng": 144.2943,
+  "also": [
+   "Coaching",
+   "Hot Shots Tennis for kids"
+  ],
+  "blurb": null,
+  "address": "Neale St",
+  "exact": true,
+  "from": false,
+  "facilities": [],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "stthereses",
+  "name": "St Thereses Tennis Club",
+  "suburb": "Kennington",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -36.76628,
+  "lng": 144.29903,
+  "also": [
+   "Coaching",
+   "Hot Shots Tennis for kids"
+  ],
+  "blurb": null,
+  "address": "Albion St",
+  "exact": true,
+  "from": false,
+  "facilities": [],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "poowong",
+  "name": "Poowong Tennis Club",
+  "suburb": "Poowong",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -38.3401,
+  "lng": 145.7647,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids",
+   "AO Holiday Programs"
+  ],
+  "blurb": null,
+  "address": "Recreation Reserve, Drouin-Poowong Road",
+  "exact": true,
+  "from": false,
+  "facilities": [],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "yarragon",
+  "name": "Yarragon Tennis Club",
+  "suburb": "Yarragon",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -38.2093,
+  "lng": 146.05848,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids"
+  ],
+  "blurb": null,
+  "address": "Market Street",
+  "exact": true,
+  "from": false,
+  "facilities": [],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "thorpdale",
+  "name": "Thorpdale Tennis Club",
+  "suburb": "Thorpdale",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -38.29172,
+  "lng": 146.18825,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids"
+  ],
+  "blurb": null,
+  "address": "Recreation Reserve, 1 Stockdales Road",
+  "exact": true,
+  "from": false,
+  "facilities": [],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "inverloch",
+  "name": "Inverloch Tennis Club",
+  "suburb": "Inverloch",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -38.62756,
+  "lng": 145.73568,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids",
+   "AO Holiday Programs"
+  ],
+  "blurb": null,
+  "address": "64 Pier Road",
+  "exact": true,
+  "from": false,
+  "facilities": [],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "warragulnorth",
+  "name": "Warragul North Tennis Club",
+  "suburb": "Warragul",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -38.14808,
+  "lng": 145.93473,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids",
+   "AO Holiday Programs"
+  ],
+  "blurb": null,
+  "address": "Charles Street",
+  "exact": true,
+  "from": false,
+  "facilities": [],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "garfield",
+  "name": "Garfield Tennis Club",
+  "suburb": "Garfield",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -38.09416,
+  "lng": 145.67746,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids"
+  ],
+  "blurb": null,
+  "address": "Beswick Street",
+  "exact": true,
+  "from": false,
+  "facilities": [],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "foster",
+  "name": "Foster Tennis Club",
+  "suburb": "Foster",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -38.65456,
+  "lng": 146.19992,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids",
+   "AO Holiday Programs"
+  ],
+  "blurb": null,
+  "address": "Pioneer Street",
+  "exact": true,
+  "from": false,
+  "facilities": [],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "dumbalknorth",
+  "name": "Dumbalk North Tennis Club",
+  "suburb": "Dumbalk Nth",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -38.50704,
+  "lng": 146.17115,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids",
+   "AO Holiday Programs"
+  ],
+  "blurb": null,
+  "address": "31 Milford Rd",
+  "exact": true,
+  "from": false,
+  "facilities": [],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "baromi",
+  "name": "Baromi Tennis Club",
+  "suburb": "Mirboo North",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -38.39845,
+  "lng": 146.16655,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids",
+   "AO Holiday Programs"
+  ],
+  "blurb": null,
+  "address": "Walter Tuck Recreation Reserve",
+  "exact": true,
+  "from": false,
+  "facilities": [],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "grantville",
+  "name": "Grantville Tennis Club",
+  "suburb": "Grantville",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -38.40466,
+  "lng": 145.53192,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids",
+   "AO Holiday Programs"
+  ],
+  "blurb": null,
+  "address": "Recreation Reserve, Bass Hwy",
+  "exact": true,
+  "from": false,
+  "facilities": [],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "yackandandah",
+  "name": "Yackandandah Tennis Club",
+  "suburb": "Yackandandah",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -36.31642,
+  "lng": 146.83666,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids",
+   "AO Holiday Programs"
+  ],
+  "blurb": "Four courts: 2 hard, 2 synthetic grass, at Sports Park, Wellsford Street. Lights for night play.",
+  "address": "Sports Park, Wellsford Street",
+  "exact": true,
+  "from": false,
+  "facilities": [
+   "Lights"
+  ],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "chiltern",
+  "name": "Chiltern Tennis Club",
+  "suburb": "Chiltern",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -36.15114,
+  "lng": 146.61318,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids",
+   "AO Holiday Programs"
+  ],
+  "blurb": "Four hard courts, at Conness Street. Lights for night play.",
+  "address": "Conness Street",
+  "exact": true,
+  "from": false,
+  "facilities": [
+   "Lights"
+  ],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "stlouisdemontfort",
+  "name": "St Louis De Montfort Tennis Club",
+  "suburb": "Aspendale",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -38.01718,
+  "lng": 145.10251,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids",
+   "AO Holiday Programs"
+  ],
+  "blurb": "Four clay courts, at Rear St Louis Church, Dolphin Street. Lights for night play.",
+  "address": "Rear St Louis Church, Dolphin Street",
+  "exact": true,
+  "from": false,
+  "facilities": [
+   "Lights"
+  ],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "stpatricksmentone",
+  "name": "St Patricks (Mentone) Tennis Club",
+  "suburb": "Mentone",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -37.98375,
+  "lng": 145.0707,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids"
+  ],
+  "blurb": "Four synthetic grass courts, at Corner of Warrigal Rd & Childers St. Lights for night play.",
+  "address": "Corner of Warrigal Rd & Childers St",
+  "exact": true,
+  "from": false,
+  "facilities": [
+   "Lights"
+  ],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "longisland",
+  "name": "Long Island Tennis Club",
+  "suburb": "Frankston",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -38.12924,
+  "lng": 145.12343,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids",
+   "AO Holiday Programs"
+  ],
+  "blurb": null,
+  "address": "4 Gould St",
+  "exact": true,
+  "from": false,
+  "facilities": [],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "stellamaris",
+  "name": "Stella Maris Tennis Club",
+  "suburb": "Beaumaris",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -37.98195,
+  "lng": 145.03898,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids",
+   "AO Holiday Programs"
+  ],
+  "blurb": null,
+  "address": "Charlotte Road",
+  "exact": true,
+  "from": false,
+  "facilities": [],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "southhawthorn",
+  "name": "South Hawthorn Tennis Club",
+  "suburb": "Hawthorn East",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -37.84085,
+  "lng": 145.04863,
+  "also": [
+   "Coaching",
+   "Hot Shots Tennis for kids"
+  ],
+  "blurb": null,
+  "address": "9 Anderson Road.",
+  "exact": true,
+  "from": false,
+  "facilities": [],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "stleonardsuniting",
+  "name": "St Leonards Uniting Tennis Club",
+  "suburb": "Brighton Beach",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -37.92648,
+  "lng": 144.99544,
+  "also": [
+   "Coaching",
+   "Cardio Tennis"
+  ],
+  "blurb": null,
+  "address": "Wolseley Grove",
+  "exact": true,
+  "from": false,
+  "facilities": [],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "middlebrighton",
+  "name": "Middle Brighton Tennis Club",
+  "suburb": "Brighton",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -37.90689,
+  "lng": 145.00444,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids",
+   "AO Holiday Programs"
+  ],
+  "blurb": null,
+  "address": "30A Willansby Ave",
+  "exact": true,
+  "from": false,
+  "facilities": [],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "prahrangardens",
+  "name": "Prahran Gardens Tennis Club",
+  "suburb": "Prahran",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -37.84821,
+  "lng": 144.99534,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids"
+  ],
+  "blurb": null,
+  "address": "42 Essex st",
+  "exact": true,
+  "from": false,
+  "facilities": [],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "hawksburn",
+  "name": "Hawksburn Tennis Club",
+  "suburb": "South Yarra",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -37.84181,
+  "lng": 145.00086,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids"
+  ],
+  "blurb": null,
+  "address": "12 Bunalbo Avenue",
+  "exact": true,
+  "from": false,
+  "facilities": [],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "royalsouthyarra",
+  "name": "Royal South Yarra Lawn Tennis Club",
+  "suburb": "Toorak",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -37.83533,
+  "lng": 145.00614,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids"
+  ],
+  "blurb": null,
+  "address": "Williams Road North",
+  "exact": true,
+  "from": false,
+  "facilities": [],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "standrewsmiddbrighton",
+  "name": "St Andrews (Midd Brighton) Tennis Club",
+  "suburb": "Middle Brighton",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -37.91162,
+  "lng": 144.99335,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids"
+  ],
+  "blurb": null,
+  "address": "Corner of Church & St Andrews Sts",
+  "exact": true,
+  "from": false,
+  "facilities": [],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "stjosephsewick",
+  "name": "St Josephs (E'Wick) Tennis Club",
+  "suburb": "Elsternwick",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -37.88318,
+  "lng": 145.00527,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids",
+   "AO Holiday Programs"
+  ],
+  "blurb": null,
+  "address": "Corner of Orrong Rd & Sandham St",
+  "exact": true,
+  "from": false,
+  "facilities": [],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "stfinbars",
+  "name": "St Finbar's Tennis Club",
+  "suburb": "East Brighton",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -37.91735,
+  "lng": 145.01485,
+  "also": [
+   "Coaching"
+  ],
+  "blurb": null,
+  "address": "St Finbar's Crescent",
+  "exact": true,
+  "from": false,
+  "facilities": [],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "stjoanofarc",
+  "name": "St Joan Of Arc Tennis Club",
+  "suburb": "Brighton",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -37.92038,
+  "lng": 144.99431,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids",
+   "AO Holiday Programs"
+  ],
+  "blurb": null,
+  "address": "3 Wallace Grove",
+  "exact": true,
+  "from": false,
+  "facilities": [],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "highfieldrdunitingchur",
+  "name": "Highfield Rd Uniting Church Tennis Club",
+  "suburb": "Canterbury",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -37.83109,
+  "lng": 145.08594,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids"
+  ],
+  "blurb": null,
+  "address": "Corner of Highfield Rd & Albion St",
+  "exact": true,
+  "from": false,
+  "facilities": [],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "ormond",
+  "name": "Ormond Tennis Club",
+  "suburb": "Ormond",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -37.89904,
+  "lng": 145.03773,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids",
+   "AO Holiday Programs"
+  ],
+  "blurb": null,
+  "address": null,
+  "exact": true,
+  "from": false,
+  "facilities": [],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "glenhuntly2",
+  "name": "Glenhuntly Tennis Club",
+  "suburb": "Caulfield East",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -37.88545,
+  "lng": 145.03935,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids"
+  ],
+  "blurb": null,
+  "address": "Glen Huntly Park, Neerim Road",
+  "exact": true,
+  "from": false,
+  "facilities": [],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "eastcroydonkilsyth",
+  "name": "East Croydon Kilsyth Tennis Club",
+  "suburb": "Croydon",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -37.79234,
+  "lng": 145.30363,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids"
+  ],
+  "blurb": null,
+  "address": "Corner of Hull Rd & Sabato St",
+  "exact": true,
+  "from": false,
+  "facilities": [],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "leopold",
+  "name": "Leopold Tennis Club",
+  "suburb": "Leopold",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -38.19403,
+  "lng": 144.44841,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids",
+   "AO Holiday Programs"
+  ],
+  "blurb": "Nine courts: 6 cushioned hard, 3 hard, at Corner of Melaluka & Queenscliff Rd. Lights for night play.",
+  "address": "Corner of Melaluka & Queenscliff Rd",
+  "exact": true,
+  "from": false,
+  "facilities": [
+   "Lights"
+  ],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "geelong",
+  "name": "Geelong Lawn Tennis Club",
+  "suburb": "Belmont",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -38.16763,
+  "lng": 144.34912,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids",
+   "AO Holiday Programs"
+  ],
+  "blurb": "28 courts: 8 clay, 7 cushioned hard, 13 grass, at 12-20 Sommers Street. Lights for night play.",
+  "address": "12-20 Sommers Street",
+  "exact": true,
+  "from": false,
+  "facilities": [
+   "Lights"
+  ],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "torquay",
+  "name": "Torquay Tennis Club",
+  "suburb": "Torquay",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -38.33653,
+  "lng": 144.31598,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids",
+   "AO Holiday Programs"
+  ],
+  "blurb": "Six synthetic grass courts, at Spring Creek Reserve., Surf coast highway. Lights for night play.",
+  "address": "Spring Creek Reserve., Surf coast highway",
+  "exact": true,
+  "from": false,
+  "facilities": [
+   "Lights"
+  ],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "rochester",
+  "name": "Rochester Lawn Tennis Club",
+  "suburb": "Rochester",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -36.35234,
+  "lng": 144.56493,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids"
+  ],
+  "blurb": null,
+  "address": "Corner of Diggora & Echuca Road",
+  "exact": true,
+  "from": false,
+  "facilities": [],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "colbinabbin",
+  "name": "Colbinabbin Tennis Club",
+  "suburb": "Colbinabbin",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -36.58758,
+  "lng": 144.80127,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids"
+  ],
+  "blurb": null,
+  "address": "Colbinabbin Recreation Reserve",
+  "exact": true,
+  "from": false,
+  "facilities": [],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "pyramidhill4",
+  "name": "Pyramid Hill 4 Courts Tennis Club",
+  "suburb": "Pyramid Hill",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -36.05517,
+  "lng": 144.11901,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids"
+  ],
+  "blurb": null,
+  "address": "Victoria Street",
+  "exact": true,
+  "from": false,
+  "facilities": [],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "dingeedistrict",
+  "name": "Dingee & District Lawn Tennis Courts",
+  "suburb": "Dingee",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -36.37038,
+  "lng": 144.2395,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids"
+  ],
+  "blurb": null,
+  "address": "Dingee-Rochester Road",
+  "exact": true,
+  "from": false,
+  "facilities": [],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "kyabram",
+  "name": "Kyabram Lawn Tennis Club",
+  "suburb": "Kyabram",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -36.31908,
+  "lng": 145.04564,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids",
+   "AO Holiday Programs"
+  ],
+  "blurb": null,
+  "address": "Corner of Fischer St & Lake Road",
+  "exact": true,
+  "from": false,
+  "facilities": [],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "tallyho",
+  "name": "Tally Ho Tennis Club",
+  "suburb": "Mount Waverley",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -37.86217,
+  "lng": 145.14456,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids"
+  ],
+  "blurb": "Seven courts: 5 cushioned hard, 2 hard, at Tally Ho Reserve, Bennett Ave. Lights for night play.",
+  "address": "Tally Ho Reserve, Bennett Ave",
+  "exact": true,
+  "from": false,
+  "facilities": [
+   "Lights"
+  ],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "glenbervie",
+  "name": "Glenbervie Tennis Club",
+  "suburb": "Essendon",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -37.74531,
+  "lng": 144.92032,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids",
+   "AO Holiday Programs"
+  ],
+  "blurb": "Two hard courts, at Rear 180 Napier St. Lights for night play.",
+  "address": "Rear 180 Napier St",
+  "exact": true,
+  "from": false,
+  "facilities": [
+   "Lights"
+  ],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "corpuschristiglenroy",
+  "name": "Corpus Christi Tennis Club (Glenroy)",
+  "suburb": "Glenroy",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -37.70288,
+  "lng": 144.92287,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids",
+   "AO Holiday Programs"
+  ],
+  "blurb": "Three synthetic grass courts, at 146 Melbourne Avenue. Lights for night play.",
+  "address": "146 Melbourne Avenue",
+  "exact": true,
+  "from": false,
+  "facilities": [
+   "Lights"
+  ],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "yarraville",
+  "name": "Yarraville Tennis Courts",
+  "suburb": "Yarraville",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -37.81555,
+  "lng": 144.88322,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids",
+   "AO Holiday Programs"
+  ],
+  "blurb": null,
+  "address": "203-205 Williamstown Road",
+  "exact": true,
+  "from": false,
+  "facilities": [],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "ourladyofnativity",
+  "name": "Our Lady Of The Nativity Tennis Club",
+  "suburb": "West Essendon",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -37.75669,
+  "lng": 144.89717,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids",
+   "AO Holiday Programs"
+  ],
+  "blurb": "Three courts: 2 clay, 1 synthetic grass, at Fawkner Street. Lights for night play.",
+  "address": "Fawkner Street",
+  "exact": true,
+  "from": false,
+  "facilities": [
+   "Lights"
+  ],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "stmarksfawkner",
+  "name": "St Marks (Fawkner) Tennis Club",
+  "suburb": "Fawkner",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -37.71619,
+  "lng": 144.96418,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids",
+   "AO Holiday Programs"
+  ],
+  "blurb": "Three clay courts, at Lee St.",
+  "address": "Lee St",
+  "exact": true,
+  "from": false,
+  "facilities": [],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "glenroy",
+  "name": "Glenroy Tennis Club",
+  "suburb": "Glenroy",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -37.69782,
+  "lng": 144.92309,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids",
+   "AO Holiday Programs"
+  ],
+  "blurb": null,
+  "address": "1 Ash Court, ATC Reserve",
+  "exact": true,
+  "from": false,
+  "facilities": [],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "stdominicsbmeadows",
+  "name": "St Dominics B'Meadows Tennis Club",
+  "suburb": "Broadmeadows",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -37.68542,
+  "lng": 144.92319,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids",
+   "AO Holiday Programs"
+  ],
+  "blurb": "Two hard courts, at 382-384 Camp Rd.",
+  "address": "382-384 Camp Rd",
+  "exact": true,
+  "from": false,
+  "facilities": [],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "sttheresesessendon",
+  "name": "St Thereses (Essendon) Tennis Club",
+  "suburb": "Essendon",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -37.75072,
+  "lng": 144.9092,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids",
+   "AO Holiday Programs"
+  ],
+  "blurb": "Three synthetic grass courts, at 48a Lincoln Rd. Lights for night play.",
+  "address": "48a Lincoln Rd",
+  "exact": true,
+  "from": false,
+  "facilities": [
+   "Lights"
+  ],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "stvincents",
+  "name": "St Vincent's Tennis Club",
+  "suburb": "Strathmore",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -37.74245,
+  "lng": 144.92531,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids"
+  ],
+  "blurb": "Two clay courts, at 13 Rosebank Ave. Lights for night play.",
+  "address": "13 Rosebank Ave",
+  "exact": true,
+  "from": false,
+  "facilities": [
+   "Lights"
+  ],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "barryroad",
+  "name": "Barry Road Tennis Club",
+  "suburb": "Thomastown",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -37.67133,
+  "lng": 144.99802,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids",
+   "AO Holiday Programs"
+  ],
+  "blurb": null,
+  "address": "Barry Road",
+  "exact": true,
+  "from": false,
+  "facilities": [],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "truganina",
+  "name": "Truganina Tennis Club",
+  "suburb": "Truganina",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -37.82944,
+  "lng": 144.72081,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids",
+   "AO Holiday Programs"
+  ],
+  "blurb": null,
+  "address": "73 Alcock Road",
+  "exact": true,
+  "from": false,
+  "facilities": [],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "ststephens",
+  "name": "St Stephens Tennis Club",
+  "suburb": "Williamstown",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -37.85258,
+  "lng": 144.88889,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids",
+   "AO Holiday Programs"
+  ],
+  "blurb": "Two synthetic grass courts, at 179 Melbourne Road, (rear church).",
+  "address": "179 Melbourne Road, (rear church)",
+  "exact": true,
+  "from": false,
+  "facilities": [],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "williamslanding",
+  "name": "Williams Landing Tennis Club",
+  "suburb": "Williams Landing",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -37.86205,
+  "lng": 144.7502,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids",
+   "AO Holiday Programs"
+  ],
+  "blurb": null,
+  "address": "44 Williams Landing Boulevard",
+  "exact": true,
+  "from": false,
+  "facilities": [],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "meredith",
+  "name": "Meredith Tennis Club",
+  "suburb": "Meredith",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -37.84699,
+  "lng": 144.07355,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids"
+  ],
+  "blurb": "Six hard courts, at Meredith Recreation Reserve, Wilson Street. Lights for night play.",
+  "address": "Meredith Recreation Reserve, Wilson Street",
+  "exact": true,
+  "from": false,
+  "facilities": [
+   "Lights"
+  ],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "murtoa",
+  "name": "Murtoa Tennis Club",
+  "suburb": "Murtoa",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -36.61931,
+  "lng": 142.46568,
+  "also": [
+   "Hot Shots Tennis for kids"
+  ],
+  "blurb": "Four hard courts, at Lake Street.",
+  "address": "Lake Street",
+  "exact": true,
+  "from": false,
+  "facilities": [],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "boort",
+  "name": "Boort Lawn Tennis Club",
+  "suburb": "Boort",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -36.11707,
+  "lng": 143.72717,
+  "also": [
+   "Hot Shots Tennis for kids"
+  ],
+  "blurb": "14 grass courts, at Godfrey St.",
+  "address": "Godfrey St",
+  "exact": true,
+  "from": false,
+  "facilities": [],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "wycheproofdistrict",
+  "name": "Wycheproof & District Lawn Tennis Club",
+  "suburb": "Wycheproof",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -36.07276,
+  "lng": 143.2274,
+  "also": [
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids"
+  ],
+  "blurb": "16 courts: 14 grass, 2 synthetic grass, at Calder Hwy. Lights for night play.",
+  "address": "Calder Hwy",
+  "exact": true,
+  "from": false,
+  "facilities": [
+   "Lights"
+  ],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "syndal",
+  "name": "Syndal Tennis Club",
+  "suburb": "Mt Waverley",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -37.86783,
+  "lng": 145.14671,
+  "also": [
+   "Coaching",
+   "Hot Shots Tennis for kids"
+  ],
+  "blurb": "Four clay courts, at 24 Baily Street.",
+  "address": "24 Baily Street",
+  "exact": true,
+  "from": false,
+  "facilities": [],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "yinnar",
+  "name": "Yinnar Tennis Club",
+  "suburb": "Yinnar",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -38.32708,
+  "lng": 146.33729,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids"
+  ],
+  "blurb": "Four hard courts, at Jumbuk Rd.",
+  "address": "Jumbuk Rd",
+  "exact": true,
+  "from": false,
+  "facilities": [],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "trafalgar",
+  "name": "Trafalgar Tennis Club",
+  "suburb": "Trafalgar",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -38.21231,
+  "lng": 146.15411,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids"
+  ],
+  "blurb": "Six hard courts, at Contingent Street. Lights for night play.",
+  "address": "Contingent Street",
+  "exact": true,
+  "from": false,
+  "facilities": [
+   "Lights"
+  ],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "fishcreek",
+  "name": "Fish Creek Tennis Club",
+  "suburb": "Fish Creek",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -38.69043,
+  "lng": 146.08134,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids",
+   "AO Holiday Programs"
+  ],
+  "blurb": "Six hard courts, at Terrill Park. Lights for night play.",
+  "address": "Terrill Park",
+  "exact": true,
+  "from": false,
+  "facilities": [
+   "Lights"
+  ],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "stleonards",
+  "name": "St Leonards Tennis Club",
+  "suburb": "St Leonards",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -38.17335,
+  "lng": 144.71875,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids",
+   "AO Holiday Programs"
+  ],
+  "blurb": "Two cushioned hard courts, at Harvey Park.",
+  "address": "Harvey Park",
+  "exact": true,
+  "from": false,
+  "facilities": [],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "drysdale",
+  "name": "Drysdale Tennis Club",
+  "suburb": "Drysdale",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -38.16879,
+  "lng": 144.5742,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids",
+   "AO Holiday Programs"
+  ],
+  "blurb": "Six courts: 3 hard, 3 synthetic grass, at 57 - 73 Collins Street. Lights for night play.",
+  "address": "57 - 73 Collins Street",
+  "exact": true,
+  "from": false,
+  "facilities": [
+   "Lights"
+  ],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "stmarysgeelong",
+  "name": "St Marys (Geelong) Tennis Club",
+  "suburb": "Geelong",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -38.16429,
+  "lng": 144.37469,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids",
+   "AO Holiday Programs"
+  ],
+  "blurb": "Four courts: 2 hard, 2 synthetic grass, at Godfrey St, Thomson Reserve.",
+  "address": "Godfrey St, Thomson Reserve",
+  "exact": true,
+  "from": false,
+  "facilities": [],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "robinvale",
+  "name": "Robinvale Tennis Club",
+  "suburb": "Robinvale",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -34.5825,
+  "lng": 142.77151,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids"
+  ],
+  "blurb": null,
+  "address": "1 Riverside Park",
+  "exact": true,
+  "from": false,
+  "facilities": [],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "mildura",
+  "name": "Mildura Lawn Tennis Club",
+  "suburb": "Mildura",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -34.177,
+  "lng": 142.16169,
+  "also": [
+   "Coaching",
+   "Hot Shots Tennis for kids"
+  ],
+  "blurb": null,
+  "address": "Hugh King Dve",
+  "exact": true,
+  "from": false,
+  "facilities": [],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "coldstream",
+  "name": "Coldstream Tennis Club",
+  "suburb": "Coldstream",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -37.72951,
+  "lng": 145.38149,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids",
+   "AO Holiday Programs"
+  ],
+  "blurb": "Four clay courts, at Halley Supple Reserve, Southgate Way. Lights for night play.",
+  "address": "Halley Supple Reserve, Southgate Way",
+  "exact": true,
+  "from": false,
+  "facilities": [
+   "Lights"
+  ],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "tangambalanga",
+  "name": "Tangambalanga Tennis Club",
+  "suburb": "Tangambalanga",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -36.25113,
+  "lng": 147.02839,
+  "also": [
+   "Hot Shots Tennis for kids"
+  ],
+  "blurb": "Four synthetic grass courts, at Kiewa East Rd. Lights for night play.",
+  "address": "Kiewa East Rd",
+  "exact": true,
+  "from": false,
+  "facilities": [
+   "Lights"
+  ],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "corryong",
+  "name": "Corryong Tennis Club",
+  "suburb": "Corryong",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -36.19239,
+  "lng": 147.90252,
+  "also": [
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids"
+  ],
+  "blurb": "Eight courts: 2 hard, 6 synthetic grass, at Showground Drive.",
+  "address": "Showground Drive",
+  "exact": true,
+  "from": false,
+  "facilities": [],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "myrtleford",
+  "name": "Myrtleford Lawn Tennis Club",
+  "suburb": "Myrtleford",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -36.56244,
+  "lng": 146.72451,
+  "also": [
+   "Coaching",
+   "Hot Shots Tennis for kids"
+  ],
+  "blurb": "15 courts: 6 cushioned hard, 9 grass, at Myrtle Street.",
+  "address": "Myrtle Street",
+  "exact": true,
+  "from": false,
+  "facilities": [],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "longford",
+  "name": "Longford Tennis Club",
+  "suburb": "Longford",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -38.16226,
+  "lng": 147.08726,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids",
+   "AO Holiday Programs"
+  ],
+  "blurb": "Two hard courts, at Longford Reserve.",
+  "address": "Longford Reserve",
+  "exact": true,
+  "from": false,
+  "facilities": [],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "seaspray",
+  "name": "Seaspray Tennis Club",
+  "suburb": "Seaspray",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -38.37459,
+  "lng": 147.18955,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids",
+   "AO Holiday Programs"
+  ],
+  "blurb": "Four hard courts, at Futcher St.",
+  "address": "Futcher St",
+  "exact": true,
+  "from": false,
+  "facilities": [],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "flynn",
+  "name": "Flynn Tennis Club",
+  "suburb": "Flynn",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -38.17118,
+  "lng": 146.69218,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids"
+  ],
+  "blurb": "Four hard courts, at Widdis Way.",
+  "address": "Widdis Way",
+  "exact": true,
+  "from": false,
+  "facilities": [],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "tyers",
+  "name": "Tyers Tennis Club",
+  "suburb": "Tyers",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -38.15107,
+  "lng": 146.47832,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids"
+  ],
+  "blurb": "Four hard courts, at Main Road, Recreation Reserve.",
+  "address": "Main Road, Recreation Reserve",
+  "exact": true,
+  "from": false,
+  "facilities": [],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "hazelwoodnorth",
+  "name": "Hazelwood North Tennis Club",
+  "suburb": "Hazelwood North",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -38.26893,
+  "lng": 146.44855,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids"
+  ],
+  "blurb": "Four hard courts, at Church Road.",
+  "address": "Church Road",
+  "exact": true,
+  "from": false,
+  "facilities": [],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "glengarry",
+  "name": "Glengarry Tennis Club",
+  "suburb": "Glengarry",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -38.1278,
+  "lng": 146.569,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids"
+  ],
+  "blurb": "Four hard courts, at Cairnbrook Road. Lights for night play.",
+  "address": "Cairnbrook Road",
+  "exact": true,
+  "from": false,
+  "facilities": [
+   "Lights"
+  ],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "toongabbie",
+  "name": "Toongabbie Tennis Club",
+  "suburb": "Toongabbie",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -38.06042,
+  "lng": 146.63118,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids"
+  ],
+  "blurb": "Two hard courts, at Maffra Road.",
+  "address": "Maffra Road",
+  "exact": true,
+  "from": false,
+  "facilities": [],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "newborough",
+  "name": "Newborough Tennis Club",
+  "suburb": "Newborough",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -38.1818,
+  "lng": 146.29823,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids"
+  ],
+  "blurb": "Eight hard courts, at Monash Road.",
+  "address": "Monash Road",
+  "exact": true,
+  "from": false,
+  "facilities": [],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "willowgrove",
+  "name": "Willow Grove Tennis Club",
+  "suburb": "Willow Grove",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -38.07032,
+  "lng": 146.17775,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids"
+  ],
+  "blurb": "Four hard courts, at Main Road. Lights for night play.",
+  "address": "Main Road",
+  "exact": true,
+  "from": false,
+  "facilities": [
+   "Lights"
+  ],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "sale",
+  "name": "Sale Tennis Club",
+  "suburb": "Sale",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -38.11703,
+  "lng": 147.07807,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids",
+   "AO Holiday Programs"
+  ],
+  "blurb": "18 courts: 14 clay, 4 hard, at Stephenson Park, 51 Guthridge Parade. Lights for night play.",
+  "address": "Stephenson Park, 51 Guthridge Parade",
+  "exact": true,
+  "from": false,
+  "facilities": [
+   "Lights"
+  ],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "seville",
+  "name": "Seville Tennis Club",
+  "suburb": "Seville",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -37.78079,
+  "lng": 145.4617,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids",
+   "AO Holiday Programs"
+  ],
+  "blurb": null,
+  "address": "Seville Recreation Reserve, Monbulk-Seville Rd",
+  "exact": true,
+  "from": false,
+  "facilities": [],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "devonmeadows",
+  "name": "Devon Meadows Tennis Club",
+  "suburb": "Devon Meadows",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -38.15551,
+  "lng": 145.30298,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids",
+   "AO Holiday Programs"
+  ],
+  "blurb": "Four clay courts. Lights for night play.",
+  "address": null,
+  "exact": true,
+  "from": false,
+  "facilities": [
+   "Lights"
+  ],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "caseyfields",
+  "name": "Casey Fields Tennis Centre",
+  "suburb": "Cranbourne",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -38.11808,
+  "lng": 145.30756,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids",
+   "AO Holiday Programs"
+  ],
+  "blurb": "Twelve courts: 10 clay, 2 hard, at 160 Berwick - Cranbourne Rd. Lights for night play.",
+  "address": "160 Berwick - Cranbourne Rd",
+  "exact": true,
+  "from": false,
+  "facilities": [
+   "Lights"
+  ],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "cranbournesouth",
+  "name": "Cranbourne South Tennis Club",
+  "suburb": "Cranbourne South",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": 40.36952,
+  "lng": -74.45401,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids",
+   "AO Holiday Programs"
+  ],
+  "blurb": "Four courts: 2 hard, 2 synthetic grass, at 166 Browns Rd. Lights for night play.",
+  "address": "166 Browns Rd",
+  "exact": true,
+  "from": false,
+  "facilities": [
+   "Lights"
+  ],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "cranbournesouth2",
+  "name": "Cranbourne South Tennis Club",
+  "suburb": "Cranbourne South",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -38.14688,
+  "lng": 145.23281,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids",
+   "AO Holiday Programs"
+  ],
+  "blurb": null,
+  "address": "158/160-166 Browns Rd, Cranbourne South",
+  "exact": true,
+  "from": false,
+  "facilities": [],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "cranbournegrantstreet",
+  "name": "Cranbourne Tennis Club (Grant Street)",
+  "suburb": "Cranbourne",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -38.11388,
+  "lng": 145.28076,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids"
+  ],
+  "blurb": null,
+  "address": "Grant Street",
+  "exact": true,
+  "from": false,
+  "facilities": [],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "tyabb",
+  "name": "Tyabb Tennis Club",
+  "suburb": "Tyabb",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -38.25655,
+  "lng": 145.19133,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids",
+   "AO Holiday Programs"
+  ],
+  "blurb": "Four clay courts, at 1475 Frankston-Flinders Rd. Lights for night play.",
+  "address": "1475 Frankston-Flinders Rd",
+  "exact": true,
+  "from": false,
+  "facilities": [
+   "Lights"
+  ],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "shoreham",
+  "name": "Shoreham Tennis Club",
+  "suburb": "Shoreham",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -38.42822,
+  "lng": 145.04525,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids",
+   "AO Holiday Programs"
+  ],
+  "blurb": "Four hard courts, at Cliff Rd.",
+  "address": "Cliff Rd",
+  "exact": true,
+  "from": false,
+  "facilities": [],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "somers",
+  "name": "Somers Tennis Club",
+  "suburb": "Somers",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -38.39027,
+  "lng": 145.16392,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids",
+   "AO Holiday Programs"
+  ],
+  "blurb": "Four courts: 2 cushioned hard, 1 hard, 1 synthetic grass, at RW Stone Reserve, Camp Hill Road. Lights for night play.",
+  "address": "RW Stone Reserve, Camp Hill Road",
+  "exact": true,
+  "from": false,
+  "facilities": [
+   "Lights"
+  ],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "lakesentrance",
+  "name": "Lakes Entrance Tennis Club",
+  "suburb": "Lakes Entrance",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -37.87114,
+  "lng": 148.00494,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids"
+  ],
+  "blurb": "Ten courts: 2 hard, 8 synthetic grass, at Palmers Rd. Lights for night play.",
+  "address": "Palmers Rd",
+  "exact": true,
+  "from": false,
+  "facilities": [
+   "Lights"
+  ],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "maffra",
+  "name": "Maffra Lawn Tennis Club",
+  "suburb": "Maffra",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -37.96352,
+  "lng": 146.97136,
+  "also": [
+   "Coaching"
+  ],
+  "blurb": null,
+  "address": "Duke Street",
+  "exact": true,
+  "from": false,
+  "facilities": [],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "cardinia",
+  "name": "Cardinia Tennis Club",
+  "suburb": "Cardinia",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -38.1468,
+  "lng": 145.4278,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids"
+  ],
+  "blurb": "Four hard courts, at Recreation Res, Ballarto Rd.",
+  "address": "Recreation Res, Ballarto Rd",
+  "exact": true,
+  "from": false,
+  "facilities": [],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "narnargoon",
+  "name": "Nar Nar Goon Tennis Club",
+  "suburb": "Nar Nar Goon",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -38.08312,
+  "lng": 145.57294,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids"
+  ],
+  "blurb": "Three hard courts, at Spencer St.",
+  "address": "Spencer St",
+  "exact": true,
+  "from": false,
+  "facilities": [],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "invermay",
+  "name": "Invermay Tennis Club",
+  "suburb": "Invermay",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -37.5223,
+  "lng": 143.87494,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids",
+   "AO Holiday Programs"
+  ],
+  "blurb": "Four hard courts, at 10-46 Muscatel St.",
+  "address": "10-46 Muscatel St",
+  "exact": true,
+  "from": false,
+  "facilities": [],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "tatyoon",
+  "name": "Tatyoon Tennis Club",
+  "suburb": "Tatyoon",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -37.52292,
+  "lng": 142.94413,
+  "also": [
+   "Hot Shots Tennis for kids"
+  ],
+  "blurb": null,
+  "address": "2716 Tatyoon Rd",
+  "exact": true,
+  "from": false,
+  "facilities": [],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "queenscliff",
+  "name": "Queenscliff Tennis Club",
+  "suburb": "Queenscliff",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -38.27193,
+  "lng": 144.65786,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids"
+  ],
+  "blurb": "Four hard courts, at 118 Hesse Street.",
+  "address": "118 Hesse Street",
+  "exact": true,
+  "from": false,
+  "facilities": [],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "nagambie",
+  "name": "Nagambie Tennis Club",
+  "suburb": "Nagambie",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -36.78556,
+  "lng": 145.15579,
+  "also": [
+   "Coaching",
+   "Hot Shots Tennis for kids"
+  ],
+  "blurb": null,
+  "address": "Glass Street",
+  "exact": true,
+  "from": false,
+  "facilities": [],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "shepparton",
+  "name": "Shepparton Lawn Tennis Club",
+  "suburb": "Shepparton",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": 145.39608,
+  "lng": -36.38493,
+  "also": [
+   "Coaching"
+  ],
+  "blurb": null,
+  "address": "196 Welsford St",
+  "exact": true,
+  "from": false,
+  "facilities": [],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "tatura",
+  "name": "Tatura Lawn Tennis Club",
+  "suburb": "Tatura",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -36.44525,
+  "lng": 145.23148,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids"
+  ],
+  "blurb": null,
+  "address": "35-41 Albert Street",
+  "exact": true,
+  "from": false,
+  "facilities": [],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "stalbansgeelong",
+  "name": "St Albans (Geelong) Tennis Club",
+  "suburb": "East Geelong",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -38.16272,
+  "lng": 144.38565,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids"
+  ],
+  "blurb": "Five hard courts, at Boundary Rd. Lights for night play.",
+  "address": "Boundary Rd",
+  "exact": true,
+  "from": false,
+  "facilities": [
+   "Lights"
+  ],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "allsaints",
+  "name": "All Saints' Tennis Club",
+  "suburb": "Newton",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -38.15398,
+  "lng": 144.33967,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids"
+  ],
+  "blurb": "Two cushioned hard courts, at 113 Noble St.",
+  "address": "113 Noble St",
+  "exact": true,
+  "from": false,
+  "facilities": [],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "cliftonsprings",
+  "name": "Clifton Springs Tennis Club",
+  "suburb": "Clifton Springs",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -38.16222,
+  "lng": 144.55332,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids"
+  ],
+  "blurb": "Eight courts: 2 cushioned hard, 4 hard, 2 synthetic grass, at Jetty Road. Lights for night play.",
+  "address": "Jetty Road",
+  "exact": true,
+  "from": false,
+  "facilities": [
+   "Lights"
+  ],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "westbourne",
+  "name": "Westbourne Tennis Club",
+  "suburb": "Truganina",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -37.84976,
+  "lng": 144.72582,
+  "also": [
+   "Coaching"
+  ],
+  "blurb": null,
+  "address": "300 Sayers Rd",
+  "exact": true,
+  "from": false,
+  "facilities": [],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "eppingnorth",
+  "name": "Epping North Tennis Club",
+  "suburb": "Epping",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -37.62762,
+  "lng": 145.00919,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids",
+   "AO Holiday Programs"
+  ],
+  "blurb": null,
+  "address": "Prism Park, Shields Street",
+  "exact": true,
+  "from": false,
+  "facilities": [],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "wattleglen",
+  "name": "Wattle Glen Tennis Club",
+  "suburb": "Wattle Glen",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -37.66759,
+  "lng": 145.18438,
+  "also": [
+   "Coaching",
+   "Hot Shots Tennis for kids",
+   "AO Holiday Programs"
+  ],
+  "blurb": null,
+  "address": "35 Kangaroo Ground Rd",
+  "exact": true,
+  "from": false,
+  "facilities": [],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "tynong",
+  "name": "Tynong Tennis Club",
+  "suburb": "Tynong",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -38.0868,
+  "lng": 145.62658,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids"
+  ],
+  "blurb": null,
+  "address": "Park Road",
+  "exact": true,
+  "from": false,
+  "facilities": [],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "teesdale",
+  "name": "Teesdale Tennis Club",
+  "suburb": "Teesdale",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -38.02476,
+  "lng": 144.04236,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids"
+  ],
+  "blurb": null,
+  "address": "1164 Bannockburn-Shelford Rd",
+  "exact": true,
+  "from": false,
+  "facilities": [],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "girgarre",
+  "name": "Girgarre Tennis Club",
+  "suburb": "Girgarre",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -36.39763,
+  "lng": 144.97548,
+  "also": [
+   "Hot Shots Tennis for kids"
+  ],
+  "blurb": "Four hard courts, at School Road. Lights for night play.",
+  "address": "School Road",
+  "exact": true,
+  "from": false,
+  "facilities": [
+   "Lights"
+  ],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "gunbower",
+  "name": "Gunbower Lawn Tennis Club",
+  "suburb": "Gunbower",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -35.95158,
+  "lng": 144.3732,
+  "also": [
+   "Hot Shots Tennis for kids"
+  ],
+  "blurb": "Five courts: 4 grass, 1 hard, at 121 Gunbower Island Road.",
+  "address": "121 Gunbower Island Road",
+  "exact": true,
+  "from": false,
+  "facilities": [],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "pantonhill",
+  "name": "Panton Hill Tennis Club",
+  "suburb": "Panton Hill",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -37.64346,
+  "lng": 145.24032,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids",
+   "AO Holiday Programs"
+  ],
+  "blurb": "Two synthetic grass courts. Lights for night play.",
+  "address": null,
+  "exact": true,
+  "from": false,
+  "facilities": [
+   "Lights"
+  ],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "standrews",
+  "name": "St Andrews Tennis Club",
+  "suburb": "St Andrews",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -37.59968,
+  "lng": 145.2753,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids",
+   "AO Holiday Programs"
+  ],
+  "blurb": "Four synthetic grass courts, at Caledonia Street.. Lights for night play.",
+  "address": "Caledonia Street.",
+  "exact": true,
+  "from": false,
+  "facilities": [
+   "Lights"
+  ],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "yarraglen",
+  "name": "Yarra Glen Tennis Club",
+  "suburb": "Yarra Glen",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -37.65575,
+  "lng": 145.37126,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids",
+   "AO Holiday Programs"
+  ],
+  "blurb": "Six synthetic grass courts, at Anzac Avenue. Lights for night play.",
+  "address": "Anzac Avenue",
+  "exact": true,
+  "from": false,
+  "facilities": [
+   "Lights"
+  ],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "hurstbridge",
+  "name": "Hurstbridge Tennis Club",
+  "suburb": "Hurstbridge",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -37.63669,
+  "lng": 145.19393,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids",
+   "AO Holiday Programs"
+  ],
+  "blurb": "Four synthetic grass courts, at Ferguson Paddock, 6 Hurstbridge-Arthurs Creek Rd. Lights for night play.",
+  "address": "Ferguson Paddock, 6 Hurstbridge-Arthurs Creek Rd",
+  "exact": true,
+  "from": false,
+  "facilities": [
+   "Lights"
+  ],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "warrnambool",
+  "name": "Warrnambool Lawn Tennis Club",
+  "suburb": "Warrnambool",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -38.39474,
+  "lng": 142.4748,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids",
+   "AO Holiday Programs"
+  ],
+  "blurb": "36 courts: 6 clay, 28 grass, 2 hard, at 33-45 Pertobe Rd. Lights for night play.",
+  "address": "33-45 Pertobe Rd",
+  "exact": true,
+  "from": false,
+  "facilities": [
+   "Lights"
+  ],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "warrnamboolsupergrasse",
+  "name": "Warrnambool Supergrasse Tennis Centre",
+  "suburb": "Warrnambool",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -38.37088,
+  "lng": 142.48356,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "AO Holiday Programs"
+  ],
+  "blurb": "Nine synthetic grass courts, at 24 Bromfield St. Lights for night play.",
+  "address": "24 Bromfield St",
+  "exact": true,
+  "from": false,
+  "facilities": [
+   "Lights"
+  ],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "bunbartha",
+  "name": "Bunbartha Tennis Club",
+  "suburb": "Victoria",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -36.21952,
+  "lng": 145.34259,
+  "also": [
+   "Hot Shots Tennis for kids"
+  ],
+  "blurb": "Four hard courts, at Loch West Rd.",
+  "address": "Loch West Rd",
+  "exact": true,
+  "from": false,
+  "facilities": [],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "sheppartonnorth",
+  "name": "Shepparton North Tennis Club",
+  "suburb": "Shepparton North",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -36.32455,
+  "lng": 145.39717,
+  "also": [
+   "Hot Shots Tennis for kids"
+  ],
+  "blurb": "Four hard courts, at 5745 Shepparton-Barmah Road. Lights for night play.",
+  "address": "5745 Shepparton-Barmah Road",
+  "exact": true,
+  "from": false,
+  "facilities": [
+   "Lights"
+  ],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "avenel",
+  "name": "Avenel Tennis Club",
+  "suburb": "Avenel",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -36.89687,
+  "lng": 145.23088,
+  "also": [
+   "Coaching",
+   "Hot Shots Tennis for kids"
+  ],
+  "blurb": "Six courts: 2 hard, 4 synthetic grass, at Livingstone Street. Lights for night play.",
+  "address": "Livingstone Street",
+  "exact": true,
+  "from": false,
+  "facilities": [
+   "Lights"
+  ],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "strathbogie",
+  "name": "Strathbogie Tennis Club",
+  "suburb": "Strathbogie",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -36.85053,
+  "lng": 145.73897,
+  "also": [
+   "Hot Shots Tennis for kids"
+  ],
+  "blurb": "Six courts: 2 grass, 4 hard, at 62 Spring Creek Road.",
+  "address": "62 Spring Creek Road",
+  "exact": true,
+  "from": false,
+  "facilities": [],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "starnauddistrict",
+  "name": "St Arnaud & District Lawn Tennis Club",
+  "suburb": "St Arnaud",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -36.62427,
+  "lng": 143.26518,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids"
+  ],
+  "blurb": null,
+  "address": null,
+  "exact": true,
+  "from": false,
+  "facilities": [],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "redcliffs",
+  "name": "Red Cliffs Lawn Tennis Club",
+  "suburb": "Red Cliffs",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -34.30203,
+  "lng": 142.18717,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids"
+  ],
+  "blurb": null,
+  "address": "Calder Hwy",
+  "exact": true,
+  "from": false,
+  "facilities": [],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "morwelleast",
+  "name": "Morwell East Tennis Club",
+  "suburb": "Morwell",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -38.23271,
+  "lng": 146.42185,
+  "also": [
+   "Coaching"
+  ],
+  "blurb": null,
+  "address": "Vary Street (Ronald Reserve)",
+  "exact": true,
+  "from": false,
+  "facilities": [],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "heywood",
+  "name": "Heywood Tennis Club",
+  "suburb": "Heywood",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -38.12888,
+  "lng": 141.63136,
+  "also": [
+   "Hot Shots Tennis for kids"
+  ],
+  "blurb": "Four hard courts, at Princes Highway.",
+  "address": "Princes Highway",
+  "exact": true,
+  "from": false,
+  "facilities": [],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "tyrendarra",
+  "name": "Tyrendarra Tennis Club",
+  "suburb": "Tyrendarra",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -38.21683,
+  "lng": 141.77992,
+  "also": [
+   "Hot Shots Tennis for kids"
+  ],
+  "blurb": "Four courts: 2 hard, 2 synthetic grass, at 12 Ettrick-Tyrendarra Rd. Lights for night play.",
+  "address": "12 Ettrick-Tyrendarra Rd",
+  "exact": true,
+  "from": false,
+  "facilities": [
+   "Lights"
+  ],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "oakpark",
+  "name": "Oak Park Tennis Club",
+  "suburb": "Oak Park",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -37.71844,
+  "lng": 144.91113,
+  "also": [
+   "Coaching"
+  ],
+  "blurb": null,
+  "address": "14 Francis St",
+  "exact": true,
+  "from": false,
+  "facilities": [],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "cohuna",
+  "name": "Cohuna Lawn Tennis Club",
+  "suburb": "Cohuna",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -35.80608,
+  "lng": 144.22153,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids"
+  ],
+  "blurb": null,
+  "address": "Recreation Reserve Road",
+  "exact": true,
+  "from": false,
+  "facilities": [],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "stmichaelshorsham",
+  "name": "St Michaels (Horsham) Tennis Club",
+  "suburb": "Horsham",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -36.71564,
+  "lng": 142.20728,
+  "also": [
+   "Hot Shots Tennis for kids"
+  ],
+  "blurb": "Six hard courts, at Robinson Street.",
+  "address": "Robinson Street",
+  "exact": true,
+  "from": false,
+  "facilities": [],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "haven",
+  "name": "Haven Tennis Club",
+  "suburb": "Haven",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -36.75715,
+  "lng": 142.19534,
+  "also": [
+   "Hot Shots Tennis for kids"
+  ],
+  "blurb": "Twelve courts: 8 cushioned hard, 4 hard, at 4380 Henty Hwy.",
+  "address": "4380 Henty Hwy",
+  "exact": true,
+  "from": false,
+  "facilities": [],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "horsham",
+  "name": "Horsham Lawn Tennis Club",
+  "suburb": "Horsham",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -36.72048,
+  "lng": 142.19963,
+  "also": [
+   "Hot Shots Tennis for kids"
+  ],
+  "blurb": "24 grass courts, at Baker St.",
+  "address": "Baker St",
+  "exact": true,
+  "from": false,
+  "facilities": [],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "alexandra",
+  "name": "Alexandra Lawn Tennis Club",
+  "suburb": "Alexandra",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -37.18912,
+  "lng": 145.71287,
+  "also": [
+   "Coaching",
+   "Hot Shots Tennis for kids"
+  ],
+  "blurb": "Six courts: 2 grass, 4 synthetic grass, at Perkins St. Lights for night play.",
+  "address": "Perkins St",
+  "exact": true,
+  "from": false,
+  "facilities": [
+   "Lights"
+  ],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "yea",
+  "name": "Yea Tennis Club",
+  "suburb": "Yea",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -37.20893,
+  "lng": 145.4224,
+  "also": [
+   "Coaching",
+   "Hot Shots Tennis for kids"
+  ],
+  "blurb": "Five clay courts, at Recreation Avenue, Recreation Reserve. Lights for night play.",
+  "address": "Recreation Avenue, Recreation Reserve",
+  "exact": true,
+  "from": false,
+  "facilities": [
+   "Lights"
+  ],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "bellposthill",
+  "name": "Bell Post Hill Tennis Club",
+  "suburb": "Bell Post Hill",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -38.09659,
+  "lng": 144.32253,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids"
+  ],
+  "blurb": null,
+  "address": "Creamery Rd",
+  "exact": true,
+  "from": false,
+  "facilities": [],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "antwerp",
+  "name": "Antwerp Tennis Club",
+  "suburb": "Antwerp",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -36.29125,
+  "lng": 142.01952,
+  "also": [
+   "Hot Shots Tennis for kids"
+  ],
+  "blurb": null,
+  "address": "Antwerp-Woorak Rd",
+  "exact": true,
+  "from": false,
+  "facilities": [],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "dimboola",
+  "name": "Dimboola Tennis Club",
+  "suburb": "Dimboola",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -36.45822,
+  "lng": 142.02791,
+  "also": [
+   "Hot Shots Tennis for kids"
+  ],
+  "blurb": null,
+  "address": "Lloyd Street",
+  "exact": true,
+  "from": false,
+  "facilities": [],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "crossroads",
+  "name": "Crossroads Tennis Club",
+  "suburb": "Edenhope",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -37.0386,
+  "lng": 141.28257,
+  "also": [
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids"
+  ],
+  "blurb": "Three hard courts, at Bringalbert Rd.",
+  "address": "Bringalbert Rd",
+  "exact": true,
+  "from": false,
+  "facilities": [],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "wahgunyah",
+  "name": "Wahgunyah Tennis Club",
+  "suburb": "Wahgunyah",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -36.01879,
+  "lng": 146.38914,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids"
+  ],
+  "blurb": "Four hard courts, at W.R.R Reserve.",
+  "address": "W.R.R Reserve",
+  "exact": true,
+  "from": false,
+  "facilities": [],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "heyfield",
+  "name": "Heyfield Tennis Club",
+  "suburb": "Heyfield",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -37.98255,
+  "lng": 146.79084,
+  "also": [
+   "Coaching"
+  ],
+  "blurb": null,
+  "address": "Gordon Street",
+  "exact": true,
+  "from": false,
+  "facilities": [],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "koondrook",
+  "name": "Koondrook Tennis Club",
+  "suburb": "Koondrook",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -35.64269,
+  "lng": 144.12999,
+  "also": [
+   "Hot Shots Tennis for kids"
+  ],
+  "blurb": "Ten courts: 7 grass, 3 hard, at Forest Street. Lights for night play.",
+  "address": "Forest Street",
+  "exact": true,
+  "from": false,
+  "facilities": [
+   "Lights"
+  ],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "howittpark",
+  "name": "Howitt Park Tennis Club",
+  "suburb": "Bairnsdale",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -37.82577,
+  "lng": 147.64517,
+  "also": [
+   "Coaching",
+   "Cardio Tennis",
+   "Hot Shots Tennis for kids"
+  ],
+  "blurb": null,
+  "address": "McEacharn St",
+  "exact": true,
+  "from": false,
+  "facilities": [],
+  "hire": "unconfirmed"
+ },
+ {
+  "id": "cobram",
+  "name": "Cobram Lawn Tennis Club",
+  "suburb": "Cobram",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null,
+  "lat": -35.92142,
+  "lng": 145.65153,
+  "also": [
+   "Hot Shots Tennis for kids"
+  ],
+  "blurb": "16 grass courts, at William St.",
+  "address": "William St",
+  "exact": true,
+  "from": false,
+  "facilities": [],
+  "hire": "unconfirmed"
  }
 ]

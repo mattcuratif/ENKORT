@@ -10,14 +10,15 @@ export default async function Home() {
   const pins = await venuePins(loose.map((v) => ({ id: v.id, name: v.name, suburb: v.suburb, lat: v.lat, lng: v.lng })));
   const exact = Object.keys(pins).length === loose.length;
   const priced = venues.filter((v) => v.price).sort((a, b) => a.suburb.localeCompare(b.suburb));
-  const listed = venues.filter((v) => !v.price).sort((a, b) => a.suburb.localeCompare(b.suburb));
+  const listed = venues.filter((v) => !v.price && v.hire !== "unconfirmed").sort((a, b) => a.suburb.localeCompare(b.suburb));
+  const clubs = venues.filter((v) => v.hire === "unconfirmed").sort((a, b) => a.suburb.localeCompare(b.suburb));
   const slim = (v: (typeof venues)[number]): Court => ({ id: v.id, name: v.name, place: v.area || v.suburb, note: v.priceNote, price: v.price, from: v.from, lat: pins[v.id]?.lat ?? v.lat, lng: pins[v.id]?.lng ?? v.lng });
   return (
     <>
-    <Courts priced={priced.map(slim)} listed={listed.map(slim)} mapKey={process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY} exact={exact}>
+    <Courts priced={priced.map(slim)} listed={listed.map(slim)} clubs={clubs.map(slim)} mapKey={process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY} exact={exact}>
       <div className="eyebrow brass">{venues.length} venues · Victoria</div>
       <h1 className="hero">Find a court.</h1>
-      <p className="lede">Every court you can hire across Victoria, with the price for an hour.</p>
+      <p className="lede">Every tennis venue we can find across Victoria, with the price for an hour where it is published.</p>
     </Courts>
     <section className="story">
       <div className="eyebrow brass">Booking opens soon. This is how it will work.</div>
