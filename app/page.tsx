@@ -15,9 +15,9 @@ export default async function Home() {
   return (
     <>
     <Courts priced={priced.map(slim)} listed={listed.map(slim)} mapKey={process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY} exact={exact}>
-      <div className="eyebrow brass">{venues.length} venues · Melbourne</div>
+      <div className="eyebrow brass">{venues.length} venues · Victoria</div>
       <h1 className="hero">Find a court.</h1>
-      <p className="lede">Every court you can hire across Melbourne, with the price for an hour.</p>
+      <p className="lede">Every court you can hire across Victoria, with the price for an hour.</p>
     </Courts>
     <section className="story">
       <div className="eyebrow brass">Booking opens soon. This is how it will work.</div>

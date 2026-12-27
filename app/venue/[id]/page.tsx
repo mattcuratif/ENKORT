@@ -41,10 +41,11 @@ export default async function Venue({ params }: { params: Promise<{ id: string }
       ))}
       {v.address && <div className="kv"><span>Address</span><span>{v.address}</span></div>}
       <div className="kv"><span>Suburb</span><span>{v.suburb}</span></div>
+      {v.facilities.length > 0 && <div className="kv"><span>At the venue</span><span>{v.facilities.join(" · ")}</span></div>}
       {v.also.length > 0 && (
         <>
           <div className="sec eyebrow">Also at this venue</div>
-          <p className="lede" style={{ marginTop: 10 }}>{v.also.join(" · ")}. The venue does not publish prices for these.</p>
+          <p className="lede" style={{ marginTop: 10 }}>{v.also.join(" · ")}. Enkort does not have prices for these yet.</p>
         </>
       )}
       <div className="claim">
