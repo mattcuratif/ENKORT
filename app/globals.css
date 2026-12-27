@@ -135,3 +135,11 @@ main{max-width:none;padding:40px max(56px,calc((100vw - 1240px)/2)) 80px}
 .panel .cta{width:100%;max-width:320px;border:0;cursor:pointer}
 .panel .cta:disabled,form .cta:disabled{opacity:.7}
 form>.cta{width:100%;max-width:320px;border:0;cursor:pointer}
+.legal .chapters{display:block;margin-top:36px;max-width:720px}
+.legal .chapters section{margin-top:30px;padding-top:22px}
+.legal .chapters h2{font-size:22px;margin:0 0 12px}
+.legal .chapters ul{margin:12px 0 0;padding-left:20px;color:var(--muted);display:grid;gap:8px}
+.legal .chapters ul+p{margin-top:12px}
+.legal .chapters li strong{color:var(--ink);font-weight:600}
+.legal .chapters a{color:var(--ink);text-underline-offset:4px}
+@media (min-width:960px){.legal .chapters{margin-top:48px}.legal .chapters h2{font-size:24px;margin:0 0 14px}}
