@@ -33,12 +33,13 @@ export default async function Venue({ params }: { params: Promise<{ id: string }
       </div>
       <div className="results">
       {v.price && (
-        <div className="kv"><span>Court, one hour{v.priceNote ? `, ${v.priceNote}` : ""}</span><strong>{money(v.price)}</strong></div>
+        <div className="kv"><span>Court, one hour{v.priceNote ? `, ${v.priceNote}` : ""}{v.from ? ", from" : ""}</span><strong>{money(v.price)}</strong></div>
       )}
       {v.info && <div className="kv"><span>At this venue</span><span>{v.info}</span></div>}
       {v.extras.map((e) => (
         <div className="kv" key={e.name}><span>{e.name}</span><strong>{money(e.price)}</strong></div>
       ))}
+      {v.address && <div className="kv"><span>Address</span><span>{v.address}</span></div>}
       <div className="kv"><span>Suburb</span><span>{v.suburb}</span></div>
       {v.also.length > 0 && (
         <>

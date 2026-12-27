@@ -15,7 +15,7 @@ export default function Privacy() {
       <div className="chapters">
         <section>
           <h2>1. Who we are</h2>
-          <p>Enkort is operated by Emenell Pty Ltd in Melbourne, Australia. We handle personal information in line with the Privacy Act 1988 and the Australian Privacy Principles. Questions go to <a href="mailto:info@enkort.com">info@enkort.com</a>.</p>
+          <p>Enkort is operated by Emenell Pty Ltd (ABN 50 160 811 272) in Melbourne, Australia. We handle personal information in line with the Privacy Act 1988 and the Australian Privacy Principles. Questions go to <a href="mailto:info@enkort.com">info@enkort.com</a>.</p>
         </section>
         <section>
           <h2>2. What we collect</h2>

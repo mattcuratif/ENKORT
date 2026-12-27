@@ -11,6 +11,8 @@ export async function POST(request: Request) {
   const venue = findVenue(body?.venueId);
   if (!venue) return fail("Unknown venue");
   if (!venue.price) return fail("This venue has no published price");
+  // A "from" price is the cheapest published rate, not the rate for the hour chosen, so it can't be charged.
+  if (venue.from) return fail("Booking for this venue is not open yet");
   const attempt = typeof body?.attempt === "string" && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(body.attempt) ? body.attempt : null;
   if (!attempt) return fail("Missing booking attempt id");
   const start = melbourneInstant(body?.date, body?.time);

@@ -29,7 +29,7 @@ export default function About() {
         <section>
           <div className="eyebrow brass">Where we are</div>
           <h2>Melbourne first.</h2>
-          <p>Enkort is in trial in inner Melbourne. {venues.length} venues are listed today, with prices taken from each venue's own public pages. Booking on Enkort opens soon.</p>
+          <p>Enkort is in trial across Melbourne. {venues.length} venues are listed today, with prices taken from each venue's own published rates. Booking on Enkort opens soon.</p>
           <a className="cta" href="/">Find a court</a>
         </section>
         <section id="venues">

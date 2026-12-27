@@ -6,7 +6,7 @@ import CourtMap from "./map";
 
 const SUBURBS = suburbs as [string, number, number][];
 
-export type Court = { id: string; name: string; place: string; note: string | null; price: number | null; lat: number; lng: number };
+export type Court = { id: string; name: string; place: string; note: string | null; price: number | null; from?: boolean; lat: number; lng: number };
 
 const money = (n: number) => "A$" + (n % 1 ? n.toFixed(2) : n);
 
@@ -73,7 +73,7 @@ export default function Courts({ priced, listed, mapKey, exact, children }: { pr
         <strong>{c.name}</strong>
         <span>{c.place}{d !== null ? ` · ${d < 10 ? d.toFixed(1) : Math.round(d)} km` : ""}{c.note ? ` · for ${c.note}` : ""}</span>
       </div>
-      {c.price ? <div className="price">{money(c.price)}</div> : <div className="pill">View</div>}
+      {c.price ? <div className="price">{c.from && <small>from </small>}{money(c.price)}</div> : <div className="pill">View</div>}
     </a>
   );
 

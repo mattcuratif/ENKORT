@@ -15,7 +15,7 @@ export default function Terms() {
       <div className="chapters">
         <section>
           <h2>1. Who we are</h2>
-          <p>Enkort is operated by Emenell Pty Ltd in Melbourne, Australia. In these terms, "Enkort", "we" and "us" mean that company. You can reach us at <a href="mailto:info@enkort.com">info@enkort.com</a>.</p>
+          <p>Enkort is operated by Emenell Pty Ltd (ABN 50 160 811 272) in Melbourne, Australia. In these terms, "Enkort", "we" and "us" mean that company. You can reach us at <a href="mailto:info@enkort.com">info@enkort.com</a>.</p>
           <p>By using Enkort you agree to these terms. If you do not agree, please do not use the site.</p>
         </section>
         <section>
