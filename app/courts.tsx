@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import suburbs from "@/data/suburbs.json";
+import CourtMap from "./map";
 
 const SUBURBS = suburbs as [string, number, number][];
 
@@ -15,7 +16,9 @@ function km(aLat: number, aLng: number, bLat: number, bLng: number) {
   return 12742 * Math.asin(Math.sqrt(h));
 }
 
-export default function Courts({ priced, listed, children }: { priced: Court[]; listed: Court[]; children?: React.ReactNode }) {
+export default function Courts({ priced, listed, mapKey, exact, children }: { priced: Court[]; listed: Court[]; mapKey?: string; exact?: boolean; children?: React.ReactNode }) {
+  const [view, setView] = useState<"list" | "map">("list");
+  const [mapDown, setMapDown] = useState(false);
   const [here, setHere] = useState<{ lat: number; lng: number; label: string } | null>(null);
   const [typed, setTyped] = useState("");
   const [miss, setMiss] = useState(false);
@@ -78,13 +81,25 @@ export default function Courts({ priced, listed, children }: { priced: Court[]; 
         {miss && <p className="note">We don't know that suburb yet. Try one nearby.</p>}
         {state === "denied" && <p className="note">Location is off for this site, so type your suburb above.</p>}
         {state === "unsupported" && <p className="note">This browser can't share your location, so type your suburb above.</p>}
-        {here && <p className="note">Nearest to {here.label} first. Distances run between suburb centres.</p>}
+        {here && <p className="note">Nearest to {here.label} first. {exact ? "Distances are in a straight line." : "Distances run between suburb centres."}</p>}
+        {mapDown && <p className="note">The map can't load right now, so here is the list.</p>}
       </div>
       </div>
       <div className="results">
+        {mapKey && !mapDown && (
+          <div className="views" role="group" aria-label="Show courts as">
+            <button aria-pressed={view === "list"} onClick={() => setView("list")}>List</button>
+            <button aria-pressed={view === "map"} onClick={() => setView("map")}>Map</button>
+          </div>
+        )}
+        {mapKey && !mapDown && view === "map" && (
+          <CourtMap mapKey={mapKey} courts={[...priced, ...listed]} here={here} onFail={() => { setMapDown(true); setView("list"); }} />
+        )}
+        <div className={view === "map" ? "under" : undefined}>
         <div className="list">{order(priced).map(row)}</div>
         <div className="sec eyebrow">More venues, price not published</div>
         <div className="list" style={{ marginTop: 12 }}>{order(listed).map(row)}</div>
+        </div>
       </div>
     </div>
   );

@@ -1,15 +1,18 @@
 import venues from "@/data/venues.json";
 import Courts, { type Court } from "./courts";
+import { venuePins } from "@/lib/geo";
 
 const money = (n: number) => "A$" + (n % 1 ? n.toFixed(2) : n);
 
-export default function Home() {
+export default async function Home() {
+  const pins = await venuePins(venues.map((v) => ({ id: v.id, name: v.name, suburb: v.suburb, lat: v.lat, lng: v.lng })));
+  const exact = Object.keys(pins).length === venues.length;
   const priced = venues.filter((v) => v.price).sort((a, b) => a.suburb.localeCompare(b.suburb));
   const listed = venues.filter((v) => !v.price).sort((a, b) => a.suburb.localeCompare(b.suburb));
-  const slim = (v: (typeof venues)[number]): Court => ({ id: v.id, name: v.name, place: v.area || v.suburb, note: v.priceNote, price: v.price, lat: v.lat, lng: v.lng });
+  const slim = (v: (typeof venues)[number]): Court => ({ id: v.id, name: v.name, place: v.area || v.suburb, note: v.priceNote, price: v.price, lat: pins[v.id]?.lat ?? v.lat, lng: pins[v.id]?.lng ?? v.lng });
   return (
     <>
-    <Courts priced={priced.map(slim)} listed={listed.map(slim)}>
+    <Courts priced={priced.map(slim)} listed={listed.map(slim)} mapKey={process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY} exact={exact}>
       <div className="eyebrow brass">{venues.length} venues · Melbourne</div>
       <h1 className="hero">Find a court.</h1>
       <p className="lede">Every court you can hire in inner Melbourne, with the price for an hour.</p>

@@ -100,3 +100,18 @@ main{max-width:none;padding:40px max(56px,calc((100vw - 1240px)/2)) 80px}
 .claim .cta{max-width:320px}
 .claim .more{margin-top:16px}
 @media (min-width:960px){.blurb{font-size:19px;margin-bottom:22px}.claim{padding:30px}}
+.views{display:flex;gap:8px;margin-top:22px}
+.views button{flex:1;min-height:46px;border:1.5px solid var(--chalk);border-radius:999px;background:none;color:var(--ink);font:inherit;font-size:14px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+.views button[aria-pressed="true"]{background:var(--ball);border-color:var(--ball);color:var(--on-ball)}
+.map{height:62vh;min-height:380px;margin-top:16px;border:1px solid var(--chalk);border-radius:16px;overflow:hidden;background:var(--court)}
+.under{display:none}
+.mapcard{display:block;min-width:190px;padding:2px 4px 4px;text-decoration:none;color:#0A2C21;font-family:var(--font-body),system-ui,sans-serif}
+.mapcard strong{display:block;font-family:var(--font-display);font-weight:800;font-size:17px;line-height:1.15}
+.mapcard span{display:block;font-size:14px;margin-top:4px}
+.mapcard em{display:inline-block;margin-top:10px;font-style:normal;font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;text-decoration:underline;text-underline-offset:4px}
+@media (min-width:960px){
+.views{margin-top:0;max-width:260px}
+.results>div:first-child>.list:first-child{margin-top:0}
+.views+div>.list:first-child{margin-top:22px}
+.map{height:70vh}
+}
