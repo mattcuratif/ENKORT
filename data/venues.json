@@ -40,8 +40,8 @@
   "name": "Tennis World Albert Reserve",
   "suburb": "Melbourne",
   "area": "Queens Road",
-  "price": 46,
-  "priceNote": null,
+  "price": 45,
+  "priceNote": "peak; A$34 off-peak",
   "info": null,
   "extras": [
    {
@@ -270,7 +270,7 @@
   "lat": -37.8267,
   "lng": 145.098,
   "also": [],
-  "blurb": null
+  "blurb": "A single synthetic grass court at Balwyn Community Centre on Whitehorse Road. There are no lights, so it is daylight play only, and you do not need to be a member of the centre."
  },
  {
   "id": "boroondara",
@@ -315,7 +315,7 @@
   "lat": -37.8674,
   "lng": 145.081,
   "also": [],
-  "blurb": null
+  "blurb": "Three floodlit courts opposite Ashburton station, on the Anniversary bike trail. Casual hire is in the daytime only."
  },
  {
   "id": "camjunction",
@@ -330,7 +330,7 @@
   "lat": -37.8383,
   "lng": 145.074,
   "also": [],
-  "blurb": null
+  "blurb": "Three floodlit synthetic grass courts on Burke Road, minutes from Camberwell Junction. One of the few clubs in Boroondara that hires courts to non-members."
  },
  {
   "id": "deepdene",
@@ -345,22 +345,7 @@
   "lat": -37.8112,
   "lng": 145.0657,
   "also": [],
-  "blurb": null
- },
- {
-  "id": "northbalwyn",
-  "name": "North Balwyn Tennis Club",
-  "suburb": "Balwyn North",
-  "area": null,
-  "price": null,
-  "priceNote": null,
-  "info": "Book a Court",
-  "extras": [],
-  "bookingUrl": "https://play.tennis.com.au/northbalwyntennisclub",
-  "lat": -37.792,
-  "lng": 145.0847,
-  "also": [],
-  "blurb": null
+  "blurb": "Four floodlit courts on Whitehorse Road, at a community club founded in 1923. Courts 1 and 2 were resurfaced in Euroclay in January 2024."
  },
  {
   "id": "canterbury",
@@ -405,7 +390,7 @@
   "lat": -37.842,
   "lng": 145.0348,
   "also": [],
-  "blurb": null
+  "blurb": "Known as the spiritual home of Australian tennis: 26 grass courts, 22 en tout cas and three Plexicushion on Glenferrie Road, with a restaurant and pro shop in the clubhouse."
  },
  {
   "id": "murrumbeena",
@@ -420,7 +405,7 @@
   "lat": -37.8969,
   "lng": 145.0704,
   "also": [],
-  "blurb": null
+  "blurb": "Three en tout cas clay courts on Bute Street, all under LED lights, at a community club with more than a century of history."
  },
  {
   "id": "gleneira",
@@ -435,7 +420,7 @@
   "lat": -37.8947,
   "lng": 145.0249,
   "also": [],
-  "blurb": null
+  "blurb": "A family club in Princes Park, Caulfield South, entered from the end of Beech Street."
  },
  {
   "id": "brooklyn",
@@ -465,7 +450,7 @@
   "lat": -37.8923,
   "lng": 145.0414,
   "also": [],
-  "blurb": null
+  "blurb": "Clay and synthetic grass courts beside the oval in Glen Huntly Park, at a club founded in 1937."
  },
  {
   "id": "glenorme",
@@ -480,7 +465,7 @@
   "lat": -37.9039,
   "lng": 145.0411,
   "also": [],
-  "blurb": null
+  "blurb": "Three floodlit en tout cas courts tucked into the railway easement behind Glen Orme Avenue. Court 3 is the one for hire."
  },
  {
   "id": "ardrie",
@@ -555,7 +540,7 @@
   "lat": -37.9096,
   "lng": 144.9956,
   "also": [],
-  "blurb": null
+  "blurb": "Eight floodlit synthetic grass courts on St Kilda Street, with two pickleball courts alongside. A public centre: no membership needed."
  },
  {
   "id": "aplawn",
@@ -585,7 +570,7 @@
   "lat": -37.8515,
   "lng": 144.9625,
   "also": [],
-  "blurb": null
+  "blurb": "Five floodlit en tout cas courts and a clubhouse on Canterbury Road, in the Albert Park Lake precinct."
  },
  {
   "id": "portmelb",
@@ -615,7 +600,7 @@
   "lat": -37.7818,
   "lng": 144.9663,
   "also": [],
-  "blurb": null
+  "blurb": "Four courts and a heritage-listed clubhouse in the middle of Princes Park, Carlton North."
  },
  {
   "id": "unimelb",
@@ -630,7 +615,7 @@
   "lat": -37.7861,
   "lng": 144.9507,
   "also": [],
-  "blurb": null
+  "blurb": "The University of Melbourne's courts in Parkville. Run by Melbourne University Sport and open for anyone to hire."
  },
  {
   "id": "kensington",
@@ -660,7 +645,7 @@
   "lat": -37.777,
   "lng": 144.9139,
   "also": [],
-  "blurb": null
+  "blurb": "A community club on Newsom Street with floodlit courts and a coaching academy on site."
  },
  {
   "id": "westbrunswick",
@@ -675,22 +660,22 @@
   "lat": -37.7623,
   "lng": 144.9426,
   "also": [],
-  "blurb": null
+  "blurb": "On Victoria Street, entered from the A.G. Gillon Oval car park. Non-members can book for social play up to three days ahead."
  },
  {
   "id": "bulleen",
   "name": "Bulleen Tennis Club",
   "suburb": "Bulleen",
   "area": null,
-  "price": null,
-  "priceNote": null,
+  "price": 20,
+  "priceNote": "clay court; hard court A$26, lights extra",
   "info": "public court hire",
   "extras": [],
   "bookingUrl": null,
   "lat": -37.7686,
   "lng": 145.0866,
   "also": [],
-  "blurb": null
+  "blurb": "Six porous clay courts and four Plexicushion hard courts, resurfaced in January 2025, on Thompsons Road in Lower Templestowe."
  },
  {
   "id": "powlett",
@@ -765,7 +750,7 @@
   "lat": -37.8518,
   "lng": 145.0005,
   "also": [],
-  "blurb": null
+  "blurb": "Floodlit synthetic grass courts at Orrong Park, rebuilt and reopened in February 2022. Run for the City of Stonnington, with casual hire open to everyone."
  },
  {
   "id": "fitzroy",
