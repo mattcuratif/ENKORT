@@ -94,3 +94,9 @@ main{max-width:none;padding:40px max(56px,calc((100vw - 1240px)/2)) 80px}
 .chapters h2{font-size:38px;margin:14px 0 18px}
 .chapters p{font-size:17px}
 }
+.blurb{color:var(--ink);font-size:17px;margin:0 0 18px}
+.claim{margin-top:40px;padding:22px;border:1px solid var(--ball);border-radius:16px}
+.claim .lede{margin-top:10px}
+.claim .cta{max-width:320px}
+.claim .more{margin-top:16px}
+@media (min-width:960px){.blurb{font-size:19px;margin-bottom:22px}.claim{padding:30px}}

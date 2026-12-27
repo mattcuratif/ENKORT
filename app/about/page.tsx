@@ -36,7 +36,8 @@ export default function About() {
           <div className="eyebrow brass">For venues</div>
           <h2>More players on your courts, more often.</h2>
           <p>Enkort is built for the people who run courts. It brings you players who were not going to find you, brings them back at the time they like to play, and lets them add what you already sell to the court they book.</p>
-          <p>There is nothing to install and no system to replace. Venues will be able to claim their page to set prices, hours and offers. Claiming opens soon.</p>
+          <p>There is nothing to install and no system to replace. Every venue already has a page here.</p>
+          <a className="cta" href="/claim">Claim your page</a>
         </section>
       </div>
     </div>

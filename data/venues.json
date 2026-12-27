@@ -17,7 +17,8 @@
    "Pro shop: racquets, balls, caps, overgrips",
    "Restringing in 48 hours",
    "Cafe"
-  ]
+  ],
+  "blurb": "Six floodlit synthetic grass courts in the middle of Fawkner Park, with a clubhouse, kiosk and pro shop. Run by Victorian Tennis Academy and open to everyone."
  },
  {
   "id": "princes",
@@ -31,7 +32,8 @@
   "bookingUrl": null,
   "lat": -37.8518,
   "lng": 145.0005,
-  "also": []
+  "also": [],
+  "blurb": "Three floodlit hard courts in Princes Gardens, beside the Prahran Aquatic Centre and Chapel Off Chapel. Council courts, open to the public."
  },
  {
   "id": "tw",
@@ -54,7 +56,8 @@
    "Ball machine hire",
    "Tennis balls",
    "Coaching"
-  ]
+  ],
+  "blurb": "Nine outdoor hard courts on Queens Road, used as an official practice site for the Australian Open. Free parking on site."
  },
  {
   "id": "albert",
@@ -70,7 +73,8 @@
   "lng": 144.9599,
   "also": [
    "Barbecue facilities"
-  ]
+  ],
+  "blurb": "Twelve synthetic grass courts at the Fitzroy Street end of Albert Park. Tennis runs from October to March; in winter the surface becomes a hockey pitch."
  },
  {
   "id": "melbpark",
@@ -93,7 +97,8 @@
    "Ball machine hire",
    "Tennis balls",
    "Coaching"
-  ]
+  ],
+  "blurb": "The home of the Australian Open. Eight indoor hard courts, 23 outdoor hard courts and four European clay courts, open to the public from February to December."
  },
  {
   "id": "richmond",
@@ -116,7 +121,8 @@
   "bookingUrl": null,
   "lat": -37.8204,
   "lng": 145.0031,
-  "also": []
+  "also": [],
+  "blurb": "Club courts in Richmond, open to non-members for casual hire."
  },
  {
   "id": "elwood",
@@ -130,7 +136,8 @@
   "bookingUrl": null,
   "lat": -37.8818,
   "lng": 144.986,
-  "also": []
+  "also": [],
+  "blurb": "Four synthetic grass courts on the Elwood foreshore, with a clubhouse and gardens."
  },
  {
   "id": "eastmalvern",
@@ -144,7 +151,8 @@
   "bookingUrl": "https://play.tennis.com.au/eastmalverntennisclub",
   "lat": -37.8767,
   "lng": 145.0655,
-  "also": []
+  "also": [],
+  "blurb": "Established 1886. Ten floodlit red porous courts surrounded by parkland in Glen Iris. Court 6 is open to non-members in daylight hours, except Sunday afternoons."
  },
  {
   "id": "kew",
@@ -163,7 +171,8 @@
   "bookingUrl": "https://play.tennis.com.au/KewTennisClub/Booking",
   "lat": -37.8038,
   "lng": 145.0338,
-  "also": []
+  "also": [],
+  "blurb": "One of the oldest clubs in Victoria, set in Victoria Park. Four floodlit synthetic grass courts and a renovated clubhouse."
  },
  {
   "id": "mayors",
@@ -179,7 +188,8 @@
   "lng": 144.9976,
   "also": [
    "Coaching"
-  ]
+  ],
+  "blurb": "Six floodlit courts beside Hoddle Street, managed by Yarra City Council. A short walk from Clifton Hill station and the 86 tram."
  },
  {
   "id": "northcote",
@@ -193,7 +203,8 @@
   "bookingUrl": "https://play.tennis.com.au/northcotetennis/Booking",
   "lat": -37.7723,
   "lng": 145.0005,
-  "also": []
+  "also": [],
+  "blurb": "Six synthetic grass courts beside the Northcote Aquatic and Recreation Centre, managed by Darebin City Council and lit until 10pm every day."
  },
  {
   "id": "camberwell",
@@ -209,7 +220,8 @@
   "lng": 145.074,
   "also": [
    "Coaching"
-  ]
+  ],
+  "blurb": "Five floodlit clay courts around a clubhouse on Trumper Street. Open to the public all year, with no extra charge for lights."
  },
  {
   "id": "northpark",
@@ -223,7 +235,8 @@
   "bookingUrl": "https://play.tennis.com.au/NorthParkTennisClub",
   "lat": -37.7861,
   "lng": 144.9507,
-  "also": []
+  "also": [],
+  "blurb": "Three synthetic grass courts in Royal Park West, at the corner of Elliott Avenue and Flemington Road, with lights for evening play."
  },
  {
   "id": "gracepark",
@@ -241,7 +254,8 @@
    "Social tennis, Wednesday evenings",
    "Coaching",
    "Food and drinks"
-  ]
+  ],
+  "blurb": "Tennis has been played here since 1889. Seven floodlit en-tout-cas courts in Hawthorn, at a club that also has squash and snooker."
  },
  {
   "id": "balwyncc",
@@ -255,7 +269,8 @@
   "bookingUrl": null,
   "lat": -37.8267,
   "lng": 145.098,
-  "also": []
+  "also": [],
+  "blurb": null
  },
  {
   "id": "boroondara",
@@ -269,7 +284,8 @@
   "bookingUrl": "https://www.boroondaratenniscentre.com.au",
   "lat": -37.792,
   "lng": 145.0847,
-  "also": []
+  "also": [],
+  "blurb": "23 courts, cafe, pro shop in Balwyn North."
  },
  {
   "id": "malverntc",
@@ -283,7 +299,8 @@
   "bookingUrl": null,
   "lat": -37.8569,
   "lng": 145.0203,
-  "also": []
+  "also": [],
+  "blurb": "5 synthetic grass courts, cafe in Armadale."
  },
  {
   "id": "ashburton",
@@ -297,7 +314,8 @@
   "bookingUrl": "https://play.tennis.com.au/ashburtontennisclub/Booking/CourtHire",
   "lat": -37.8674,
   "lng": 145.081,
-  "also": []
+  "also": [],
+  "blurb": null
  },
  {
   "id": "camjunction",
@@ -311,7 +329,8 @@
   "bookingUrl": null,
   "lat": -37.8383,
   "lng": 145.074,
-  "also": []
+  "also": [],
+  "blurb": null
  },
  {
   "id": "deepdene",
@@ -325,7 +344,8 @@
   "bookingUrl": "https://play.tennis.com.au/deepdenetennisclub",
   "lat": -37.8112,
   "lng": 145.0657,
-  "also": []
+  "also": [],
+  "blurb": null
  },
  {
   "id": "northbalwyn",
@@ -339,7 +359,8 @@
   "bookingUrl": "https://play.tennis.com.au/northbalwyntennisclub",
   "lat": -37.792,
   "lng": 145.0847,
-  "also": []
+  "also": [],
+  "blurb": null
  },
  {
   "id": "canterbury",
@@ -353,7 +374,8 @@
   "bookingUrl": "https://play.tennis.com.au/canterburytc",
   "lat": -37.8267,
   "lng": 145.098,
-  "also": []
+  "also": [],
+  "blurb": "4 synthetic clay courts, lit in Surrey Hills."
  },
  {
   "id": "balwynpark",
@@ -367,7 +389,8 @@
   "bookingUrl": null,
   "lat": -37.8088,
   "lng": 145.0836,
-  "also": []
+  "also": [],
+  "blurb": "Synthetic courts in Balwyn."
  },
  {
   "id": "kooyong",
@@ -381,7 +404,8 @@
   "bookingUrl": null,
   "lat": -37.842,
   "lng": 145.0348,
-  "also": []
+  "also": [],
+  "blurb": null
  },
  {
   "id": "murrumbeena",
@@ -395,7 +419,8 @@
   "bookingUrl": "https://play.tennis.com.au/MurrumbeenaTennisClub/Booking",
   "lat": -37.8969,
   "lng": 145.0704,
-  "also": []
+  "also": [],
+  "blurb": null
  },
  {
   "id": "gleneira",
@@ -409,7 +434,8 @@
   "bookingUrl": "https://play.tennis.com.au/gleneiratennisclub",
   "lat": -37.8947,
   "lng": 145.0249,
-  "also": []
+  "also": [],
+  "blurb": null
  },
  {
   "id": "brooklyn",
@@ -423,7 +449,8 @@
   "bookingUrl": "https://play.tennis.com.au/brooklynavenuetenniscourts",
   "lat": -37.8947,
   "lng": 145.0249,
-  "also": []
+  "also": [],
+  "blurb": "2 hard courts, lit in Caulfield South."
  },
  {
   "id": "glenhuntly",
@@ -437,7 +464,8 @@
   "bookingUrl": "https://play.tennis.com.au/glenhuntlytennisclub",
   "lat": -37.8923,
   "lng": 145.0414,
-  "also": []
+  "also": [],
+  "blurb": null
  },
  {
   "id": "glenorme",
@@ -451,7 +479,8 @@
   "bookingUrl": "https://play.tennis.com.au/GlenOrmeTennisClub",
   "lat": -37.9039,
   "lng": 145.0411,
-  "also": []
+  "also": [],
+  "blurb": null
  },
  {
   "id": "ardrie",
@@ -465,7 +494,8 @@
   "bookingUrl": null,
   "lat": -37.8767,
   "lng": 145.0655,
-  "also": []
+  "also": [],
+  "blurb": "4 synthetic clay courts, lit in Malvern East."
  },
  {
   "id": "stmarys",
@@ -479,7 +509,8 @@
   "bookingUrl": null,
   "lat": -37.8767,
   "lng": 145.0655,
-  "also": []
+  "also": [],
+  "blurb": "3 en-tout-cas courts in Malvern East."
  },
  {
   "id": "penpraze",
@@ -493,7 +524,8 @@
   "bookingUrl": null,
   "lat": -37.8572,
   "lng": 145.0353,
-  "also": []
+  "also": [],
+  "blurb": "2 hard courts in Malvern."
  },
  {
   "id": "bayview",
@@ -507,7 +539,8 @@
   "bookingUrl": null,
   "lat": -37.8824,
   "lng": 145.1002,
-  "also": []
+  "also": [],
+  "blurb": "5 en-tout-cas courts in Chadstone."
  },
  {
   "id": "elsternwick",
@@ -521,7 +554,8 @@
   "bookingUrl": null,
   "lat": -37.9096,
   "lng": 144.9956,
-  "also": []
+  "also": [],
+  "blurb": null
  },
  {
   "id": "aplawn",
@@ -535,7 +569,8 @@
   "bookingUrl": null,
   "lat": -37.8446,
   "lng": 144.9599,
-  "also": []
+  "also": [],
+  "blurb": "2 clay courts in Albert Park."
  },
  {
   "id": "carmelite",
@@ -549,7 +584,8 @@
   "bookingUrl": null,
   "lat": -37.8515,
   "lng": 144.9625,
-  "also": []
+  "also": [],
+  "blurb": null
  },
  {
   "id": "portmelb",
@@ -563,7 +599,8 @@
   "bookingUrl": null,
   "lat": -37.8327,
   "lng": 144.9221,
-  "also": []
+  "also": [],
+  "blurb": null
  },
  {
   "id": "princeshill",
@@ -577,7 +614,8 @@
   "bookingUrl": null,
   "lat": -37.7818,
   "lng": 144.9663,
-  "also": []
+  "also": [],
+  "blurb": null
  },
  {
   "id": "unimelb",
@@ -591,7 +629,8 @@
   "bookingUrl": null,
   "lat": -37.7861,
   "lng": 144.9507,
-  "also": []
+  "also": [],
+  "blurb": null
  },
  {
   "id": "kensington",
@@ -605,7 +644,8 @@
   "bookingUrl": "https://kensington.ymca.org.au/sports/tennis-court-hire",
   "lat": -37.795,
   "lng": 144.9274,
-  "also": []
+  "also": [],
+  "blurb": "3 synthetic courts, lit in Kensington."
  },
  {
   "id": "ascotvale",
@@ -619,7 +659,8 @@
   "bookingUrl": null,
   "lat": -37.777,
   "lng": 144.9139,
-  "also": []
+  "also": [],
+  "blurb": null
  },
  {
   "id": "westbrunswick",
@@ -633,7 +674,8 @@
   "bookingUrl": "https://play.tennis.com.au/westbrunswicktennisclub",
   "lat": -37.7623,
   "lng": 144.9426,
-  "also": []
+  "also": [],
+  "blurb": null
  },
  {
   "id": "bulleen",
@@ -647,7 +689,8 @@
   "bookingUrl": null,
   "lat": -37.7686,
   "lng": 145.0866,
-  "also": []
+  "also": [],
+  "blurb": null
  },
  {
   "id": "powlett",
@@ -661,7 +704,8 @@
   "bookingUrl": null,
   "lat": -37.8141,
   "lng": 144.9826,
-  "also": []
+  "also": [],
+  "blurb": null
  },
  {
   "id": "flagstaff",
@@ -675,7 +719,8 @@
   "bookingUrl": null,
   "lat": -37.8093,
   "lng": 144.9251,
-  "also": []
+  "also": [],
+  "blurb": null
  },
  {
   "id": "carlton",
@@ -689,7 +734,8 @@
   "bookingUrl": null,
   "lat": -37.8004,
   "lng": 144.9676,
-  "also": []
+  "also": [],
+  "blurb": null
  },
  {
   "id": "royalpark",
@@ -703,7 +749,8 @@
   "bookingUrl": null,
   "lat": -37.7861,
   "lng": 144.9507,
-  "also": []
+  "also": [],
+  "blurb": "Fourteen en-tout-cas courts in Royal Park, with three clubhouses, a cafe, a bar and a children's playground. Open to the public."
  },
  {
   "id": "orrong",
@@ -717,7 +764,8 @@
   "bookingUrl": null,
   "lat": -37.8518,
   "lng": 145.0005,
-  "also": []
+  "also": [],
+  "blurb": null
  },
  {
   "id": "fitzroy",
@@ -731,7 +779,8 @@
   "bookingUrl": null,
   "lat": -37.785,
   "lng": 144.9847,
-  "also": []
+  "also": [],
+  "blurb": null
  },
  {
   "id": "grand",
@@ -745,7 +794,8 @@
   "bookingUrl": null,
   "lat": -37.8255,
   "lng": 144.9715,
-  "also": []
+  "also": [],
+  "blurb": null
  },
  {
   "id": "park",
@@ -759,6 +809,7 @@
   "bookingUrl": null,
   "lat": -37.8141,
   "lng": 144.9826,
-  "also": []
+  "also": [],
+  "blurb": null
  }
 ]

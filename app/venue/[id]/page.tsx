@@ -27,6 +27,7 @@ export default async function Venue({ params }: { params: Promise<{ id: string }
       <a className="back" href="/">Back to courts</a>
       <div className="eyebrow brass" style={{ marginTop: 22 }}>{v.area || v.suburb}</div>
       <h1 className="title">{v.name}</h1>
+      {v.blurb && <p className="lede blurb">{v.blurb}</p>}
       <p className="lede vnote">Booking on Enkort opens soon. You will book and pay here, in one tap.</p>
       </div>
       <div className="results">
@@ -44,8 +45,12 @@ export default async function Venue({ params }: { params: Promise<{ id: string }
           <p className="lede" style={{ marginTop: 10 }}>{v.also.join(" · ")}. The venue does not publish prices for these.</p>
         </>
       )}
-      <div className="sec eyebrow">Run this venue?</div>
-      <p className="lede" style={{ marginTop: 10 }}>Venues will be able to claim their page to set prices, hours and offers. Claiming opens soon.</p>
+      <div className="claim">
+        <div className="eyebrow brass">Run this venue?</div>
+        <p className="lede">This page was put together from public sources. Claim it to write your own description and set your prices, hours and offers.</p>
+        <a className="cta" href={`mailto:info@enkort.com?subject=${encodeURIComponent("Claim " + v.name)}&body=${encodeURIComponent("Your name:\nYour role at the venue:\nBest phone number:\n")}`}>Claim this page</a>
+        <a className="more" href="/claim">How claiming works</a>
+      </div>
       </div>
     </div>
   );
