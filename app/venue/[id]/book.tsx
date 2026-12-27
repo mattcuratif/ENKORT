@@ -67,11 +67,26 @@ export default function Book({ venueId, price }: { venueId: string; price: numbe
     // A day is 23 or 25 hours long when the clocks change, so drop any date that comes up twice.
     const unique = list.filter((d, i) => list.findIndex((x) => x.value === d.value) === i);
     setDays(unique);
-    setDate(unique[0].value);
-  }, []);
+    // A player sent off to sign in comes back to the day and time they had picked.
+    let kept: { venueId?: string; date?: string; time?: string } = {};
+    try {
+      kept = JSON.parse(sessionStorage.getItem("enkort_booking") ?? "{}");
+      sessionStorage.removeItem("enkort_booking");
+    } catch {}
+    const mine = kept.venueId === venueId;
+    setDate(mine && unique.some((d) => d.value === kept.date) ? kept.date! : unique[0].value);
+    if (mine && TIMES.some((t) => t.value === kept.time)) setTime(kept.time!);
+  }, [venueId]);
 
   // Booking only shows where sandbox payments and sign in are both switched on.
   if (!db || !key || !key.startsWith("pk_test_")) return <p className="lede vnote">Booking on Enkort opens soon. You will book and pay here, in one tap.</p>;
+
+  function toSignIn() {
+    try {
+      sessionStorage.setItem("enkort_booking", JSON.stringify({ venueId, date, time }));
+    } catch {}
+    location.assign(`/login?next=${encodeURIComponent(location.pathname)}`);
+  }
 
   async function start(e: React.FormEvent) {
     e.preventDefault();
@@ -81,14 +96,14 @@ export default function Book({ venueId, price }: { venueId: string; price: numbe
     try {
       const { data } = await db.auth.getSession();
       const token = data.session?.access_token;
-      if (!token) return location.assign(`/login?next=${encodeURIComponent(location.pathname)}`);
+      if (!token) return toSignIn();
       const res = await fetch("/api/bookings/intent", {
         method: "POST",
         headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
         body: JSON.stringify({ venueId, date, time, attempt: crypto.randomUUID() }),
       });
       const body = await res.json();
-      if (res.status === 401) return location.assign(`/login?next=${encodeURIComponent(location.pathname)}`);
+      if (res.status === 401) return toSignIn();
       if (!res.ok) throw new Error(body.error);
       setStripe(loadStripe(key));
       setQuote(body as Quote);
