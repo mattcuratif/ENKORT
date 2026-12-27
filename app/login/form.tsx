@@ -16,12 +16,20 @@ export default function LoginForm() {
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
 
-  // Already signed in, or just back from Google or Apple: go to the account page.
+  // Already signed in, or just back from Google or Apple: move on.
   useEffect(() => {
     if (!db) return;
-    db.auth.getSession().then(({ data }) => data.session && location.replace("/account"));
+    // A player sent here from a venue page goes back to it after signing in. Only paths on this site are accepted.
+    const asked = new URLSearchParams(location.search).get("next");
+    if (asked && /^\/[\w\-/]*$/.test(asked) && !asked.startsWith("//")) sessionStorage.setItem("enkort_next", asked);
+    const leave = () => {
+      const next = sessionStorage.getItem("enkort_next");
+      sessionStorage.removeItem("enkort_next");
+      location.replace(next || "/account");
+    };
+    db.auth.getSession().then(({ data }) => data.session && leave());
     const { data } = db.auth.onAuthStateChange((event, session) => {
-      if (event === "SIGNED_IN" && session) location.replace("/account");
+      if (event === "SIGNED_IN" && session) leave();
     });
     return () => data.subscription.unsubscribe();
   }, [db]);
