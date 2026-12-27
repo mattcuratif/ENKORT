@@ -7,15 +7,17 @@
   "price": 34,
   "priceNote": null,
   "info": null,
-  "extras": [
-   {
-    "name": "Ball machine",
-    "price": 25
-   }
-  ],
+  "extras": [],
   "bookingUrl": null,
   "lat": -37.8392,
-  "lng": 144.993
+  "lng": 144.993,
+  "also": [
+   "Coaching",
+   "Cardio tennis",
+   "Pro shop: racquets, balls, caps, overgrips",
+   "Restringing in 48 hours",
+   "Cafe"
+  ]
  },
  {
   "id": "princes",
@@ -28,7 +30,8 @@
   "extras": [],
   "bookingUrl": null,
   "lat": -37.8518,
-  "lng": 145.0005
+  "lng": 145.0005,
+  "also": []
  },
  {
   "id": "tw",
@@ -38,10 +41,20 @@
   "price": 46,
   "priceNote": null,
   "info": null,
-  "extras": [],
+  "extras": [
+   {
+    "name": "Racquet hire, each",
+    "price": 5
+   }
+  ],
   "bookingUrl": "https://www.tennisworld.net.au/locations/melbourne/court-hire/",
   "lat": -37.8255,
-  "lng": 144.9715
+  "lng": 144.9715,
+  "also": [
+   "Ball machine hire",
+   "Tennis balls",
+   "Coaching"
+  ]
  },
  {
   "id": "albert",
@@ -54,7 +67,10 @@
   "extras": [],
   "bookingUrl": null,
   "lat": -37.8446,
-  "lng": 144.9599
+  "lng": 144.9599,
+  "also": [
+   "Barbecue facilities"
+  ]
  },
  {
   "id": "melbpark",
@@ -64,10 +80,20 @@
   "price": 46,
   "priceNote": null,
   "info": null,
-  "extras": [],
+  "extras": [
+   {
+    "name": "Racquet hire, each",
+    "price": 5
+   }
+  ],
   "bookingUrl": "https://www.tennisworld.net.au/locations/melbourne/court-hire/",
   "lat": -37.8255,
-  "lng": 144.9715
+  "lng": 144.9715,
+  "also": [
+   "Ball machine hire",
+   "Tennis balls",
+   "Coaching"
+  ]
  },
  {
   "id": "richmond",
@@ -77,10 +103,20 @@
   "price": 20,
   "priceNote": "two players",
   "info": null,
-  "extras": [],
+  "extras": [
+   {
+    "name": "Each extra player beyond two, per hour",
+    "price": 10
+   },
+   {
+    "name": "Lights, per hour",
+    "price": 5
+   }
+  ],
   "bookingUrl": null,
   "lat": -37.8204,
-  "lng": 145.0031
+  "lng": 145.0031,
+  "also": []
  },
  {
   "id": "elwood",
@@ -93,7 +129,8 @@
   "extras": [],
   "bookingUrl": null,
   "lat": -37.8818,
-  "lng": 144.986
+  "lng": 144.986,
+  "also": []
  },
  {
   "id": "eastmalvern",
@@ -106,7 +143,8 @@
   "extras": [],
   "bookingUrl": "https://play.tennis.com.au/eastmalverntennisclub",
   "lat": -37.8767,
-  "lng": 145.0655
+  "lng": 145.0655,
+  "also": []
  },
  {
   "id": "kew",
@@ -116,10 +154,16 @@
   "price": 40,
   "priceNote": null,
   "info": null,
-  "extras": [],
+  "extras": [
+   {
+    "name": "Lights in the evening, per hour",
+    "price": 10
+   }
+  ],
   "bookingUrl": "https://play.tennis.com.au/KewTennisClub/Booking",
   "lat": -37.8038,
-  "lng": 145.0338
+  "lng": 145.0338,
+  "also": []
  },
  {
   "id": "mayors",
@@ -132,7 +176,10 @@
   "extras": [],
   "bookingUrl": "https://play.tennis.com.au/MayorsParkTennisCentre",
   "lat": -37.7902,
-  "lng": 144.9976
+  "lng": 144.9976,
+  "also": [
+   "Coaching"
+  ]
  },
  {
   "id": "northcote",
@@ -145,7 +192,8 @@
   "extras": [],
   "bookingUrl": "https://play.tennis.com.au/northcotetennis/Booking",
   "lat": -37.7723,
-  "lng": 145.0005
+  "lng": 145.0005,
+  "also": []
  },
  {
   "id": "camberwell",
@@ -158,7 +206,10 @@
   "extras": [],
   "bookingUrl": "https://play.tennis.com.au/cityofcamberwelltennisclub",
   "lat": -37.8383,
-  "lng": 145.074
+  "lng": 145.074,
+  "also": [
+   "Coaching"
+  ]
  },
  {
   "id": "northpark",
@@ -171,7 +222,8 @@
   "extras": [],
   "bookingUrl": "https://play.tennis.com.au/NorthParkTennisClub",
   "lat": -37.7861,
-  "lng": 144.9507
+  "lng": 144.9507,
+  "also": []
  },
  {
   "id": "gracepark",
@@ -181,15 +233,15 @@
   "price": 35,
   "priceNote": null,
   "info": null,
-  "extras": [
-   {
-    "name": "Racquet hire",
-    "price": 7.5
-   }
-  ],
+  "extras": [],
   "bookingUrl": "https://gphc.com.au/tennis",
   "lat": -37.8251,
-  "lng": 145.0315
+  "lng": 145.0315,
+  "also": [
+   "Social tennis, Wednesday evenings",
+   "Coaching",
+   "Food and drinks"
+  ]
  },
  {
   "id": "balwyncc",
@@ -202,7 +254,8 @@
   "extras": [],
   "bookingUrl": null,
   "lat": -37.8267,
-  "lng": 145.098
+  "lng": 145.098,
+  "also": []
  },
  {
   "id": "boroondara",
@@ -215,7 +268,8 @@
   "extras": [],
   "bookingUrl": "https://www.boroondaratenniscentre.com.au",
   "lat": -37.792,
-  "lng": 145.0847
+  "lng": 145.0847,
+  "also": []
  },
  {
   "id": "malverntc",
@@ -228,7 +282,8 @@
   "extras": [],
   "bookingUrl": null,
   "lat": -37.8569,
-  "lng": 145.0203
+  "lng": 145.0203,
+  "also": []
  },
  {
   "id": "ashburton",
@@ -241,7 +296,8 @@
   "extras": [],
   "bookingUrl": "https://play.tennis.com.au/ashburtontennisclub/Booking/CourtHire",
   "lat": -37.8674,
-  "lng": 145.081
+  "lng": 145.081,
+  "also": []
  },
  {
   "id": "camjunction",
@@ -254,7 +310,8 @@
   "extras": [],
   "bookingUrl": null,
   "lat": -37.8383,
-  "lng": 145.074
+  "lng": 145.074,
+  "also": []
  },
  {
   "id": "deepdene",
@@ -267,7 +324,8 @@
   "extras": [],
   "bookingUrl": "https://play.tennis.com.au/deepdenetennisclub",
   "lat": -37.8112,
-  "lng": 145.0657
+  "lng": 145.0657,
+  "also": []
  },
  {
   "id": "northbalwyn",
@@ -280,7 +338,8 @@
   "extras": [],
   "bookingUrl": "https://play.tennis.com.au/northbalwyntennisclub",
   "lat": -37.792,
-  "lng": 145.0847
+  "lng": 145.0847,
+  "also": []
  },
  {
   "id": "canterbury",
@@ -293,7 +352,8 @@
   "extras": [],
   "bookingUrl": "https://play.tennis.com.au/canterburytc",
   "lat": -37.8267,
-  "lng": 145.098
+  "lng": 145.098,
+  "also": []
  },
  {
   "id": "balwynpark",
@@ -306,7 +366,8 @@
   "extras": [],
   "bookingUrl": null,
   "lat": -37.8088,
-  "lng": 145.0836
+  "lng": 145.0836,
+  "also": []
  },
  {
   "id": "kooyong",
@@ -319,7 +380,8 @@
   "extras": [],
   "bookingUrl": null,
   "lat": -37.842,
-  "lng": 145.0348
+  "lng": 145.0348,
+  "also": []
  },
  {
   "id": "murrumbeena",
@@ -332,7 +394,8 @@
   "extras": [],
   "bookingUrl": "https://play.tennis.com.au/MurrumbeenaTennisClub/Booking",
   "lat": -37.8969,
-  "lng": 145.0704
+  "lng": 145.0704,
+  "also": []
  },
  {
   "id": "gleneira",
@@ -345,7 +408,8 @@
   "extras": [],
   "bookingUrl": "https://play.tennis.com.au/gleneiratennisclub",
   "lat": -37.8947,
-  "lng": 145.0249
+  "lng": 145.0249,
+  "also": []
  },
  {
   "id": "brooklyn",
@@ -358,7 +422,8 @@
   "extras": [],
   "bookingUrl": "https://play.tennis.com.au/brooklynavenuetenniscourts",
   "lat": -37.8947,
-  "lng": 145.0249
+  "lng": 145.0249,
+  "also": []
  },
  {
   "id": "glenhuntly",
@@ -371,7 +436,8 @@
   "extras": [],
   "bookingUrl": "https://play.tennis.com.au/glenhuntlytennisclub",
   "lat": -37.8923,
-  "lng": 145.0414
+  "lng": 145.0414,
+  "also": []
  },
  {
   "id": "glenorme",
@@ -384,7 +450,8 @@
   "extras": [],
   "bookingUrl": "https://play.tennis.com.au/GlenOrmeTennisClub",
   "lat": -37.9039,
-  "lng": 145.0411
+  "lng": 145.0411,
+  "also": []
  },
  {
   "id": "ardrie",
@@ -397,7 +464,8 @@
   "extras": [],
   "bookingUrl": null,
   "lat": -37.8767,
-  "lng": 145.0655
+  "lng": 145.0655,
+  "also": []
  },
  {
   "id": "stmarys",
@@ -410,7 +478,8 @@
   "extras": [],
   "bookingUrl": null,
   "lat": -37.8767,
-  "lng": 145.0655
+  "lng": 145.0655,
+  "also": []
  },
  {
   "id": "penpraze",
@@ -423,7 +492,8 @@
   "extras": [],
   "bookingUrl": null,
   "lat": -37.8572,
-  "lng": 145.0353
+  "lng": 145.0353,
+  "also": []
  },
  {
   "id": "bayview",
@@ -436,7 +506,8 @@
   "extras": [],
   "bookingUrl": null,
   "lat": -37.8824,
-  "lng": 145.1002
+  "lng": 145.1002,
+  "also": []
  },
  {
   "id": "elsternwick",
@@ -449,7 +520,8 @@
   "extras": [],
   "bookingUrl": null,
   "lat": -37.9096,
-  "lng": 144.9956
+  "lng": 144.9956,
+  "also": []
  },
  {
   "id": "aplawn",
@@ -462,7 +534,8 @@
   "extras": [],
   "bookingUrl": null,
   "lat": -37.8446,
-  "lng": 144.9599
+  "lng": 144.9599,
+  "also": []
  },
  {
   "id": "carmelite",
@@ -475,7 +548,8 @@
   "extras": [],
   "bookingUrl": null,
   "lat": -37.8515,
-  "lng": 144.9625
+  "lng": 144.9625,
+  "also": []
  },
  {
   "id": "portmelb",
@@ -488,7 +562,8 @@
   "extras": [],
   "bookingUrl": null,
   "lat": -37.8327,
-  "lng": 144.9221
+  "lng": 144.9221,
+  "also": []
  },
  {
   "id": "princeshill",
@@ -501,7 +576,8 @@
   "extras": [],
   "bookingUrl": null,
   "lat": -37.7818,
-  "lng": 144.9663
+  "lng": 144.9663,
+  "also": []
  },
  {
   "id": "unimelb",
@@ -514,7 +590,8 @@
   "extras": [],
   "bookingUrl": null,
   "lat": -37.7861,
-  "lng": 144.9507
+  "lng": 144.9507,
+  "also": []
  },
  {
   "id": "kensington",
@@ -527,7 +604,8 @@
   "extras": [],
   "bookingUrl": "https://kensington.ymca.org.au/sports/tennis-court-hire",
   "lat": -37.795,
-  "lng": 144.9274
+  "lng": 144.9274,
+  "also": []
  },
  {
   "id": "ascotvale",
@@ -540,7 +618,8 @@
   "extras": [],
   "bookingUrl": null,
   "lat": -37.777,
-  "lng": 144.9139
+  "lng": 144.9139,
+  "also": []
  },
  {
   "id": "westbrunswick",
@@ -553,7 +632,8 @@
   "extras": [],
   "bookingUrl": "https://play.tennis.com.au/westbrunswicktennisclub",
   "lat": -37.7623,
-  "lng": 144.9426
+  "lng": 144.9426,
+  "also": []
  },
  {
   "id": "bulleen",
@@ -566,7 +646,8 @@
   "extras": [],
   "bookingUrl": null,
   "lat": -37.7686,
-  "lng": 145.0866
+  "lng": 145.0866,
+  "also": []
  },
  {
   "id": "powlett",
@@ -579,7 +660,8 @@
   "extras": [],
   "bookingUrl": null,
   "lat": -37.8141,
-  "lng": 144.9826
+  "lng": 144.9826,
+  "also": []
  },
  {
   "id": "flagstaff",
@@ -592,7 +674,8 @@
   "extras": [],
   "bookingUrl": null,
   "lat": -37.8093,
-  "lng": 144.9251
+  "lng": 144.9251,
+  "also": []
  },
  {
   "id": "carlton",
@@ -605,7 +688,8 @@
   "extras": [],
   "bookingUrl": null,
   "lat": -37.8004,
-  "lng": 144.9676
+  "lng": 144.9676,
+  "also": []
  },
  {
   "id": "royalpark",
@@ -618,7 +702,8 @@
   "extras": [],
   "bookingUrl": null,
   "lat": -37.7861,
-  "lng": 144.9507
+  "lng": 144.9507,
+  "also": []
  },
  {
   "id": "orrong",
@@ -631,7 +716,8 @@
   "extras": [],
   "bookingUrl": null,
   "lat": -37.8518,
-  "lng": 145.0005
+  "lng": 145.0005,
+  "also": []
  },
  {
   "id": "fitzroy",
@@ -644,7 +730,8 @@
   "extras": [],
   "bookingUrl": null,
   "lat": -37.785,
-  "lng": 144.9847
+  "lng": 144.9847,
+  "also": []
  },
  {
   "id": "grand",
@@ -657,7 +744,8 @@
   "extras": [],
   "bookingUrl": null,
   "lat": -37.8255,
-  "lng": 144.9715
+  "lng": 144.9715,
+  "also": []
  },
  {
   "id": "park",
@@ -670,6 +758,7 @@
   "extras": [],
   "bookingUrl": null,
   "lat": -37.8141,
-  "lng": 144.9826
+  "lng": 144.9826,
+  "also": []
  }
 ]
