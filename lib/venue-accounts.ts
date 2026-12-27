@@ -9,7 +9,7 @@ export const findVenue = (id: unknown): Venue | undefined => (typeof id === "str
 const KEY = "enkort_venue";
 
 export async function accountIdFor(venueId: string): Promise<string | null> {
-  for await (const account of stripe().v2.core.accounts.list({ applied_configurations: ["recipient"], limit: 100 })) {
+  for await (const account of stripe().v2.core.accounts.list({ applied_configurations: ["recipient"], limit: 20 })) {
     if (account.metadata?.[KEY] === venueId) return account.id;
   }
   return null;
