@@ -29,7 +29,7 @@ export default async function Venue({ params }: { params: Promise<{ id: string }
       <div className="eyebrow brass" style={{ marginTop: 22 }}>{v.area || v.suburb}</div>
       <h1 className="title">{v.name}</h1>
       {v.blurb && <p className="lede blurb">{v.blurb}</p>}
-      {v.price ? <Book venueId={v.id} price={v.price} /> : <p className="lede vnote">{v.hire === "unconfirmed" ? (v.source === "register" ? "These courts are on the Victorian Government's sport facilities list. We have not yet confirmed how they are hired, so they cannot be booked on Enkort yet." : "We have not yet confirmed that this club hires courts to the public, so it cannot be booked on Enkort yet.") : "This venue does not publish a price, so it cannot be booked on Enkort yet."}</p>}
+      {v.price ? <Book venueId={v.id} price={v.price} /> : <p className="lede vnote">{v.hire === "free" ? "These are free public courts. There is nothing to book or pay for: first in, first served." : v.hire === "unconfirmed" ? (v.source === "register" ? "These courts are on the Victorian Government's sport facilities list. We have not yet confirmed how they are hired, so they cannot be booked on Enkort yet." : "We have not yet confirmed that this club hires courts to the public, so it cannot be booked on Enkort yet.") : "This venue does not publish a price, so it cannot be booked on Enkort yet."}</p>}
       </div>
       <div className="results">
       {v.price && (

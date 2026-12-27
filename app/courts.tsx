@@ -16,7 +16,7 @@ function km(aLat: number, aLng: number, bLat: number, bLng: number) {
   return 12742 * Math.asin(Math.sqrt(h));
 }
 
-export default function Courts({ priced, listed, clubs = [], mapKey, exact, children }: { priced: Court[]; listed: Court[]; clubs?: Court[]; mapKey?: string; exact?: boolean; children?: React.ReactNode }) {
+export default function Courts({ priced, listed, clubs = [], free = [], mapKey, exact, children }: { priced: Court[]; listed: Court[]; clubs?: Court[]; free?: Court[]; mapKey?: string; exact?: boolean; children?: React.ReactNode }) {
   const [view, setView] = useState<"list" | "map">("list");
   const [mapDown, setMapDown] = useState(false);
   const [here, setHere] = useState<{ lat: number; lng: number; label: string } | null>(null);
@@ -109,12 +109,14 @@ export default function Courts({ priced, listed, clubs = [], mapKey, exact, chil
           </div>
         )}
         {mapKey && !mapDown && view === "map" && (
-          <CourtMap mapKey={mapKey} courts={[...priced, ...listed, ...clubs]} here={here} onFail={() => { setMapDown(true); setView("list"); }} />
+          <CourtMap mapKey={mapKey} courts={[...priced, ...listed, ...free, ...clubs]} here={here} onFail={() => { setMapDown(true); setView("list"); }} />
         )}
         <div className={view === "map" ? "under" : undefined}>
         <div className="list">{order(priced).map(row)}</div>
         <div className="sec eyebrow">More venues, price not published</div>
         <div className="list" style={{ marginTop: 12 }}>{order(listed).map(row)}</div>
+        {free.length > 0 && <><div className="sec eyebrow">Free public courts, no booking</div>
+        <div className="list" style={{ marginTop: 12 }}>{order(free).map(row)}</div></>}
         {clubs.length > 0 && <><div className="sec eyebrow">More courts and clubs, public hire not yet confirmed</div>
         <div className="list" style={{ marginTop: 12 }}>{order(clubs).map(row)}</div></>}
         </div>
