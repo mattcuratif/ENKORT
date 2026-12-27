@@ -115,3 +115,11 @@ main{max-width:none;padding:40px max(56px,calc((100vw - 1240px)/2)) 80px}
 .views+div>.list:first-child{margin-top:22px}
 .map{height:70vh}
 }
+.stripebox{background:var(--ink);color:var(--on-ball);border-radius:16px;padding:18px;margin-top:22px}
+.panel{margin-top:26px;max-width:520px}
+.panel label{display:block;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ball);margin:18px 0 8px}
+.panel input,.panel select{width:100%;background:var(--ink);color:var(--on-ball);border:0;border-radius:12px;padding:0 16px;height:52px;font:inherit;font-size:17px}
+.panel select:focus-visible{outline:3px solid var(--ball);outline-offset:3px}
+.panel .cta{width:100%;max-width:320px;border:0;cursor:pointer}
+.panel .cta:disabled,form .cta:disabled{opacity:.7}
+form>.cta{width:100%;max-width:320px;border:0;cursor:pointer}
