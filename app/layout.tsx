@@ -18,7 +18,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <svg className="courtbg" viewBox="-4 -4 188 398" aria-hidden="true"><rect x="0" y="0" width="180" height="390" /><path d="M22.5 0v390M157.5 0v390M0 195h180M22.5 90h135M22.5 300h135M90 90v210" /></svg>
           <div className="mast">
             <a className="brand" href="/" aria-label="Enkort. Get on court.">ENKORT<span>Get on court.</span></a>
-            <nav className="nav" aria-label="Main"><a href="/">Courts</a><a href="/about">About</a><a href="/about#venues">Venues</a></nav>
+            <nav className="nav" aria-label="Main"><a href="/">Courts</a><a className="wide" href="/about">About</a><a href="/about#venues">Venues</a><a href="/account">Account</a></nav>
           </div>
           <div className="tram" aria-hidden="true" />
           {children}
