@@ -1,6 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import suburbs from "@/data/suburbs.json";
+
+const SUBURBS = suburbs as [string, number, number][];
 
 export type Court = { id: string; name: string; place: string; note: string | null; price: number | null; lat: number; lng: number };
 
@@ -13,14 +16,16 @@ function km(aLat: number, aLng: number, bLat: number, bLng: number) {
 }
 
 export default function Courts({ priced, listed }: { priced: Court[]; listed: Court[] }) {
-  const [here, setHere] = useState<{ lat: number; lng: number } | null>(null);
+  const [here, setHere] = useState<{ lat: number; lng: number; label: string } | null>(null);
+  const [typed, setTyped] = useState("");
+  const [miss, setMiss] = useState(false);
   const [state, setState] = useState<"idle" | "asking" | "denied" | "unsupported">("idle");
 
   const locate = () => {
     if (!navigator.geolocation) return setState("unsupported");
     setState("asking");
     navigator.geolocation.getCurrentPosition(
-      (p) => { setHere({ lat: p.coords.latitude, lng: p.coords.longitude }); setState("idle"); },
+      (p) => { setHere({ lat: p.coords.latitude, lng: p.coords.longitude, label: "your location" }); setState("idle"); },
       () => setState("denied"),
       { maximumAge: 300000, timeout: 10000 },
     );
@@ -30,6 +35,15 @@ export default function Courts({ priced, listed }: { priced: Court[]; listed: Co
   useEffect(() => {
     navigator.permissions?.query({ name: "geolocation" }).then((s) => { if (s.state === "granted") locate(); }).catch(() => {});
   }, []);
+
+  // Typed suburb: matched on this device against a built-in list, so nothing is sent anywhere.
+  const pick = (value: string) => {
+    const q = value.trim().toLowerCase();
+    if (!q) return;
+    const hit = SUBURBS.find((x) => x[0].toLowerCase() === q) || SUBURBS.find((x) => x[0].toLowerCase().startsWith(q));
+    if (hit) { setHere({ lat: hit[1], lng: hit[2], label: hit[0] }); setTyped(hit[0]); setMiss(false); setState("idle"); }
+    else setMiss(true);
+  };
 
   const order = (xs: Court[]) =>
     here ? [...xs].map((c) => ({ c, d: km(here.lat, here.lng, c.lat, c.lng) })).sort((a, b) => a.d - b.d) : xs.map((c) => ({ c, d: null as number | null }));
@@ -46,15 +60,24 @@ export default function Courts({ priced, listed }: { priced: Court[]; listed: Co
 
   return (
     <>
-      {here ? (
-        <p className="near on" role="status">Nearest first. Distances are to the centre of each venue's suburb.</p>
-      ) : (
-        <button className="near" onClick={locate} disabled={state === "asking"}>
-          {state === "asking" ? "Finding you…" : "Show courts near me"}
-        </button>
-      )}
-      {state === "denied" && <p className="near on" role="status">Location is off for this site. Turn it on in your browser settings to sort by distance.</p>}
-      {state === "unsupported" && <p className="near on" role="status">This browser can't share your location.</p>}
+      <form className="where" onSubmit={(e) => { e.preventDefault(); pick(typed); }}>
+        <label htmlFor="suburb">Where are you?</label>
+        <div className="wherebox">
+          <input id="suburb" list="suburbs" value={typed} placeholder="Type your suburb" autoComplete="off" enterKeyHint="search"
+            onChange={(e) => { setTyped(e.target.value); setMiss(false); if (SUBURBS.some((x) => x[0] === e.target.value)) pick(e.target.value); }} />
+          <button type="submit">Go</button>
+        </div>
+        <datalist id="suburbs">{SUBURBS.map((x) => <option key={x[0]} value={x[0]} />)}</datalist>
+      </form>
+      <button className="uselocation" onClick={locate} disabled={state === "asking"}>
+        {state === "asking" ? "Finding you…" : "or use my phone's location"}
+      </button>
+      <div role="status">
+        {miss && <p className="note">We don't know that suburb yet. Try one nearby.</p>}
+        {state === "denied" && <p className="note">Location is off for this site, so type your suburb above.</p>}
+        {state === "unsupported" && <p className="note">This browser can't share your location, so type your suburb above.</p>}
+        {here && <p className="note">Nearest to {here.label} first. Distances run between suburb centres.</p>}
+      </div>
       <div className="list">{order(priced).map(row)}</div>
       <div className="sec eyebrow">More venues, price not published</div>
       <div className="list" style={{ marginTop: 12 }}>{order(listed).map(row)}</div>

@@ -14,10 +14,16 @@ h1,p{margin:0}
 .hero{font-family:var(--font-display);font-weight:800;font-size:52px;line-height:.98;font-stretch:125%;letter-spacing:-.02em;margin:8px 0 12px}
 .title{font-family:var(--font-display);font-weight:800;font-size:40px;line-height:1;letter-spacing:-.03em;margin:6px 0 18px;text-wrap:balance}
 .lede{font-size:16px;color:var(--muted)}
-.near{display:block;width:100%;margin-top:22px;background:var(--ball);color:var(--on-ball);border:0;border-radius:14px;padding:16px;font-family:var(--font-display);font-weight:800;font-size:17px;cursor:pointer}
-.near.on{background:none;color:var(--muted);font-family:inherit;font-weight:400;font-size:14px;padding:0;cursor:default}
-.near:disabled{opacity:.7}
-button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.where{margin-top:24px}
+.where label{display:block;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ball);margin-bottom:8px}
+.wherebox{display:flex;gap:8px}
+.wherebox input{flex:1;min-width:0;background:var(--ink);color:var(--on-ball);border:0;border-radius:12px;padding:0 16px;height:52px;font:inherit;font-size:17px}
+.wherebox input::placeholder{color:rgba(10,44,33,.55)}
+.wherebox button{flex:none;background:var(--ball);color:var(--on-ball);border:0;border-radius:12px;padding:0 20px;height:52px;font-family:var(--font-display);font-weight:800;font-size:17px;cursor:pointer}
+.uselocation{background:none;border:0;padding:0;margin-top:12px;min-height:44px;color:var(--muted);font:inherit;font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.uselocation:disabled{opacity:.7}
+.note{font-size:14px;color:var(--muted);margin-top:4px}
+button:focus-visible,input:focus-visible{outline:3px solid var(--ball);outline-offset:3px}
 .list{border-top:1px solid var(--chalk);margin-top:22px}
 .row{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:18px 0;border-bottom:1px solid var(--chalk);text-decoration:none}
 .row strong{font-family:var(--font-display);font-weight:700;font-size:20px;line-height:1.1;display:block}
