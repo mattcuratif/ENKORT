@@ -115,7 +115,7 @@ export default function Courts({ priced, listed, clubs = [], mapKey, exact, chil
         <div className="list">{order(priced).map(row)}</div>
         <div className="sec eyebrow">More venues, price not published</div>
         <div className="list" style={{ marginTop: 12 }}>{order(listed).map(row)}</div>
-        {clubs.length > 0 && <><div className="sec eyebrow">More clubs, public court hire not yet confirmed</div>
+        {clubs.length > 0 && <><div className="sec eyebrow">More courts and clubs, public hire not yet confirmed</div>
         <div className="list" style={{ marginTop: 12 }}>{order(clubs).map(row)}</div></>}
         </div>
       </div>
