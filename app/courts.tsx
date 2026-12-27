@@ -1,10 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import suburbs from "@/data/suburbs.json";
 import CourtMap from "./map";
 
 const SUBURBS = suburbs as [string, number, number][];
+
+type Hint = { id: string | null; main: string; sub: string };
 
 export type Court = { id: string; name: string; place: string; note: string | null; price: number | null; from?: boolean; lat: number; lng: number };
 
@@ -23,6 +25,11 @@ export default function Courts({ priced, listed, clubs = [], mapKey, exact, chil
   const [typed, setTyped] = useState("");
   const [miss, setMiss] = useState(false);
   const [finding, setFinding] = useState(false);
+  const [hints, setHints] = useState<Hint[]>([]);
+  const [active, setActive] = useState(-1);
+  const [open, setOpen] = useState(false);
+  const ask = useRef(0);
+  const token = useRef("");
   const [state, setState] = useState<"idle" | "asking" | "denied" | "unsupported">("idle");
 
   const locate = () => {
@@ -46,22 +53,67 @@ export default function Courts({ priced, listed, clubs = [], mapKey, exact, chil
     return !!hit;
   };
 
+  const where = async (body: { q: string; placeId?: string }) => {
+    setFinding(true);
+    try {
+      const res = await fetch("/api/where", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ ...body, token: token.current }) });
+      if (res.ok) {
+        const at = await res.json();
+        setHere({ lat: at.lat, lng: at.lng, label: at.label }); setMiss(false); setState("idle");
+        return true;
+      }
+    } catch { /* the caller falls back to the suburb list */ } finally { setFinding(false); token.current = ""; }
+    return false;
+  };
+
   // A suburb on the built-in list is matched on this device. Anything else (a street address, a postcode,
   // a landmark) is looked up, with the suburb list as the fallback if the lookup is unavailable.
   const pick = async (value: string) => {
     const q = value.trim();
+    setOpen(false); ask.current++;
     if (!q || finding || suburb(q)) return;
-    setFinding(true);
-    try {
-      const res = await fetch("/api/where", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ q }) });
-      if (res.ok) {
-        const at = await res.json();
-        setHere({ lat: at.lat, lng: at.lng, label: at.label }); setMiss(false); setState("idle");
-        return;
-      }
-    } catch { /* fall through to the suburb list */ } finally { setFinding(false); }
+    if (await where({ q })) return;
     const near = SUBURBS.find((x) => x[0].toLowerCase().startsWith(q.toLowerCase()));
     if (near) suburb(near[0]); else setMiss(true);
+  };
+
+  const localHints = (q: string): Hint[] =>
+    SUBURBS.filter((x) => x[0].toLowerCase().startsWith(q.toLowerCase())).slice(0, 5).map((x) => ({ id: null, main: x[0], sub: "Suburb" }));
+
+  // Suggestions as the player types: addresses from Google, or matching suburbs if that is unavailable.
+  const type = (value: string) => {
+    setTyped(value); setMiss(false); setActive(-1);
+    const q = value.trim();
+    const mine = ++ask.current;
+    if (q.length < 3) { setHints([]); setOpen(false); return; }
+    if (!token.current) token.current = crypto.randomUUID();
+    setTimeout(async () => {
+      if (mine !== ask.current) return;
+      let found: Hint[] = [];
+      try {
+        const res = await fetch("/api/suggest", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ q, token: token.current }) });
+        if (res.ok) found = (await res.json()).suggestions ?? [];
+      } catch { /* suburbs below */ }
+      if (mine !== ask.current) return;
+      if (!found.length) found = localHints(q);
+      setHints(found); setOpen(found.length > 0);
+    }, 220);
+  };
+
+  const choose = async (h: Hint) => {
+    setOpen(false); ask.current++;
+    const text = h.sub && h.id ? `${h.main}, ${h.sub}` : h.main;
+    setTyped(text);
+    if (!h.id) { suburb(h.main); return; }
+    if (!(await where({ q: text, placeId: h.id }))) setMiss(true);
+  };
+
+  const keys = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (!open || !hints.length) return;
+    if (e.key === "ArrowDown") { e.preventDefault(); setActive((i) => (i + 1) % hints.length); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); setActive((i) => (i <= 0 ? hints.length - 1 : i - 1)); }
+    else if (e.key === "Enter" && active >= 0) { e.preventDefault(); choose(hints[active]); }
+    else if (e.key === "Escape") setOpen(false);
   };
 
   const order = (xs: Court[]) =>
@@ -84,11 +136,21 @@ export default function Courts({ priced, listed, clubs = [], mapKey, exact, chil
       <form className="where" onSubmit={(e) => { e.preventDefault(); pick(typed); }}>
         <label htmlFor="suburb">Where are you?</label>
         <div className="wherebox">
-          <input id="suburb" list="suburbs" value={typed} placeholder="Your address or suburb" autoComplete="street-address" enterKeyHint="search"
-            onChange={(e) => { setTyped(e.target.value); setMiss(false); if (SUBURBS.some((x) => x[0] === e.target.value)) suburb(e.target.value); }} />
+          <input id="suburb" value={typed} placeholder="Your address or suburb" autoComplete="off" enterKeyHint="search"
+            role="combobox" aria-expanded={open} aria-controls="hints" aria-autocomplete="list" aria-activedescendant={active >= 0 ? `hint-${active}` : undefined}
+            onChange={(e) => type(e.target.value)} onKeyDown={keys} onFocus={() => hints.length > 0 && setOpen(true)} onBlur={() => setTimeout(() => setOpen(false), 150)} />
           <button type="submit" disabled={finding}>{finding ? "…" : "Go"}</button>
+          {open && (
+            <ul className="hints" id="hints" role="listbox" aria-label="Matching addresses">
+              {hints.map((h, i) => (
+                <li key={(h.id ?? "s") + h.main} id={`hint-${i}`} role="option" aria-selected={i === active} className={i === active ? "on" : undefined}
+                  onMouseDown={(e) => { e.preventDefault(); choose(h); }} onMouseEnter={() => setActive(i)}>
+                  <strong>{h.main}</strong>{h.sub && <span>{h.sub}</span>}
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
-        <datalist id="suburbs">{SUBURBS.map((x) => <option key={x[0]} value={x[0]} />)}</datalist>
       </form>
       <button className="uselocation" onClick={locate} disabled={state === "asking"}>
         {state === "asking" ? "Finding you…" : "or use my location"}
