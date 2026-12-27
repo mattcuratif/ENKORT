@@ -13,7 +13,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   const v = find((await params).id);
   if (!v) return {};
   return {
-    title: `${v.name}, ${v.suburb}: tennis court hire | Onkort`,
+    title: `${v.name}, ${v.suburb}: tennis court hire | Enkort`,
     description: `Tennis court hire at ${v.name} in ${v.suburb}, Melbourne.${v.price ? ` From ${money(v.price)} an hour.` : ""}`,
   };
 }
