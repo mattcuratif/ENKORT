@@ -1,0 +1,577 @@
+[
+ {
+  "id": "fawkner",
+  "name": "Fawkner Park Tennis Centre",
+  "suburb": "South Yarra",
+  "area": null,
+  "price": 34,
+  "priceNote": null,
+  "info": null,
+  "extras": [
+   {
+    "name": "Hit and Sip: rosé after your game",
+    "price": 50
+   },
+   {
+    "name": "Ball machine",
+    "price": 25
+   }
+  ],
+  "bookingUrl": null
+ },
+ {
+  "id": "princes",
+  "name": "Princes Gardens",
+  "suburb": "Prahran",
+  "area": null,
+  "price": 22.8,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null
+ },
+ {
+  "id": "tw",
+  "name": "Tennis World Albert Reserve",
+  "suburb": "Melbourne",
+  "area": "Queens Road",
+  "price": 46,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": "https://www.tennisworld.net.au/locations/melbourne/court-hire/"
+ },
+ {
+  "id": "albert",
+  "name": "Albert Park Tennis and Hockey Centre",
+  "suburb": "Albert Park",
+  "area": null,
+  "price": 33,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null
+ },
+ {
+  "id": "melbpark",
+  "name": "Tennis World Melbourne Park",
+  "suburb": "Melbourne",
+  "area": "Olympic Boulevard",
+  "price": 46,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": "https://www.tennisworld.net.au/locations/melbourne/court-hire/"
+ },
+ {
+  "id": "richmond",
+  "name": "Richmond Tennis Club",
+  "suburb": "Richmond",
+  "area": null,
+  "price": 20,
+  "priceNote": "two players",
+  "info": null,
+  "extras": [],
+  "bookingUrl": null
+ },
+ {
+  "id": "elwood",
+  "name": "Elwood Park Tennis Club",
+  "suburb": "Elwood",
+  "area": null,
+  "price": 30,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null
+ },
+ {
+  "id": "eastmalvern",
+  "name": "East Malvern Tennis Club",
+  "suburb": "Malvern East",
+  "area": null,
+  "price": 27.5,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": "https://play.tennis.com.au/eastmalverntennisclub"
+ },
+ {
+  "id": "kew",
+  "name": "Kew Tennis Club",
+  "suburb": "Kew",
+  "area": null,
+  "price": 40,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": "https://play.tennis.com.au/KewTennisClub/Booking"
+ },
+ {
+  "id": "mayors",
+  "name": "Mayors Park Tennis Centre",
+  "suburb": "Clifton Hill",
+  "area": null,
+  "price": 33,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": "https://play.tennis.com.au/MayorsParkTennisCentre"
+ },
+ {
+  "id": "northcote",
+  "name": "Northcote Tennis Courts",
+  "suburb": "Northcote",
+  "area": "Victoria Road",
+  "price": 20,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": "https://play.tennis.com.au/northcotetennis/Booking"
+ },
+ {
+  "id": "camberwell",
+  "name": "City of Camberwell Tennis Club",
+  "suburb": "Camberwell",
+  "area": null,
+  "price": 20,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": "https://play.tennis.com.au/cityofcamberwelltennisclub"
+ },
+ {
+  "id": "northpark",
+  "name": "North Park Tennis Club",
+  "suburb": "Parkville",
+  "area": "Royal Park West",
+  "price": 20,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": "https://play.tennis.com.au/NorthParkTennisClub"
+ },
+ {
+  "id": "gracepark",
+  "name": "Grace Park Hawthorn Club",
+  "suburb": "Hawthorn",
+  "area": null,
+  "price": 35,
+  "priceNote": null,
+  "info": null,
+  "extras": [
+   {
+    "name": "Racquet hire",
+    "price": 7.5
+   }
+  ],
+  "bookingUrl": "https://gphc.com.au/tennis"
+ },
+ {
+  "id": "balwyncc",
+  "name": "Balwyn Community Centre court",
+  "suburb": "Surrey Hills",
+  "area": null,
+  "price": 20,
+  "priceNote": null,
+  "info": null,
+  "extras": [],
+  "bookingUrl": null
+ },
+ {
+  "id": "boroondara",
+  "name": "Boroondara Tennis Centre",
+  "suburb": "Balwyn North",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": "23 courts · cafe · pro shop",
+  "extras": [],
+  "bookingUrl": "https://www.boroondaratenniscentre.com.au"
+ },
+ {
+  "id": "malverntc",
+  "name": "Malvern Tennis Centre",
+  "suburb": "Armadale",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": "5 synthetic grass courts · cafe",
+  "extras": [],
+  "bookingUrl": null
+ },
+ {
+  "id": "ashburton",
+  "name": "Ashburton Uniting Church Tennis Club",
+  "suburb": "Ashburton",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": "A$30 an hour, daytime",
+  "extras": [],
+  "bookingUrl": "https://play.tennis.com.au/ashburtontennisclub/Booking/CourtHire"
+ },
+ {
+  "id": "camjunction",
+  "name": "Camberwell Junction Tennis Club",
+  "suburb": "Camberwell",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": "casual hire for non-members",
+  "extras": [],
+  "bookingUrl": null
+ },
+ {
+  "id": "deepdene",
+  "name": "Deepdene Tennis Club",
+  "suburb": "Deepdene",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": "Book a Court",
+  "extras": [],
+  "bookingUrl": "https://play.tennis.com.au/deepdenetennisclub"
+ },
+ {
+  "id": "northbalwyn",
+  "name": "North Balwyn Tennis Club",
+  "suburb": "Balwyn North",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": "Book a Court",
+  "extras": [],
+  "bookingUrl": "https://play.tennis.com.au/northbalwyntennisclub"
+ },
+ {
+  "id": "canterbury",
+  "name": "Canterbury Tennis Club",
+  "suburb": "Surrey Hills",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": "4 synthetic clay courts, lit",
+  "extras": [],
+  "bookingUrl": "https://play.tennis.com.au/canterburytc"
+ },
+ {
+  "id": "balwynpark",
+  "name": "Balwyn Park Tennis Club",
+  "suburb": "Balwyn",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": "synthetic courts",
+  "extras": [],
+  "bookingUrl": null
+ },
+ {
+  "id": "kooyong",
+  "name": "Kooyong Lawn Tennis Club",
+  "suburb": "Kooyong",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": "court hire on the club website",
+  "extras": [],
+  "bookingUrl": null
+ },
+ {
+  "id": "murrumbeena",
+  "name": "Murrumbeena Tennis Club",
+  "suburb": "Murrumbeena",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": "3 clay courts, lit · casual hire",
+  "extras": [],
+  "bookingUrl": "https://play.tennis.com.au/MurrumbeenaTennisClub/Booking"
+ },
+ {
+  "id": "gleneira",
+  "name": "Glen Eira Tennis Club",
+  "suburb": "Caulfield South",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": "casual hire by enquiry",
+  "extras": [],
+  "bookingUrl": "https://play.tennis.com.au/gleneiratennisclub"
+ },
+ {
+  "id": "brooklyn",
+  "name": "Brooklyn Avenue Tennis Courts",
+  "suburb": "Caulfield South",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": "2 hard courts, lit",
+  "extras": [],
+  "bookingUrl": "https://play.tennis.com.au/brooklynavenuetenniscourts"
+ },
+ {
+  "id": "glenhuntly",
+  "name": "Glen Huntly Tennis Club",
+  "suburb": "Glen Huntly",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": "Book a Court",
+  "extras": [],
+  "bookingUrl": "https://play.tennis.com.au/glenhuntlytennisclub"
+ },
+ {
+  "id": "glenorme",
+  "name": "Glen Orme Tennis Club",
+  "suburb": "Ormond",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": "Court 3 for hire",
+  "extras": [],
+  "bookingUrl": "https://play.tennis.com.au/GlenOrmeTennisClub"
+ },
+ {
+  "id": "ardrie",
+  "name": "Ardrie Park Tennis Club",
+  "suburb": "Malvern East",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": "4 synthetic clay courts, lit",
+  "extras": [],
+  "bookingUrl": null
+ },
+ {
+  "id": "stmarys",
+  "name": "St Marys Eastervene Tennis Courts",
+  "suburb": "Malvern East",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": "3 en-tout-cas courts",
+  "extras": [],
+  "bookingUrl": null
+ },
+ {
+  "id": "penpraze",
+  "name": "Penpraze Park Recreation Centre",
+  "suburb": "Malvern",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": "2 hard courts",
+  "extras": [],
+  "bookingUrl": null
+ },
+ {
+  "id": "bayview",
+  "name": "Bayview Tennis Club",
+  "suburb": "Chadstone",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": "5 en-tout-cas courts",
+  "extras": [],
+  "bookingUrl": null
+ },
+ {
+  "id": "elsternwick",
+  "name": "Elsternwick Park Tennis Centre",
+  "suburb": "Brighton",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": "online court booking",
+  "extras": [],
+  "bookingUrl": null
+ },
+ {
+  "id": "aplawn",
+  "name": "Albert Park Lawn Tennis Club",
+  "suburb": "Albert Park",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": "2 clay courts",
+  "extras": [],
+  "bookingUrl": null
+ },
+ {
+  "id": "carmelite",
+  "name": "Carmelite Middle Park Tennis Club",
+  "suburb": "Middle Park",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": "Albert Park Reserve",
+  "extras": [],
+  "bookingUrl": null
+ },
+ {
+  "id": "portmelb",
+  "name": "Port Melbourne Tennis Club",
+  "suburb": "Port Melbourne",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": "night tennis",
+  "extras": [],
+  "bookingUrl": null
+ },
+ {
+  "id": "princeshill",
+  "name": "Princes Hill Tennis Club",
+  "suburb": "Princes Hill",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": "public court hire",
+  "extras": [],
+  "bookingUrl": null
+ },
+ {
+  "id": "unimelb",
+  "name": "Melbourne University Tennis Club",
+  "suburb": "Parkville",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": "public court hire",
+  "extras": [],
+  "bookingUrl": null
+ },
+ {
+  "id": "kensington",
+  "name": "Kensington Banks tennis courts",
+  "suburb": "Kensington",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": "3 synthetic courts, lit",
+  "extras": [],
+  "bookingUrl": "https://kensington.ymca.org.au/sports/tennis-court-hire"
+ },
+ {
+  "id": "ascotvale",
+  "name": "Ascot Vale Tennis Club",
+  "suburb": "Ascot Vale",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": "coaching",
+  "extras": [],
+  "bookingUrl": null
+ },
+ {
+  "id": "westbrunswick",
+  "name": "West Brunswick Tennis Club",
+  "suburb": "Brunswick West",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": "Book a Court",
+  "extras": [],
+  "bookingUrl": "https://play.tennis.com.au/westbrunswicktennisclub"
+ },
+ {
+  "id": "bulleen",
+  "name": "Bulleen Tennis Club",
+  "suburb": "Bulleen",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": "public court hire",
+  "extras": [],
+  "bookingUrl": null
+ },
+ {
+  "id": "powlett",
+  "name": "Powlett Reserve Tennis Centre",
+  "suburb": "East Melbourne",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": "A$28 to A$38 · pro shop sells balls",
+  "extras": [],
+  "bookingUrl": null
+ },
+ {
+  "id": "flagstaff",
+  "name": "Flagstaff Gardens Tennis Courts",
+  "suburb": "West Melbourne",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": "A$23.40 to A$34",
+  "extras": [],
+  "bookingUrl": null
+ },
+ {
+  "id": "carlton",
+  "name": "Carlton Gardens Tennis Club",
+  "suburb": "Carlton",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": "A$25 to A$30",
+  "extras": [],
+  "bookingUrl": null
+ },
+ {
+  "id": "royalpark",
+  "name": "Royal Park Tennis Club",
+  "suburb": "Parkville",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": "licensed bar · racquets and balls for hire",
+  "extras": [],
+  "bookingUrl": null
+ },
+ {
+  "id": "orrong",
+  "name": "Orrong Park Tennis Centre",
+  "suburb": "Prahran",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": "cafe on site",
+  "extras": [],
+  "bookingUrl": null
+ },
+ {
+  "id": "fitzroy",
+  "name": "Fitzroy Tennis Club",
+  "suburb": "Fitzroy North",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": "Edinburgh Gardens",
+  "extras": [],
+  "bookingUrl": null
+ },
+ {
+  "id": "grand",
+  "name": "Grand Hyatt rooftop court",
+  "suburb": "Melbourne",
+  "area": "Collins Street",
+  "price": null,
+  "priceNote": null,
+  "info": "bar and restaurant · court closed for works",
+  "extras": [],
+  "bookingUrl": null
+ },
+ {
+  "id": "park",
+  "name": "Park Hyatt rooftop court",
+  "suburb": "East Melbourne",
+  "area": null,
+  "price": null,
+  "priceNote": null,
+  "info": "bar, restaurant, tea lounge",
+  "extras": [],
+  "bookingUrl": null
+ }
+]
