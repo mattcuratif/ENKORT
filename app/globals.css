@@ -14,6 +14,10 @@ h1,p{margin:0}
 .hero{font-family:var(--font-display);font-weight:800;font-size:52px;line-height:.98;font-stretch:125%;letter-spacing:-.02em;margin:8px 0 12px}
 .title{font-family:var(--font-display);font-weight:800;font-size:40px;line-height:1;letter-spacing:-.03em;margin:6px 0 18px;text-wrap:balance}
 .lede{font-size:16px;color:var(--muted)}
+.near{display:block;width:100%;margin-top:22px;background:var(--ball);color:var(--on-ball);border:0;border-radius:14px;padding:16px;font-family:var(--font-display);font-weight:800;font-size:17px;cursor:pointer}
+.near.on{background:none;color:var(--muted);font-family:inherit;font-weight:400;font-size:14px;padding:0;cursor:default}
+.near:disabled{opacity:.7}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .list{border-top:1px solid var(--chalk);margin-top:22px}
 .row{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:18px 0;border-bottom:1px solid var(--chalk);text-decoration:none}
 .row strong{font-family:var(--font-display);font-weight:700;font-size:20px;line-height:1.1;display:block}
