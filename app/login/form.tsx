@@ -51,7 +51,7 @@ export default function LoginForm() {
       if (error) return error.message;
       if (data.session) return null;
       setStep("code");
-      return "We sent a six digit code to " + email + ". Enter it to finish.";
+      return "We sent a code to " + email + ". Enter it to finish.";
     });
 
   const sendCode = () =>
@@ -60,7 +60,7 @@ export default function LoginForm() {
       const { error } = await db.auth.signInWithOtp({ email, options: { shouldCreateUser: true } });
       if (error) return error.message;
       setStep("code");
-      return "We sent a six digit code to " + email + ".";
+      return "We sent a code to " + email + ".";
     });
 
   const verify = () =>
