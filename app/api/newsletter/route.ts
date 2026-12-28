@@ -14,6 +14,16 @@ export async function POST(request: Request) {
     return Response.json({ ok: true });
   } catch (e) {
     console.error("newsletter", e);
+    // If the list cannot be written to, the sign-up is emailed to ENKORT instead, so it is not lost.
+    const key = process.env.RESEND_API_KEY;
+    if (key) {
+      const res = await fetch("https://api.resend.com/emails", {
+        method: "POST",
+        headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+        body: JSON.stringify({ from: process.env.ENKORT_MAIL_FROM || "ENKORT <info@enkort.com>", to: ["info@enkort.com"], subject: "Newsletter sign-up (not yet in the database)", text: `${email}\n\nThe newsletter list could not be written to, so add this address by hand.` }),
+      }).catch(() => null);
+      if (res?.ok) return Response.json({ ok: true });
+    }
     return fail("Could not sign you up right now. Try again shortly.", 502);
   }
 }
