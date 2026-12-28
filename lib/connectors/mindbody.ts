@@ -123,3 +123,64 @@ export const mindbody: Connector = {
     await call(k.siteId, "/appointment/updateappointment", { method: "POST", body: { AppointmentId: Number(ref), Execute: "cancel", SendEmail: false } });
   },
 };
+
+// A step-by-step run against Mindbody's shared sandbox site (-99), using the same calls a real booking uses.
+// Nothing real is touched: the sandbox is wiped nightly and the booking step asks Mindbody to check only (Test: true).
+export type SandboxStep = { step: string; ok: boolean; detail: string };
+
+export async function sandboxRun(): Promise<SandboxStep[]> {
+  const siteId = "-99";
+  const steps: SandboxStep[] = [];
+  const note = (step: string, ok: boolean, detail: string) => { steps.push({ step, ok, detail }); return ok; };
+  const say = (e: unknown) => (e instanceof Error ? e.message : String(e));
+
+  if (!mindbody.ready()) { note("Keys", false, "MINDBODY_API_KEY, MINDBODY_USERNAME and MINDBODY_PASSWORD must all be set for this deployment"); return steps; }
+  note("Keys", true, "All three are set");
+
+  try { await token(siteId); note("Sign in", true, "Mindbody issued a staff token"); }
+  catch (e) { note("Sign in", false, say(e)); return steps; }
+
+  let locationId: number | null = null;
+  try {
+    const d = await call(siteId, "/site/locations");
+    const all = (d?.Locations ?? []) as { Id?: number; Name?: string }[];
+    locationId = all.find((l) => Number.isInteger(l.Id))?.Id ?? null;
+    if (!note("Locations", locationId !== null, locationId !== null ? `${all.length} found; using ${all[0]?.Name ?? locationId} (${locationId})` : "None returned")) return steps;
+  } catch (e) { note("Locations", false, say(e)); return steps; }
+
+  let types: { Id: number; Name?: string }[] = [];
+  try {
+    const d = await call(siteId, "/site/sessiontypes", { query: { "request.limit": "200" } });
+    const all = (d?.SessionTypes ?? []) as { Id?: number; Name?: string; Type?: string }[];
+    types = all.filter((t) => Number.isInteger(t.Id) && /appointment/i.test(t.Type ?? "")) as { Id: number; Name?: string }[];
+    if (!note("Appointment types", types.length > 0, `${all.length} session types, ${types.length} are appointments`)) return steps;
+  } catch (e) { note("Appointment types", false, say(e)); return steps; }
+
+  // Looks for any free hour in the next seven days, trying up to eight appointment types.
+  const day = (n: number) => new Intl.DateTimeFormat("en-CA", { timeZone: "Australia/Melbourne" }).format(new Date(Date.now() + n * 86_400_000));
+  let found: { c: Connection; date: string; time: string; courts: number; type: string } | null = null;
+  let asked = 0, lastError = "";
+  search: for (const t of types.slice(0, 8)) {
+    const c: Connection = { venueId: "mindbody-sandbox", platform: "mindbody", config: { siteId, locationId: locationId!, sessionTypeId: t.Id, priceCents: 3000 } };
+    for (let n = 1; n <= 7; n += 3) {
+      asked++;
+      try {
+        const hours = await mindbody.freeHours(c, day(n));
+        if (hours.length) { found = { c, date: day(n), time: hours[0].time, courts: hours[0].courts, type: t.Name ?? String(t.Id) }; break search; }
+      } catch (e) { lastError = say(e); break search; }
+    }
+  }
+  if (!note("Free hours", found !== null, found ? `"${found.type}" on ${found.date}: first free hour ${found.time}, ${found.courts} free` : lastError || `No free hour in ${asked} lookups`)) return steps;
+
+  let accountId = "";
+  try {
+    accountId = await mindbody.account(found!.c, { id: "sandbox", email: "sandbox-check@enkort.com", name: "Enkort Sandbox", phone: null });
+    note("Player account", true, `Client ${accountId}`);
+  } catch (e) { note("Player account", false, say(e)); return steps; }
+
+  try {
+    const placed = await mindbody.book(found!.c, accountId, found!.date, found!.time, "ENKORT sandbox check", true);
+    note("Booking check", true, `Mindbody would take ${found!.date} ${found!.time}${placed.court ? ` with ${placed.court}` : ""}. Nothing was saved.`);
+  } catch (e) { note("Booking check", false, say(e)); }
+  return steps;
+}
