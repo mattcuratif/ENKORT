@@ -167,3 +167,6 @@ form>.cta{width:100%;max-width:320px;border:0;cursor:pointer}
 .linkish{background:none;border:0;padding:8px 0;margin-right:16px;color:var(--ball);font:inherit;font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 .rowbtn{width:100%;background:none;border:0;border-bottom:1px solid var(--chalk);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
 .kv small{font-weight:400;color:var(--muted)}
+.pager{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:26px}
+.pager span{font-size:14px;color:var(--muted)}
+.pager .pillbtn{padding:0 20px}
