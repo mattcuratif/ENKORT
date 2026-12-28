@@ -27,6 +27,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <Newsletter />
           <div className="signoff" aria-hidden="true"><div className="so-mark">ENKORT</div><div className="so-tag">Play, more.</div></div>
           <p className="foot footnav"><a href="/">Courts</a> · <a href="/about">About Enkort</a> · <a href="/about#venues">For venues</a> · <a href="/terms">Terms</a> · <a href="/privacy">Privacy</a></p>
+          <p className="foot footnav"><a href="https://www.instagram.com/getenkort" rel="noopener" target="_blank">Instagram @getenkort</a> · <a href="https://www.facebook.com/enkort" rel="noopener" target="_blank">Facebook @enkort</a></p>
           <p className="foot">Melbourne trial. Prices come from each venue's public pages and can change. Booking on Enkort opens soon.</p>
         </main>
         <Analytics />
