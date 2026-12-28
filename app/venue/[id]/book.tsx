@@ -47,7 +47,9 @@ function Pay({ quote, onBack }: { quote: Quote; onBack: () => void }) {
   );
 }
 
-export default function Book({ venueId, price, live }: { venueId: string; price: number | null; live: boolean }) {
+// feed: the venue is known to have live court times. A venue that takes its bookings on ENKORT is only known once the server is asked,
+// so every venue asks. children is what to show when the venue cannot be booked on ENKORT at all.
+export default function Book({ venueId, price, feed, children }: { venueId: string; price: number | null; feed: boolean; children?: React.ReactNode }) {
   const db = supabase();
   const key = process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY;
   const [days, setDays] = useState<Day[]>([]);
@@ -60,6 +62,8 @@ export default function Book({ venueId, price, live }: { venueId: string; price:
   const [quote, setQuote] = useState<Quote | null>(null);
   // Live venues only: the free hours on the chosen day. "loading" while they are fetched, "down" if they could not be read.
   const [free, setFree] = useState<FreeHour[] | "loading" | "down">("loading");
+  // live: the picker shows the venue's real free hours. null until the server has said which kind of venue this is.
+  const [live, setLive] = useState<boolean | null>(feed ? true : null);
   const [stripe, setStripe] = useState<Promise<Stripe | null> | null>(null);
 
   // The list of days depends on today's date, so it is built in the browser after the page loads, not when the page is built.
@@ -90,21 +94,26 @@ export default function Book({ venueId, price, live }: { venueId: string; price:
 
   // A live venue's free hours are read fresh for each day the player looks at.
   useEffect(() => {
-    if (!live || !date) return;
+    if (!date) return;
     let current = true;
     setFree("loading");
     fetch(`/api/availability?venueId=${encodeURIComponent(venueId)}&date=${date}`)
       .then((res) => res.json())
       .then((body) => {
         if (!current) return;
+        if (body.live === false) return setLive(false);
+        setLive(true);
         if (body.down || !Array.isArray(body.times)) return setFree("down");
         setFree(body.times as FreeHour[]);
         // A time picked on another day, or one that has since gone, is dropped.
         setTime((t) => ((body.times as FreeHour[]).some((h) => h.time === t) ? t : ""));
       })
-      .catch(() => current && setFree("down"));
+      .catch(() => { if (current) { if (feed) setFree("down"); else setLive(false); } });
     return () => { current = false; };
-  }, [live, venueId, date]);
+  }, [feed, venueId, date]);
+
+  // A venue with no price that is not live cannot be booked here. Until the server answers, show the same thing, so nothing flashes.
+  if (price === null && live !== true) return <>{children}</>;
 
   // Booking only shows where sandbox payments and sign in are both switched on.
   if (!db || !key || !key.startsWith("pk_test_")) return <p className="lede vnote">Booking on Enkort opens soon. You will book and pay here, in one tap.</p>;
@@ -176,7 +185,7 @@ export default function Book({ venueId, price, live }: { venueId: string; price:
         <option value="" disabled>{live && free === "loading" ? "Checking the courts…" : none ? "No free hour on this day" : "Pick a time"}</option>
         {open.map((t) => <option key={t.value} value={t.value}>{t.label}</option>)}
       </select>
-      <button className="cta" type="submit" disabled={busy || days.length === 0 || (live && !chosen)}>{busy ? "One moment…" : cents !== null ? `Book for ${money(cents)}` : "Book"}</button>
+      <button className="cta" type="submit" disabled={busy || days.length === 0 || (live === true && !chosen)}>{busy ? "One moment…" : cents !== null ? `Book for ${money(cents)}` : "Book"}</button>
       {none && <p className="formnote">No free hour on this day. Try another day.</p>}
       {live && free === "down" && <p className="formnote">Court times cannot be checked right now. Try again shortly.</p>}
       <p className="note">You are asking for this time. Enkort confirms the court with the venue, and refunds you in full if the venue cannot take it.</p>

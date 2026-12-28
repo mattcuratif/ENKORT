@@ -1,5 +1,6 @@
 import { db, playerFrom } from "@/lib/db";
 import { fail, feeBps, stripe } from "@/lib/stripe";
+import { isManaged, managedFreeHours } from "@/lib/managed";
 import { freeHours } from "@/lib/ta";
 import { accountIdFor, findVenue, transfersStatus } from "@/lib/venue-accounts";
 import { melbourneInstant, sayWhen, startProblem } from "@/lib/when";
@@ -12,7 +13,9 @@ export async function POST(request: Request) {
   const venue = findVenue(body?.venueId);
   if (!venue) return fail("Unknown venue");
   // A venue with live availability is charged the price of the hour chosen, read from the feed. Any other venue needs a published price.
-  if (!venue.ta) {
+  // A venue that takes its bookings on ENKORT is charged its own price for the hour, and a court is held for the player.
+  const managed = !venue.ta && (await isManaged(venue.id));
+  if (!venue.ta && !managed) {
     if (!venue.price) return fail("This venue has no published price");
     // A "from" price is the cheapest published rate, not the rate for the hour chosen, so it can't be charged.
     if (venue.from) return fail("Booking for this venue is not open yet");
@@ -27,8 +30,8 @@ export async function POST(request: Request) {
 
   // Where ENKORT can see the venue's courts, the hour must still be free now, whatever the page showed a minute ago.
   let live: number | null = null;
-  if (venue.ta) {
-    const hours = await freeHours(venue.ta, String(body?.date));
+  if (venue.ta || managed) {
+    const hours = venue.ta ? await freeHours(venue.ta, String(body?.date)) : await managedFreeHours(venue.id, String(body?.date)).catch(() => null);
     if (!hours) return fail("Court times cannot be checked right now. Try again shortly.", 502);
     const hour = hours.find((h) => h.time === body?.time);
     if (!hour) return fail("That time has just gone. Pick another.", 409);
@@ -52,13 +55,20 @@ export async function POST(request: Request) {
     const profile = await db().from("players").upsert({ id: player.id }, { onConflict: "id", ignoreDuplicates: true });
     if (profile.error) throw new Error(profile.error.message);
 
-    const saved = await db()
-      .from("bookings")
-      .upsert(
-        { player_id: player.id, venue_id: venue.id, starts_at: start.toISOString(), ends_at: end.toISOString(), court_cents: amount, addons_cents: 0, amount_cents: amount, fee_cents: fee, attempt_id: attempt },
-        { onConflict: "attempt_id", ignoreDuplicates: true },
-      );
-    if (saved.error) throw new Error(saved.error.message);
+    if (managed) {
+      // Picks a free court and saves the booking against it in one step, so two players can never be given the same court.
+      const held = await db().rpc("hold_court", { p_venue: venue.id, p_player: player.id, p_starts: start.toISOString(), p_ends: end.toISOString(), p_attempt: attempt, p_court_cents: amount, p_fee_cents: fee });
+      if (held.error) throw new Error(held.error.message);
+      if (!held.data) return fail("That time has just gone. Pick another.", 409);
+    } else {
+      const saved = await db()
+        .from("bookings")
+        .upsert(
+          { player_id: player.id, venue_id: venue.id, starts_at: start.toISOString(), ends_at: end.toISOString(), court_cents: amount, addons_cents: 0, amount_cents: amount, fee_cents: fee, attempt_id: attempt },
+          { onConflict: "attempt_id", ignoreDuplicates: true },
+        );
+      if (saved.error) throw new Error(saved.error.message);
+    }
     const row = await db().from("bookings").select("id, player_id, venue_id, starts_at, status").eq("attempt_id", attempt).single();
     if (row.error) throw new Error(row.error.message);
     // The attempt id is made in the browser. If it already belongs to someone else's booking, or a different one, refuse it.

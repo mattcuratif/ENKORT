@@ -1,4 +1,5 @@
 import { type NextRequest } from "next/server";
+import { isManaged, managedFreeHours } from "@/lib/managed";
 import { freeHours } from "@/lib/ta";
 import { findVenue } from "@/lib/venue-accounts";
 import { melbourneInstant, startProblem } from "@/lib/when";
@@ -9,8 +10,11 @@ export async function GET(request: NextRequest) {
   const venue = findVenue(request.nextUrl.searchParams.get("venueId"));
   const date = request.nextUrl.searchParams.get("date") ?? "";
   if (!venue) return Response.json({ error: "Unknown venue" }, { status: 404 });
-  if (!venue.ta) return Response.json({ live: false });
-  const hours = await freeHours(venue.ta, date);
+  // Three kinds of venue: one ENKORT can see through Tennis Australia's feed, one that takes its bookings on ENKORT, and the rest.
+  let hours;
+  if (venue.ta) hours = await freeHours(venue.ta, date);
+  else if (await isManaged(venue.id)) hours = await managedFreeHours(venue.id, date).catch((e) => { console.error("availability", venue.id, e); return null; });
+  else return Response.json({ live: false });
   if (!hours) return Response.json({ live: true, down: true, times: [] }, { status: 502 });
   const now = new Date();
   // Only what ENKORT will accept: on the hour or half hour, inside the form's limits, at least an hour away.
