@@ -6,7 +6,7 @@ import CourtMap from "./map";
 
 const SUBURBS = suburbs as [string, number, number][];
 
-export type Court = { id: string; name: string; place: string; note: string | null; price: number | null; lat: number; lng: number };
+export type Court = { id: string; name: string; place: string; note: string | null; price: number | null; from?: boolean; lat: number; lng: number };
 
 const money = (n: number) => "A$" + (n % 1 ? n.toFixed(2) : n);
 
@@ -16,7 +16,7 @@ function km(aLat: number, aLng: number, bLat: number, bLng: number) {
   return 12742 * Math.asin(Math.sqrt(h));
 }
 
-export default function Courts({ priced, listed, mapKey, exact, children }: { priced: Court[]; listed: Court[]; mapKey?: string; exact?: boolean; children?: React.ReactNode }) {
+export default function Courts({ priced, listed, clubs = [], free = [], mapKey, exact, children }: { priced: Court[]; listed: Court[]; clubs?: Court[]; free?: Court[]; mapKey?: string; exact?: boolean; children?: React.ReactNode }) {
   const [view, setView] = useState<"list" | "map">("list");
   const [mapDown, setMapDown] = useState(false);
   const [here, setHere] = useState<{ lat: number; lng: number; label: string } | null>(null);
@@ -73,7 +73,7 @@ export default function Courts({ priced, listed, mapKey, exact, children }: { pr
         <strong>{c.name}</strong>
         <span>{c.place}{d !== null ? ` · ${d < 10 ? d.toFixed(1) : Math.round(d)} km` : ""}{c.note ? ` · for ${c.note}` : ""}</span>
       </div>
-      {c.price ? <div className="price">{money(c.price)}</div> : <div className="pill">View</div>}
+      {c.price ? <div className="price">{c.from && <small>from </small>}{money(c.price)}</div> : <div className="pill">View</div>}
     </a>
   );
 
@@ -109,12 +109,16 @@ export default function Courts({ priced, listed, mapKey, exact, children }: { pr
           </div>
         )}
         {mapKey && !mapDown && view === "map" && (
-          <CourtMap mapKey={mapKey} courts={[...priced, ...listed]} here={here} onFail={() => { setMapDown(true); setView("list"); }} />
+          <CourtMap mapKey={mapKey} courts={[...priced, ...listed, ...free, ...clubs]} here={here} onFail={() => { setMapDown(true); setView("list"); }} />
         )}
         <div className={view === "map" ? "under" : undefined}>
         <div className="list">{order(priced).map(row)}</div>
         <div className="sec eyebrow">More venues, price not published</div>
         <div className="list" style={{ marginTop: 12 }}>{order(listed).map(row)}</div>
+        {free.length > 0 && <><div className="sec eyebrow">Free public courts, no booking</div>
+        <div className="list" style={{ marginTop: 12 }}>{order(free).map(row)}</div></>}
+        {clubs.length > 0 && <><div className="sec eyebrow">More courts and clubs, public hire not yet confirmed</div>
+        <div className="list" style={{ marginTop: 12 }}>{order(clubs).map(row)}</div></>}
         </div>
       </div>
     </div>

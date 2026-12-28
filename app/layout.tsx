@@ -7,7 +7,7 @@ const body = Instrument_Sans({ variable: "--font-body", subsets: ["latin"] });
 
 export const metadata: Metadata = {
   title: "Enkort: find a tennis court in Melbourne",
-  description: "Every court you can hire in inner Melbourne, in one place. Prices, what each venue offers, and where to book.",
+  description: "Every court you can hire across Victoria, in one place. Prices, what each venue offers, and where to book.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
