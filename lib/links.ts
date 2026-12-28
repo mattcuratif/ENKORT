@@ -2,7 +2,7 @@ import { createHmac, timingSafeEqual } from "node:crypto";
 
 // A venue's onboarding link carries a signature, so only someone ENKORT sent the link to can open that venue's onboarding.
 function secret(): string {
-  const s = process.env.ENKORT_LINK_SECRET;
+  const s = process.env.ENKORT_LINK_SECRET?.trim();
   if (!s || s.length < 32) throw new Error("ENKORT_LINK_SECRET is not set (32 characters or more)");
   return s;
 }
@@ -17,7 +17,7 @@ export function safeEqual(a: string, b: string): boolean {
 export const verify = (venueId: string, signature: string) => safeEqual(sign(venueId), signature);
 
 export function isAdmin(request: Request): boolean {
-  const token = process.env.ENKORT_ADMIN_TOKEN;
+  const token = process.env.ENKORT_ADMIN_TOKEN?.trim();
   if (!token || token.length < 32) return false;
   return safeEqual(`Bearer ${token}`, request.headers.get("authorization") ?? "");
 }
