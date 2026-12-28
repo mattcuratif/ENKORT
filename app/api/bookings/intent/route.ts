@@ -1,5 +1,6 @@
 import { db, playerFrom } from "@/lib/db";
 import { fail, feeBps, stripe } from "@/lib/stripe";
+import { freeHours } from "@/lib/ta";
 import { accountIdFor, findVenue, transfersStatus } from "@/lib/venue-accounts";
 import { melbourneInstant, sayWhen, startProblem } from "@/lib/when";
 
@@ -10,9 +11,12 @@ export async function POST(request: Request) {
   const body = await request.json().catch(() => null);
   const venue = findVenue(body?.venueId);
   if (!venue) return fail("Unknown venue");
-  if (!venue.price) return fail("This venue has no published price");
-  // A "from" price is the cheapest published rate, not the rate for the hour chosen, so it can't be charged.
-  if (venue.from) return fail("Booking for this venue is not open yet");
+  // A venue with live availability is charged the price of the hour chosen, read from the feed. Any other venue needs a published price.
+  if (!venue.ta) {
+    if (!venue.price) return fail("This venue has no published price");
+    // A "from" price is the cheapest published rate, not the rate for the hour chosen, so it can't be charged.
+    if (venue.from) return fail("Booking for this venue is not open yet");
+  }
   const attempt = typeof body?.attempt === "string" && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(body.attempt) ? body.attempt : null;
   if (!attempt) return fail("Missing booking attempt id");
   const start = melbourneInstant(body?.date, body?.time);
@@ -21,11 +25,22 @@ export async function POST(request: Request) {
   if (problem) return fail(problem);
   const end = new Date(start.getTime() + 60 * 60_000);
 
+  // Where ENKORT can see the venue's courts, the hour must still be free now, whatever the page showed a minute ago.
+  let live: number | null = null;
+  if (venue.ta) {
+    const hours = await freeHours(venue.ta, String(body?.date));
+    if (!hours) return fail("Court times cannot be checked right now. Try again shortly.", 502);
+    const hour = hours.find((h) => h.time === body?.time);
+    if (!hour) return fail("That time has just gone. Pick another.", 409);
+    live = hour.cents;
+  }
+
   try {
     const player = await playerFrom(request);
     if (!player) return fail("Sign in to book", 401);
 
-    const amount = Math.round(venue.price * 100);
+    const amount = live ?? Math.round((venue.price ?? 0) * 100);
+    if (amount < 100) return fail("This venue has no published price");
     const fee = Math.round((amount * feeBps()) / 10000);
 
     // A venue that has finished Stripe onboarding is paid its share straight away (destination charge).

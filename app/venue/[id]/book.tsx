@@ -9,6 +9,8 @@ import { DAYS_AHEAD, FIRST_START, LAST_START, ZONE, melbourneDate, melbourneMinu
 const money = (cents: number) => "A$" + (cents / 100).toFixed(2);
 type Quote = { clientSecret: string; venue: string; when: string; amount: number };
 type Day = { value: string; label: string };
+// A free hour at a venue with live availability: start time, price in cents, and how many courts are free then.
+type FreeHour = { time: string; cents: number; courts: number };
 
 const TIMES = Array.from({ length: (LAST_START - FIRST_START) / 30 + 1 }, (_, i) => {
   const m = FIRST_START + i * 30;
@@ -45,7 +47,7 @@ function Pay({ quote, onBack }: { quote: Quote; onBack: () => void }) {
   );
 }
 
-export default function Book({ venueId, price }: { venueId: string; price: number }) {
+export default function Book({ venueId, price, live }: { venueId: string; price: number | null; live: boolean }) {
   const db = supabase();
   const key = process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY;
   const [days, setDays] = useState<Day[]>([]);
@@ -56,6 +58,8 @@ export default function Book({ venueId, price }: { venueId: string; price: numbe
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [quote, setQuote] = useState<Quote | null>(null);
+  // Live venues only: the free hours on the chosen day. "loading" while they are fetched, "down" if they could not be read.
+  const [free, setFree] = useState<FreeHour[] | "loading" | "down">("loading");
   const [stripe, setStripe] = useState<Promise<Stripe | null> | null>(null);
 
   // The list of days depends on today's date, so it is built in the browser after the page loads, not when the page is built.
@@ -83,6 +87,24 @@ export default function Book({ venueId, price }: { venueId: string; price: numbe
     const keptDay = mine && unique.some((d) => d.value === kept.date) ? kept.date! : unique[0].value;
     if (mine && TIMES.some((t) => t.value === kept.time && (keptDay !== melbourneDate(new Date(now)) || t.minutes >= earliest))) setTime(kept.time!);
   }, [venueId]);
+
+  // A live venue's free hours are read fresh for each day the player looks at.
+  useEffect(() => {
+    if (!live || !date) return;
+    let current = true;
+    setFree("loading");
+    fetch(`/api/availability?venueId=${encodeURIComponent(venueId)}&date=${date}`)
+      .then((res) => res.json())
+      .then((body) => {
+        if (!current) return;
+        if (body.down || !Array.isArray(body.times)) return setFree("down");
+        setFree(body.times as FreeHour[]);
+        // A time picked on another day, or one that has since gone, is dropped.
+        setTime((t) => ((body.times as FreeHour[]).some((h) => h.time === t) ? t : ""));
+      })
+      .catch(() => current && setFree("down"));
+    return () => { current = false; };
+  }, [live, venueId, date]);
 
   // Booking only shows where sandbox payments and sign in are both switched on.
   if (!db || !key || !key.startsWith("pk_test_")) return <p className="lede vnote">Booking on Enkort opens soon. You will book and pay here, in one tap.</p>;
@@ -132,21 +154,31 @@ export default function Book({ venueId, price }: { venueId: string; price: numbe
     );
   }
 
-  const open = TIMES.filter((t) => date !== today.date || t.minutes >= today.earliest);
+  const label = (value: string) => TIMES.find((t) => t.value === value)?.label ?? value;
+  const hours = Array.isArray(free) ? free : [];
+  // Live venues offer only the hours the venue has free. Other venues offer every time that has not already gone.
+  const open = live
+    ? hours.map((h) => ({ value: h.time, label: `${label(h.time)} · ${money(h.cents)} · ${h.courts} ${h.courts === 1 ? "court" : "courts"} free` }))
+    : TIMES.filter((t) => date !== today.date || t.minutes >= today.earliest);
+  const chosen = hours.find((h) => h.time === time);
+  const cents = live ? chosen?.cents ?? null : price !== null ? Math.round(price * 100) : null;
+  const none = live && Array.isArray(free) && free.length === 0;
 
   return (
     <form className="panel book" onSubmit={start}>
-      <div className="eyebrow brass">Sandbox · test cards only</div>
+      <div className="eyebrow brass">{live ? "Live court times · sandbox, test cards only" : "Sandbox · test cards only"}</div>
       <label htmlFor="day">Day</label>
       <select id="day" required value={date} onChange={(e) => { setDate(e.target.value); if (e.target.value === today.date && TIMES.some((t) => t.value === time && t.minutes < today.earliest)) setTime(""); }}>
         {days.map((d) => <option key={d.value} value={d.value}>{d.label}</option>)}
       </select>
       <label htmlFor="time">Start time, one hour</label>
       <select id="time" required value={time} onChange={(e) => setTime(e.target.value)}>
-        <option value="" disabled>Pick a time</option>
+        <option value="" disabled>{live && free === "loading" ? "Checking the courts…" : none ? "No free hour on this day" : "Pick a time"}</option>
         {open.map((t) => <option key={t.value} value={t.value}>{t.label}</option>)}
       </select>
-      <button className="cta" type="submit" disabled={busy || days.length === 0}>{busy ? "One moment…" : `Book for ${money(Math.round(price * 100))}`}</button>
+      <button className="cta" type="submit" disabled={busy || days.length === 0 || (live && !chosen)}>{busy ? "One moment…" : cents !== null ? `Book for ${money(cents)}` : "Book"}</button>
+      {none && <p className="formnote">No free hour on this day. Try another day.</p>}
+      {live && free === "down" && <p className="formnote">Court times cannot be checked right now. Try again shortly.</p>}
       <p className="note">You are asking for this time. Enkort confirms the court with the venue, and refunds you in full if the venue cannot take it.</p>
       <div role="status">{error && <p className="formnote">{error}</p>}</div>
     </form>
