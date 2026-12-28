@@ -170,3 +170,17 @@ form>.cta{width:100%;max-width:320px;border:0;cursor:pointer}
 .pager{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:26px}
 .pager span{font-size:14px;color:var(--muted)}
 .pager .pillbtn{padding:0 20px}
+.form select,.form textarea{background:var(--ink);color:var(--on-ball);border:0;border-radius:12px;padding:0 16px;height:52px;font:inherit;font-size:17px;width:100%}
+.form textarea{height:auto;padding:14px 16px;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{background:none;color:var(--ink);border:1.5px solid var(--chalk);border-radius:999px;padding:10px 14px;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ball);border-color:var(--ball);color:var(--on-ball)}
+.form .tickrow{display:flex;gap:12px;align-items:flex-start;text-transform:none;letter-spacing:0;font-size:15px;font-weight:400;color:var(--ink);margin-top:12px}
+.form .tickrow input{width:22px;height:22px;flex:none;margin-top:1px;padding:0}
+.me{display:flex;align-items:center;gap:16px;margin:18px 0 6px}
+.me img,.me .noimg{width:84px;height:84px;border-radius:50%;object-fit:cover;flex:none}
+.me .noimg{display:grid;place-items:center;border:1.5px solid var(--ball);color:var(--ball);font-family:var(--font-display);font-weight:800;font-size:34px}
+.me label.linkish{display:inline-block}
+.news{margin-top:56px;padding-top:26px;border-top:1px solid var(--chalk);max-width:520px}
+.news h2{font-family:var(--font-display);font-size:26px;line-height:1.1;margin:10px 0 16px;text-wrap:balance}
+.news .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
