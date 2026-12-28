@@ -13,7 +13,7 @@ export default function Form({ venues }: { venues: { id: string; name: string }[
     try {
       const res = await fetch("/api/admin/venue-manager", {
         method: "POST",
-        headers: { "Content-Type": "application/json", Authorization: `Bearer ${f.get("token")}` },
+        headers: { "Content-Type": "application/json", Authorization: `Bearer ${String(f.get("token") ?? "").trim()}` },
         body: JSON.stringify({ venueId: f.get("venue"), email: f.get("email") }),
       });
       const data = await res.json();
