@@ -24,7 +24,18 @@ export default function About() {
           <div className="eyebrow brass">What Enkort is</div>
           <h2>Every court. One place.</h2>
           <p>Enkort lists every court you can hire, with the price, nearest to you first. You will book and pay here, once, without being sent anywhere else.</p>
-          <p>Then the part that matters after the booking: lights, coaching, racquets, a ball machine, whatever the venue offers, in the same step as the court. Courts, and more.</p>
+        </section>
+        <section>
+          <div className="eyebrow brass">More than the court</div>
+          <h2>Arrive to a tube of fresh balls.</h2>
+          <p>See what each venue offers before you leave home, and pre-book your essentials with the court: balls, a racquet, lights, a ball machine, a lesson. One booking, one payment.</p>
+          <p>Save a stop on the way and walk on ready to play. Then stay a while, and unwind with a little après-serve.</p>
+        </section>
+        <section>
+          <div className="eyebrow brass">Your game, your way</div>
+          <h2>Book again at the touch of a button.</h2>
+          <p>Same court, same time, next week? One tap and it is yours.</p>
+          <p>Tell us your favourite courts and we will tell you the moment one comes free, or a cancellation opens the hour you wanted. Less hunting. More tennis.</p>
         </section>
         <section>
           <div className="eyebrow brass">Where we are</div>
@@ -34,9 +45,10 @@ export default function About() {
         </section>
         <section id="venues">
           <div className="eyebrow brass">For venues</div>
-          <h2>More players on your courts, more often.</h2>
-          <p>Enkort is built for the people who run courts. It brings you players who were not going to find you, brings them back at the time they like to play, and lets them add what you already sell to the court they book.</p>
-          <p>There is nothing to install and no system to replace. Every venue already has a page here.</p>
+          <h2>More players, more often.</h2>
+          <p>Enkort is frictionless for the people who run courts. There is nothing to install and no system to replace. Players find you, book you and pay you, and add what you already sell to the court they book.</p>
+          <p>More players, more often, means more of your court hours used. More funds to the club means better facilities, and a brighter future for the sport that we love.</p>
+          <p>Every venue already has a page here.</p>
           <a className="cta" href="/claim">Claim your page</a>
         </section>
       </div>

@@ -29,13 +29,13 @@ export default async function Venue({ params }: { params: Promise<{ id: string }
       <div className="eyebrow brass" style={{ marginTop: 22 }}>{v.area || v.suburb}</div>
       <h1 className="title">{v.name}</h1>
       {v.blurb && <p className="lede blurb">{v.blurb}</p>}
-      {v.price ? <Book venueId={v.id} price={v.price} /> : <p className="lede vnote">{v.hire === "unconfirmed" ? (v.source === "register" ? "These courts are on the Victorian Government's sport facilities list. We have not yet confirmed how they are hired, so they cannot be booked on Enkort yet." : "We have not yet confirmed that this club hires courts to the public, so it cannot be booked on Enkort yet.") : "This venue does not publish a price, so it cannot be booked on Enkort yet."}</p>}
+      <Book venueId={v.id} price={v.price ?? null} feed={Boolean(v.ta)}><p className="lede vnote">{v.hire === "free" ? "These are free public courts. There is nothing to book or pay for: first in, first served." : v.hire === "unconfirmed" ? (v.source === "register" ? "These courts are on the Victorian Government's sport facilities list. We have not yet confirmed how they are hired, so they cannot be booked on Enkort yet." : "We have not yet confirmed that this club hires courts to the public, so it cannot be booked on Enkort yet.") : "This venue does not publish a price, so it cannot be booked on Enkort yet."}</p></Book>
       </div>
       <div className="results">
       {v.price && (
-        <div className="kv"><span>Court, one hour{v.priceNote ? `, ${v.priceNote}` : ""}{v.from ? ", from" : ""}</span><strong>{money(v.price)}</strong></div>
+        <div className="kv"><span>Court, one hour{v.priceNote ? `, ${v.priceNote}` : ""}{v.from && !v.priceMax ? ", from" : ""}</span><strong>{money(v.price)}{v.from && v.priceMax ? ` to ${money(v.priceMax)}` : ""}</strong></div>
       )}
-      {v.info && <div className="kv"><span>At this venue</span><span>{v.info}</span></div>}
+      {v.info && <div className="kv"><span>{v.info.startsWith("Bookings from") ? "Hours" : "At this venue"}</span><span>{v.info}</span></div>}
       {v.extras.map((e) => (
         <div className="kv" key={e.name}><span>{e.name}</span><strong>{money(e.price)}</strong></div>
       ))}

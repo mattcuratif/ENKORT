@@ -1,4 +1,5 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import { sendBookingPaid, sendVenueBooking } from "./mail";
 
 // Server-only Supabase client. It uses the secret key, which bypasses row level security, so it must never reach the browser.
 let admin: SupabaseClient | null = null;
@@ -33,6 +34,33 @@ export async function markBooking(paymentIntentId: string, status: BookingStatus
     refunded: ["paid"],
     cancelled: ["pending", "failed"],
   };
-  const { error } = await db().from("bookings").update({ status }).eq("stripe_payment_intent_id", paymentIntentId).in("status", allowedFrom[status]);
+  const { data, error } = await db()
+    .from("bookings")
+    .update({ status })
+    .eq("stripe_payment_intent_id", paymentIntentId)
+    .in("status", allowedFrom[status])
+    .select("id, player_id, starts_at, amount_cents, fee_cents, court_id, venues(name, managed, claimed_by), venue_courts(name)");
   if (error) throw new Error(error.message);
+  // The update only returns a row the first time a booking becomes paid, so the player is emailed once
+  // however many times Stripe or the browser reports the same payment.
+  const row = data?.[0];
+  if (status === "paid" && row?.player_id) {
+    try {
+      const { data: found } = await db().auth.admin.getUserById(row.player_id);
+      const venue = row.venues as unknown as { name: string; managed: boolean; claimed_by: string | null } | null;
+      const court = (row.venue_courts as unknown as { name: string } | null)?.name ?? null;
+      // A court held on ENKORT's own calendar is booked the moment it is paid: nothing is left to confirm with the venue.
+      const held = Boolean(row.court_id);
+      if (found.user?.email) await sendBookingPaid(found.user.email, { id: row.id, venue: venue?.name ?? "Court", startsAt: row.starts_at, amountCents: row.amount_cents, court, booked: held });
+      if (held && venue?.claimed_by) {
+        const [manager, player] = await Promise.all([
+          db().auth.admin.getUserById(venue.claimed_by),
+          db().from("players").select("full_name, phone").eq("id", row.player_id).maybeSingle(),
+        ]);
+        if (manager.data.user?.email) await sendVenueBooking(manager.data.user.email, { id: row.id, venue: venue.name, court, startsAt: row.starts_at, amountCents: row.amount_cents, feeCents: row.fee_cents, player: player.data?.full_name ?? null, phone: player.data?.phone ?? null, email: found.user?.email ?? null });
+      }
+    } catch (e) {
+      console.error("booking-email", e);
+    }
+  }
 }

@@ -1,5 +1,7 @@
 "use client";
 
+import { track } from "@/lib/track";
+
 import { useEffect, useState } from "react";
 import { ssoProviders, supabase } from "@/lib/supabase";
 
@@ -56,6 +58,7 @@ export default function LoginForm() {
   const create = () =>
     run(async () => {
       const { data, error } = await db.auth.signUp({ email, password, options: { data: { full_name: name } } });
+      if (!error) track("sign_up");
       if (error) return error.message;
       if (data.session) return null;
       setStep("code");
@@ -115,9 +118,14 @@ export default function LoginForm() {
           <input id="password" type="password" autoComplete={step === "create" ? "new-password" : "current-password"} minLength={8} required value={password} onChange={(e) => setPassword(e.target.value)} />
           <button className="cta" disabled={busy}>{step === "create" ? "Create account" : "Sign in"}</button>
           <button type="button" className="textlink" disabled={busy} onClick={sendCode}>Email me a code instead</button>
-          <button type="button" className="textlink" onClick={() => { setStep(step === "create" ? "signin" : "create"); setMessage(null); }}>
-            {step === "create" ? "I already have an account" : "New to Enkort? Create an account"}
-          </button>
+          {step === "create" ? (
+            <button type="button" className="textlink" onClick={() => { setStep("signin"); setMessage(null); }}>I already have an account</button>
+          ) : (
+            <div className="newhere">
+              <span>New to Enkort?</span>
+              <button type="button" className="pillbtn" onClick={() => { setStep("create"); setMessage(null); }}>Create an account</button>
+            </div>
+          )}
           {ssoProviders.length > 0 && (
             <div className="sso">
               {ssoProviders.map((p) => (

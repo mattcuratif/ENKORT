@@ -133,8 +133,12 @@ form>.cta{width:100%;max-width:320px;border:0;cursor:pointer}
 .sso{display:grid;gap:10px;margin-top:14px;padding-top:20px;border-top:1px solid var(--chalk)}
 .pillbtn{background:none;color:var(--ink);border:1.5px solid var(--chalk);border-radius:999px;min-height:50px;font:inherit;font-weight:600;font-size:15px;cursor:pointer}
 .formnote{font-size:14px;color:var(--ink);margin-top:10px}
+.newhere{display:grid;gap:10px;margin-top:14px;padding-top:20px;border-top:1px solid var(--chalk)}
+.newhere span{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ball)}
+.newhere .pillbtn{width:100%;max-width:320px;min-height:56px;font-family:var(--font-display);font-weight:800;font-size:18px;border-color:var(--ball);color:var(--ball)}
 @media (max-width:959px){.nav .wide{display:none}}
-@media (max-width:400px){.nav{gap:9px}.nav a{font-size:11px;letter-spacing:.05em}}
+@media (max-width:480px){.mast{gap:10px}.nav{gap:10px}.nav a{font-size:11px;letter-spacing:.05em}}
+@media (max-width:370px){.brand{font-size:22px}.nav{gap:8px}}
 .stripebox{background:var(--ink);color:var(--on-ball);border-radius:16px;padding:18px;margin-top:22px}
 .panel{margin-top:26px;max-width:520px}
 .panel label{display:block;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ball);margin:18px 0 8px}
@@ -162,3 +166,27 @@ form>.cta{width:100%;max-width:320px;border:0;cursor:pointer}
 .hints li.on{background:rgba(201,169,106,.38)}
 .hints strong{display:block;font-weight:600;font-size:16px;line-height:1.2}
 .hints span{display:block;font-size:13px;margin-top:2px;color:rgba(10,44,33,.7)}
+.mrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0}
+.mrow input:not([type=checkbox]),.mrow select{flex:1 1 120px;width:auto;min-width:0}
+.panel .tick{display:inline-flex;align-items:center;gap:6px;margin:0;text-transform:none;letter-spacing:0;font-size:15px;color:var(--ink)}
+.panel .tick input{width:20px;height:20px;padding:0}
+.linkish{background:none;border:0;padding:8px 0;margin-right:16px;color:var(--ball);font:inherit;font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.rowbtn{width:100%;background:none;border:0;border-bottom:1px solid var(--chalk);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.kv small{font-weight:400;color:var(--muted)}
+.pager{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:26px}
+.pager span{font-size:14px;color:var(--muted)}
+.pager .pillbtn{padding:0 20px}
+.form select,.form textarea{background:var(--ink);color:var(--on-ball);border:0;border-radius:12px;padding:0 16px;height:52px;font:inherit;font-size:17px;width:100%}
+.form textarea{height:auto;padding:14px 16px;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{background:none;color:var(--ink);border:1.5px solid var(--chalk);border-radius:999px;padding:10px 14px;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ball);border-color:var(--ball);color:var(--on-ball)}
+.form .tickrow{display:flex;gap:12px;align-items:flex-start;text-transform:none;letter-spacing:0;font-size:15px;font-weight:400;color:var(--ink);margin-top:12px}
+.form .tickrow input{width:22px;height:22px;flex:none;margin-top:1px;padding:0}
+.me{display:flex;align-items:center;gap:16px;margin:18px 0 6px}
+.me img,.me .noimg{width:84px;height:84px;border-radius:50%;object-fit:cover;flex:none}
+.me .noimg{display:grid;place-items:center;border:1.5px solid var(--ball);color:var(--ball);font-family:var(--font-display);font-weight:800;font-size:34px}
+.me label.linkish{display:inline-block}
+.news{margin-top:56px;padding-top:26px;border-top:1px solid var(--chalk);max-width:520px}
+.news h2{font-family:var(--font-display);font-size:26px;line-height:1.1;margin:10px 0 16px;text-wrap:balance}
+.news .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}

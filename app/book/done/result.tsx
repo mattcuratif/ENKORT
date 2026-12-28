@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { track } from "@/lib/track";
 
 type Outcome = { status: string; payment: string; venue: string; when: string; amount: number };
 
@@ -19,6 +20,14 @@ export default function Result() {
         const body = await res.json();
         if (!res.ok) throw new Error(body.error);
         setOutcome(body as Outcome);
+        // Counted once per payment, however often this page is reloaded.
+        try {
+          const seen = `enkort_tracked_${paymentIntent}`;
+          if (body.status === "paid" && !sessionStorage.getItem(seen)) {
+            sessionStorage.setItem(seen, "1");
+            track("purchase", { venue: body.venue, value: Number(body.amount) / 100, id: paymentIntent });
+          }
+        } catch {}
       })
       .catch((e) => setMessage(e instanceof Error && e.message ? e.message : "Could not check the payment."));
   }, []);

@@ -14,6 +14,8 @@ function wall(at: Date): { date: string; minutes: number } {
 }
 
 export const melbourneDate = (at: Date) => wall(at).date;
+// Minutes past midnight in Melbourne at this instant.
+export const melbourneMinutes = (at: Date) => wall(at).minutes;
 
 // Turns a Melbourne date (YYYY-MM-DD) and time (HH:MM) into the instant it happens. Null if either is malformed or the time does not exist that day.
 export function melbourneInstant(date: unknown, time: unknown): Date | null {

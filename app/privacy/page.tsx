@@ -48,14 +48,14 @@ export default function Privacy() {
           <p>We do not sell personal information. We share it only with:</p>
           <ul>
             <li><strong>The venue you book:</strong> your name, contact details and the booking.</li>
-            <li><strong>Companies that run parts of Enkort for us:</strong> Stripe (payments), Supabase (accounts and database, hosted in Sydney), Vercel (website hosting), Resend (sign-in and booking emails), Google (maps, address lookup and our email).</li>
+            <li><strong>Companies that run parts of Enkort for us:</strong> Stripe (payments), Supabase (accounts and database, hosted in Sydney), Vercel (website hosting), Resend (sign-in and booking emails), Google (maps, address lookup, our email and website analytics), Meta (advertising measurement).</li>
             <li><strong>Authorities,</strong> where the law requires it.</li>
           </ul>
           <p>Some of these companies are based in, or store information in, countries outside Australia, including the United States and Japan. We choose providers that protect information to a standard comparable to Australian law.</p>
         </section>
         <section>
           <h2>6. Cookies and similar storage</h2>
-          <p>Enkort uses your browser's storage to keep you signed in. Stripe and Google Maps may set their own cookies when their features load. We do not use advertising trackers.</p>
+          <p>Enkort uses your browser's storage to keep you signed in. Stripe and Google Maps may set their own cookies when their features load. We use Google Analytics and Vercel Analytics to see how the site is used, and the Meta Pixel to measure and improve our advertising on Facebook and Instagram. These record the pages you visit and actions such as starting or completing a booking, and Google and Meta may set cookies to do so. They are not sent your name, email, phone number or payment details. You can block them in your browser's settings or with a content blocker and Enkort will still work.</p>
         </section>
         <section>
           <h2>7. How we look after it</h2>

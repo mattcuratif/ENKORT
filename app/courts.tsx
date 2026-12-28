@@ -3,12 +3,15 @@
 import { useEffect, useRef, useState } from "react";
 import suburbs from "@/data/suburbs.json";
 import CourtMap from "./map";
+import { track } from "@/lib/track";
 
 const SUBURBS = suburbs as [string, number, number][];
 
 type Hint = { id: string | null; main: string; sub: string };
 
 export type Court = { id: string; name: string; place: string; note: string | null; price: number | null; from?: boolean; lat: number; lng: number };
+
+const PER_PAGE = 20;
 
 const money = (n: number) => "A$" + (n % 1 ? n.toFixed(2) : n);
 
@@ -18,11 +21,15 @@ function km(aLat: number, aLng: number, bLat: number, bLng: number) {
   return 12742 * Math.asin(Math.sqrt(h));
 }
 
-export default function Courts({ priced, listed, clubs = [], mapKey, exact, children }: { priced: Court[]; listed: Court[]; clubs?: Court[]; mapKey?: string; exact?: boolean; children?: React.ReactNode }) {
+export default function Courts({ priced, listed, clubs = [], free = [], mapKey, exact, children }: { priced: Court[]; listed: Court[]; clubs?: Court[]; free?: Court[]; mapKey?: string; exact?: boolean; children?: React.ReactNode }) {
   const [view, setView] = useState<"list" | "map">("list");
   const [mapDown, setMapDown] = useState(false);
   const [here, setHere] = useState<{ lat: number; lng: number; label: string } | null>(null);
   const [typed, setTyped] = useState("");
+  const [page, setPage] = useState(0);
+  const top = useRef<HTMLDivElement>(null);
+  // A new location reorders the list, so it starts again from the first page.
+  useEffect(() => { setPage(0); if (here) track("search"); }, [here]);
   const [miss, setMiss] = useState(false);
   const [finding, setFinding] = useState(false);
   const [hints, setHints] = useState<Hint[]>([]);
@@ -119,6 +126,25 @@ export default function Courts({ priced, listed, clubs = [], mapKey, exact, chil
   const order = (xs: Court[]) =>
     here ? [...xs].map((c) => ({ c, d: km(here.lat, here.lng, c.lat, c.lng) })).sort((a, b) => a.d - b.d) : xs.map((c) => ({ c, d: null as number | null }));
 
+  // The four groups run one after another, 20 venues to a page. A group's heading shows on each page that holds some of it.
+  const groups = [
+    { title: null as string | null, rows: order(priced) },
+    { title: "More venues, price not published", rows: order(listed) },
+    { title: "Free public courts, no booking", rows: order(free) },
+    { title: "More courts and clubs, public hire not yet confirmed", rows: order(clubs) },
+  ];
+  const total = groups.reduce((n, g) => n + g.rows.length, 0);
+  const pages = Math.max(1, Math.ceil(total / PER_PAGE));
+  const at = Math.min(page, pages - 1);
+  let skip = at * PER_PAGE, room = PER_PAGE;
+  const shown = groups.flatMap((g) => {
+    const rows = g.rows.slice(skip, skip + room);
+    skip = Math.max(0, skip - g.rows.length);
+    room -= rows.length;
+    return rows.length ? [{ title: g.title, rows }] : [];
+  });
+  const turn = (to: number) => { setPage(to); top.current?.scrollIntoView({ block: "start" }); };
+
   const row = ({ c, d }: { c: Court; d: number | null }) => (
     <a className="row" key={c.id} href={`/venue/${c.id}`}>
       <div>
@@ -171,14 +197,22 @@ export default function Courts({ priced, listed, clubs = [], mapKey, exact, chil
           </div>
         )}
         {mapKey && !mapDown && view === "map" && (
-          <CourtMap mapKey={mapKey} courts={[...priced, ...listed, ...clubs]} here={here} onFail={() => { setMapDown(true); setView("list"); }} />
+          <CourtMap mapKey={mapKey} courts={[...priced, ...listed, ...free, ...clubs]} here={here} onFail={() => { setMapDown(true); setView("list"); }} />
         )}
-        <div className={view === "map" ? "under" : undefined}>
-        <div className="list">{order(priced).map(row)}</div>
-        <div className="sec eyebrow">More venues, price not published</div>
-        <div className="list" style={{ marginTop: 12 }}>{order(listed).map(row)}</div>
-        {clubs.length > 0 && <><div className="sec eyebrow">More courts and clubs, public hire not yet confirmed</div>
-        <div className="list" style={{ marginTop: 12 }}>{order(clubs).map(row)}</div></>}
+        <div ref={top} className={view === "map" ? "under" : undefined} style={{ scrollMarginTop: 12 }}>
+        {shown.map((g) => (
+          <div key={g.title ?? "priced"}>
+            {g.title && <div className="sec eyebrow">{g.title}</div>}
+            <div className="list" style={g.title ? { marginTop: 12 } : undefined}>{g.rows.map(row)}</div>
+          </div>
+        ))}
+        {pages > 1 && (
+          <nav className="pager" aria-label="Pages of courts">
+            <button className="pillbtn" disabled={at === 0} onClick={() => turn(at - 1)}>Previous</button>
+            <span>Page {at + 1} of {pages}</span>
+            <button className="pillbtn" disabled={at >= pages - 1} onClick={() => turn(at + 1)}>Next</button>
+          </nav>
+        )}
         </div>
       </div>
     </div>
