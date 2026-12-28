@@ -16,9 +16,11 @@ export async function POST(request: Request) {
   // A venue with live availability is charged the price of the hour chosen, read from the feed. Any other venue needs a published price.
   // A venue that takes its bookings on ENKORT is charged its own price for the hour, and a court is held for the player.
   // A venue on another booking system (Mindbody and the like) is read from, and booked in, that system.
-  const link = venue.ta ? null : await connectionFor(venue.id);
-  const managed = !venue.ta && !link && (await isManaged(venue.id));
-  if (!venue.ta && !managed && !link) {
+  // A venue that has switched on bookings on ENKORT is booked on ENKORT's own calendar, whatever other system it also uses.
+  const managed = await isManaged(venue.id);
+  const ta = managed ? null : venue.ta;
+  const link = managed || ta ? null : await connectionFor(venue.id);
+  if (!ta && !managed && !link) {
     if (!venue.price) return fail("This venue has no published price");
     // A "from" price is the cheapest published rate, not the rate for the hour chosen, so it can't be charged.
     if (venue.from) return fail("Booking for this venue is not open yet");
@@ -33,8 +35,8 @@ export async function POST(request: Request) {
 
   // Where ENKORT can see the venue's courts, the hour must still be free now, whatever the page showed a minute ago.
   let live: number | null = null;
-  if (venue.ta || managed || link) {
-    const hours = venue.ta ? await freeHours(venue.ta, String(body?.date)) : link ? await link.connector.freeHours(link.connection, String(body?.date)).catch(() => null) : await managedFreeHours(venue.id, String(body?.date)).catch(() => null);
+  if (ta || managed || link) {
+    const hours = ta ? await freeHours(ta, String(body?.date)) : link ? await link.connector.freeHours(link.connection, String(body?.date)).catch(() => null) : await managedFreeHours(venue.id, String(body?.date)).catch(() => null);
     if (!hours) return fail("Court times cannot be checked right now. Try again shortly.", 502);
     const hour = hours.find((h) => h.time === body?.time);
     if (!hour) return fail("That time has just gone. Pick another.", 409);
