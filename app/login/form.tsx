@@ -1,5 +1,7 @@
 "use client";
 
+import { track } from "@/lib/track";
+
 import { useEffect, useState } from "react";
 import { ssoProviders, supabase } from "@/lib/supabase";
 
@@ -56,6 +58,7 @@ export default function LoginForm() {
   const create = () =>
     run(async () => {
       const { data, error } = await db.auth.signUp({ email, password, options: { data: { full_name: name } } });
+      if (!error) track("sign_up");
       if (error) return error.message;
       if (data.session) return null;
       setStep("code");

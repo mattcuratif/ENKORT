@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import suburbs from "@/data/suburbs.json";
 import CourtMap from "./map";
+import { track } from "@/lib/track";
 
 const SUBURBS = suburbs as [string, number, number][];
 
@@ -26,7 +27,7 @@ export default function Courts({ priced, listed, clubs = [], free = [], mapKey, 
   const [page, setPage] = useState(0);
   const top = useRef<HTMLDivElement>(null);
   // A new location reorders the list, so it starts again from the first page.
-  useEffect(() => setPage(0), [here]);
+  useEffect(() => { setPage(0); if (here) track("search"); }, [here]);
   const [miss, setMiss] = useState(false);
   const [finding, setFinding] = useState(false);
   const [state, setState] = useState<"idle" | "asking" | "denied" | "unsupported">("idle");

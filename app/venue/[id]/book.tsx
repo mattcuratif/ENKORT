@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { loadStripe, type Stripe } from "@stripe/stripe-js";
 import { Elements, PaymentElement, useElements, useStripe } from "@stripe/react-stripe-js";
+import { track } from "@/lib/track";
 import { supabase } from "@/lib/supabase";
 import { DAYS_AHEAD, FIRST_START, LAST_START, ZONE, melbourneDate, melbourneMinutes } from "@/lib/when";
 
@@ -112,6 +113,8 @@ export default function Book({ venueId, price, feed, children }: { venueId: stri
     return () => { current = false; };
   }, [feed, venueId, date]);
 
+  useEffect(() => track("view_item", { venue: venueId }), [venueId]);
+
   // A venue with no price that is not live cannot be booked here. Until the server answers, show the same thing, so nothing flashes.
   if (price === null && live !== true) return <>{children}</>;
 
@@ -144,6 +147,7 @@ export default function Book({ venueId, price, feed, children }: { venueId: stri
       if (!res.ok) throw new Error(body.error);
       setStripe(loadStripe(key));
       setQuote(body as Quote);
+      track("begin_checkout", { venue: venueId, value: cents !== null ? cents / 100 : undefined });
     } catch (err) {
       setError(err instanceof Error && err.message ? err.message : "Something went wrong. Try again.");
     }
