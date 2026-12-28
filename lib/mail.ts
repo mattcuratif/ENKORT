@@ -70,6 +70,26 @@ ${row("Venue", booking.venue)}${booking.court ? row("Court", booking.court) : ""
   }
 }
 
+// Tells the player their paid booking could not be placed with the venue and has been refunded. Never throws.
+export async function sendBookingNotPlaced(to: string, b: { id: string; venue: string; startsAt: string; amountCents: number }): Promise<void> {
+  const key = process.env.RESEND_API_KEY;
+  if (!key) return;
+  const when = sayWhen(b.startsAt);
+  const text = [`We could not secure your court at ${b.venue} for ${when}.`, "", `The venue's system did not accept the booking, so you have been refunded ${money(b.amountCents)} in full. It reaches your card in a few business days.`, "", `Pick another time: ${SITE}`, "", "ENKORT"].join("\n");
+  const html = `<div style="margin:0;padding:32px 16px;background:#0A2C21;font-family:Arial,Helvetica,sans-serif"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;margin:0 auto;background:#0F3D2E;border-radius:16px"><tr><td style="padding:32px;color:#F4F0E6">
+<div style="font-size:26px;font-weight:800;letter-spacing:1px">ENKORT</div>
+<div style="margin-top:22px;font-size:28px;font-weight:800;line-height:1.1">We could not secure that court.</div>
+<p style="font-size:15px;line-height:1.5;color:#D9D5CB">${esc(b.venue)}, ${esc(when)}. The venue's system did not accept the booking, so you have been refunded ${money(b.amountCents)} in full. It reaches your card in a few business days.</p>
+<a href="${SITE}" style="display:inline-block;background:#C9A96A;color:#0A2C21;font-weight:800;text-decoration:none;border-radius:12px;padding:14px 22px">Pick another time</a>
+</td></tr></table></div>`;
+  try {
+    const res = await fetch("https://api.resend.com/emails", { method: "POST", headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" }, body: JSON.stringify({ from: FROM, to: [to], subject: `Refunded: ${b.venue}, ${when}`, text, html }) });
+    if (!res.ok) console.error("unplaced-email", res.status, await res.text());
+  } catch (e) {
+    console.error("unplaced-email", e);
+  }
+}
+
 // Tells the venue's manager that a court has been booked and paid for on ENKORT. Never throws.
 export async function sendVenueBooking(to: string, b: { id: string; venue: string; court: string | null; startsAt: string; amountCents: number; feeCents: number; player: string | null; phone: string | null; email: string | null }): Promise<void> {
   const key = process.env.RESEND_API_KEY;

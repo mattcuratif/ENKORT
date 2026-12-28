@@ -1,4 +1,5 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import { connectionFor, placeBooking } from "./connectors";
 import { sendBookingPaid, sendVenueBooking } from "./mail";
 
 // Server-only Supabase client. It uses the secret key, which bypasses row level security, so it must never reach the browser.
@@ -39,11 +40,16 @@ export async function markBooking(paymentIntentId: string, status: BookingStatus
     .update({ status })
     .eq("stripe_payment_intent_id", paymentIntentId)
     .in("status", allowedFrom[status])
-    .select("id, player_id, starts_at, amount_cents, fee_cents, court_id, venues(name, managed, claimed_by), venue_courts(name)");
+    .select("id, player_id, venue_id, starts_at, amount_cents, fee_cents, court_id, venues(name, managed, claimed_by), venue_courts(name)");
   if (error) throw new Error(error.message);
   // The update only returns a row the first time a booking becomes paid, so the player is emailed once
   // however many times Stripe or the browser reports the same payment.
   const row = data?.[0];
+  // A venue on another booking system: the booking is placed there now, and the player hears once that has worked (or is refunded if it has not).
+  if (status === "paid" && row?.player_id && (await connectionFor(row.venue_id))) {
+    await placeBooking(row.id);
+    return;
+  }
   if (status === "paid" && row?.player_id) {
     try {
       const { data: found } = await db().auth.admin.getUserById(row.player_id);

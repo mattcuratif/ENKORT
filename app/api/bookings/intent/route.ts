@@ -1,5 +1,6 @@
 import { db, playerFrom } from "@/lib/db";
 import { fail, feeBps, stripe } from "@/lib/stripe";
+import { accountFor, connectionFor } from "@/lib/connectors";
 import { isManaged, managedFreeHours } from "@/lib/managed";
 import { freeHours } from "@/lib/ta";
 import { accountIdFor, findVenue, transfersStatus } from "@/lib/venue-accounts";
@@ -14,8 +15,10 @@ export async function POST(request: Request) {
   if (!venue) return fail("Unknown venue");
   // A venue with live availability is charged the price of the hour chosen, read from the feed. Any other venue needs a published price.
   // A venue that takes its bookings on ENKORT is charged its own price for the hour, and a court is held for the player.
-  const managed = !venue.ta && (await isManaged(venue.id));
-  if (!venue.ta && !managed) {
+  // A venue on another booking system (Mindbody and the like) is read from, and booked in, that system.
+  const link = venue.ta ? null : await connectionFor(venue.id);
+  const managed = !venue.ta && !link && (await isManaged(venue.id));
+  if (!venue.ta && !managed && !link) {
     if (!venue.price) return fail("This venue has no published price");
     // A "from" price is the cheapest published rate, not the rate for the hour chosen, so it can't be charged.
     if (venue.from) return fail("Booking for this venue is not open yet");
@@ -30,8 +33,8 @@ export async function POST(request: Request) {
 
   // Where ENKORT can see the venue's courts, the hour must still be free now, whatever the page showed a minute ago.
   let live: number | null = null;
-  if (venue.ta || managed) {
-    const hours = venue.ta ? await freeHours(venue.ta, String(body?.date)) : await managedFreeHours(venue.id, String(body?.date)).catch(() => null);
+  if (venue.ta || managed || link) {
+    const hours = venue.ta ? await freeHours(venue.ta, String(body?.date)) : link ? await link.connector.freeHours(link.connection, String(body?.date)).catch(() => null) : await managedFreeHours(venue.id, String(body?.date)).catch(() => null);
     if (!hours) return fail("Court times cannot be checked right now. Try again shortly.", 502);
     const hour = hours.find((h) => h.time === body?.time);
     if (!hour) return fail("That time has just gone. Pick another.", 409);
@@ -55,6 +58,18 @@ export async function POST(request: Request) {
     const profile = await db().from("players").upsert({ id: player.id }, { onConflict: "id", ignoreDuplicates: true });
     if (profile.error) throw new Error(profile.error.message);
 
+    if (link) {
+      // Before any money moves, the venue's system is asked whether it would take this booking for this player. Nothing is saved there yet.
+      if (!player.email) return fail("Add an email address to your account to book this venue");
+      try {
+        const who = await db().from("players").select("full_name, phone").eq("id", player.id).maybeSingle();
+        const account = await accountFor(link.connection, link.connector, { id: player.id, email: player.email, name: who.data?.full_name ?? null, phone: who.data?.phone ?? null });
+        await link.connector.book(link.connection, account, String(body?.date), String(body?.time), "ENKORT check", true);
+      } catch (e) {
+        console.error("booking-intent", "venue system refused", venue.id, e);
+        return fail("The venue's system would not take that booking. Pick another time.", 409);
+      }
+    }
     if (managed) {
       // Picks a free court and saves the booking against it in one step, so two players can never be given the same court.
       const held = await db().rpc("hold_court", { p_venue: venue.id, p_player: player.id, p_starts: start.toISOString(), p_ends: end.toISOString(), p_attempt: attempt, p_court_cents: amount, p_fee_cents: fee });
