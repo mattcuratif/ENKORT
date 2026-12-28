@@ -9,7 +9,7 @@ type Court = { id?: string; name: string; surface: string | null; indoor: boolea
 type Hours = { weekday: number; opens: number; closes: number; price_cents: number };
 type Block = { id: string; court_id: string | null; starts_at: string; ends_at: string; reason: string | null };
 type Booking = { id: string; court_id: string | null; starts_at: string; ends_at: string; status: string; amount_cents: number; fee_cents: number; player: string | null; phone: string | null; email: string | null };
-type State = { venue: { id: string; name: string; managed: boolean }; courts: (Court & { id: string; active: boolean })[]; hours: Hours[]; blocks: Block[]; bookings: Booking[] };
+type State = { venue: { id: string; name: string; managed: boolean }; access: { code: string; notes: string }; courts: (Court & { id: string; active: boolean })[]; hours: Hours[]; blocks: Block[]; bookings: Booking[] };
 type Mine = { id: string; name: string; suburb: string | null; managed: boolean };
 
 const DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
@@ -174,6 +174,17 @@ export default function Manage() {
         <button className="cta" disabled={busy} onClick={saveHours}>Save hours and prices</button>
         {said("hours")}
       </div>
+
+      <form className="sec panel" key={`${state.access.code}|${state.access.notes}`} onSubmit={(e) => { e.preventDefault(); const f = new FormData(e.currentTarget); send("access", { action: "access", code: f.get("code"), notes: f.get("notes") }, "Saved. Players see this once they have paid."); }}>
+        <div className="eyebrow">Getting in</div>
+        <p className="note">Your gate code and anything a player needs to know on arrival. It is sent with each paid booking and never shown publicly.</p>
+        <label htmlFor="gcode">Gate code</label>
+        <input id="gcode" name="code" maxLength={40} defaultValue={state.access.code} autoComplete="off" />
+        <label htmlFor="gnotes">Access instructions</label>
+        <textarea id="gnotes" name="notes" rows={4} maxLength={1200} defaultValue={state.access.notes} placeholder="Which gate for which courts, how the lights work, where to park." />
+        <button className="cta" type="submit" disabled={busy}>Save</button>
+        {said("access")}
+      </form>
 
       <form className="sec panel" onSubmit={block}>
         <div className="eyebrow">Block out time</div>

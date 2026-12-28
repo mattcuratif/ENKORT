@@ -185,3 +185,4 @@ form>.cta{width:100%;max-width:320px;border:0;cursor:pointer}
 .news{margin-top:56px;padding-top:26px;border-top:1px solid var(--chalk);max-width:520px}
 .news h2{font-family:var(--font-display);font-size:26px;line-height:1.1;margin:10px 0 16px;text-wrap:balance}
 .news .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.panel textarea{width:100%;background:var(--ink);color:var(--on-ball);border:0;border-radius:12px;padding:14px 16px;font:inherit;font-size:17px;resize:vertical}

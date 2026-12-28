@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { track } from "@/lib/track";
 
-type Outcome = { status: string; payment: string; venue: string; when: string; amount: number };
+type Outcome = { status: string; payment: string; venue: string; when: string; amount: number; booked?: boolean; court?: string | null; access?: { code: string | null; notes: string | null } | null };
 
 export default function Result() {
   const [outcome, setOutcome] = useState<Outcome | null>(null);
@@ -42,14 +42,19 @@ export default function Result() {
       <div className="results" style={{ marginTop: 22, maxWidth: 520 }}>
         <div className="kv"><span>{outcome.venue}, court, one hour</span><strong>{"A$" + (outcome.amount / 100).toFixed(2)}</strong></div>
         <div className="kv"><span>When</span><span>{outcome.when}</span></div>
+        {outcome.court && <div className="kv"><span>Court</span><span>{outcome.court}</span></div>}
+        {outcome.access?.code && <div className="kv"><span>Gate code</span><strong>{outcome.access.code}</strong></div>}
       </div>
       <p className="lede" style={{ marginTop: 22 }}>
-        {paid
+        {paid && outcome.booked
+          ? "Your court is booked. Nothing more to do: turn up and play."
+          : paid
           ? "Enkort now confirms the court with the venue. If the venue cannot take this time, you are refunded in full."
           : processing
             ? "Your payment is still going through. Your account page shows the booking once it is paid."
             : "The payment did not go through and you have not been charged. Go back to the venue to try again."}
       </p>
+      {outcome.access?.notes && <p className="note" style={{ whiteSpace: "pre-line", maxWidth: 520 }}><strong>Getting in.</strong> {outcome.access.notes}</p>}
       <a className="more" href="/account">Your bookings</a>
     </>
   );

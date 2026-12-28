@@ -12,6 +12,16 @@ const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const hhmm = (m: number) => `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
 
 // Whether this venue takes its bookings on ENKORT. False if the database cannot be reached, so the page falls back to showing no booking.
+// The gate code and access instructions for a venue, or null if it has given none. For paid bookings only.
+export async function accessFor(venueId: string): Promise<{ code: string | null; notes: string | null } | null> {
+  try {
+    const { data } = await db().from("venue_access").select("code, notes").eq("venue_id", venueId).maybeSingle();
+    return data && (data.code || data.notes) ? { code: data.code, notes: data.notes } : null;
+  } catch {
+    return null;
+  }
+}
+
 export async function isManaged(venueId: string): Promise<boolean> {
   try {
     const { data } = await db().from("venues").select("managed").eq("id", venueId).maybeSingle();

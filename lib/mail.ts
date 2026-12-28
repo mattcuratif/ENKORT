@@ -8,7 +8,9 @@ const money = (cents: number) => "A$" + (cents / 100).toFixed(2);
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
 
 // court and booked are set for a venue that takes its bookings on ENKORT: the court held, and that the booking needs no further confirmation.
-export type PaidBooking = { id: string; venue: string; startsAt: string; amountCents: number; court?: string | null; booked?: boolean };
+export type PaidBooking = { id: string; venue: string; startsAt: string; amountCents: number; court?: string | null; booked?: boolean; access?: Access | null };
+// What the venue has told ENKORT about getting in. Only ever sent to a player who has paid.
+export type Access = { code: string | null; notes: string | null };
 
 // Tells the player their booking is paid. Never throws: a failed email must not undo or re-run a recorded payment.
 export async function sendBookingPaid(to: string, booking: PaidBooking): Promise<void> {
@@ -30,6 +32,8 @@ export async function sendBookingPaid(to: string, booking: PaidBooking): Promise
     when,
     `Paid: ${money(booking.amountCents)}`,
     `Booking reference: ${ref}`,
+    ...(booking.access?.code ? [`Gate code: ${booking.access.code}`] : []),
+    ...(booking.access?.notes ? ["", booking.access.notes] : []),
     "",
     note,
     "",
@@ -51,8 +55,9 @@ export async function sendBookingPaid(to: string, booking: PaidBooking): Promise
 <div style="font-size:13px;font-weight:700;letter-spacing:4px;color:#C9A96A">CONGRATULATIONS.</div>
 <div style="margin-top:10px;font-size:38px;font-weight:800;line-height:1.05;color:#F4F0E6">You're ENKORT.</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:26px;border-collapse:collapse">
-${row("Venue", booking.venue)}${booking.court ? row("Court", booking.court) : ""}${row("When", when)}${row("Court, one hour, paid", money(booking.amountCents))}${row("Booking reference", ref)}
-</table>
+${row("Venue", booking.venue)}${booking.court ? row("Court", booking.court) : ""}${row("When", when)}${row("Court, one hour, paid", money(booking.amountCents))}${row("Booking reference", ref)}${booking.access?.code ? row("Gate code", booking.access.code) : ""}
+</table>${booking.access?.notes ? `
+<p style="font-size:14px;line-height:1.5;margin:20px 0 0;color:#F4F0E6;white-space:pre-line"><span style="display:block;font-size:11px;font-weight:700;letter-spacing:2px;color:#C9A96A;margin-bottom:6px">GETTING IN</span>${esc(booking.access.notes)}</p>` : ""}
 <p style="font-size:14px;line-height:1.5;margin:24px 0;color:#D9D5CB">${note}</p>
 <a href="${SITE}/account" style="display:inline-block;background:#C9A96A;color:#0A2C21;font-weight:800;text-decoration:none;border-radius:12px;padding:14px 22px">Your bookings</a>
 </td></tr>

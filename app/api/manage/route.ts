@@ -22,6 +22,7 @@ async function allowed(request: Request, venueId: string): Promise<boolean> {
 async function state(venueId: string) {
   const now = new Date().toISOString();
   const fresh = new Date(Date.now() - 30 * 60_000).toISOString();
+  const access = await db().from("venue_access").select("code, notes").eq("venue_id", venueId).maybeSingle();
   const [venue, courts, hours, blocks, bookings] = await Promise.all([
     db().from("venues").select("id, name, managed").eq("id", venueId).single(),
     db().from("venue_courts").select("id, name, surface, indoor, lights, active, sort").eq("venue_id", venueId).order("sort").order("name"),
@@ -39,6 +40,7 @@ async function state(venueId: string) {
   }
   return {
     venue: venue.data,
+    access: { code: access.data?.code ?? "", notes: access.data?.notes ?? "" },
     courts: courts.data ?? [],
     hours: hours.data ?? [],
     blocks: blocks.data ?? [],
@@ -135,6 +137,10 @@ export async function POST(request: Request) {
     } else if (action === "unblock") {
       if (typeof body.id !== "string" || !UUID.test(body.id)) return fail("Unknown block-out");
       const { error } = await db().from("venue_blocks").delete().eq("id", body.id).eq("venue_id", venue.id);
+      if (error) throw new Error(error.message);
+    } else if (action === "access") {
+      // The gate code and how to get in. Shown only to players with a paid booking.
+      const { error } = await db().from("venue_access").upsert({ venue_id: venue.id, code: text(body.code, 40) || null, notes: text(body.notes, 1200) || null, updated_at: new Date().toISOString() }, { onConflict: "venue_id" });
       if (error) throw new Error(error.message);
     } else if (action === "managed") {
       const on = body.on === true;
