@@ -10,7 +10,7 @@ export default function Form() {
     const token = new FormData(e.currentTarget).get("token");
     setBusy(true); setNote("");
     try {
-      const res = await fetch("/api/admin/sync-venues", { method: "POST", headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` }, body: JSON.stringify({ check }) });
+      const res = await fetch("/api/admin/sync-venues", { method: "POST", headers: { "Content-Type": "application/json", Authorization: `Bearer ${String(token ?? "").trim()}` }, body: JSON.stringify({ check }) });
       const d = await res.json();
       if (!res.ok) throw new Error(d.error || "Something went wrong");
       setNote(check
