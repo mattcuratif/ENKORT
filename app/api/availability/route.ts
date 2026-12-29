@@ -2,7 +2,8 @@ import { type NextRequest } from "next/server";
 import { connectionFor } from "@/lib/connectors";
 import { isManaged, managedFreeHours } from "@/lib/managed";
 import { freeHours } from "@/lib/ta";
-import { findVenue } from "@/lib/venue-accounts";
+import { liveMode } from "@/lib/stripe";
+import { accountIdFor, findVenue, transfersStatus } from "@/lib/venue-accounts";
 import { melbourneInstant, startProblem } from "@/lib/when";
 
 // The start times a player can book at a venue on one day.
@@ -14,16 +15,23 @@ export async function GET(request: NextRequest) {
   // Three kinds of venue: one ENKORT can see through Tennis Australia's feed, one that takes its bookings on ENKORT, and the rest.
   let hours, link;
   // A venue that has switched on bookings on ENKORT is read from ENKORT's own calendar, whatever other system it also uses.
-  if (await isManaged(venue.id)) hours = await managedFreeHours(venue.id, date).catch((e) => { console.error("availability", venue.id, e); return null; });
+  const managed = await isManaged(venue.id);
+  // open: whether a player can pay for a court here. In the sandbox, anywhere. With real money, only a venue that runs its calendar on ENKORT and is paid directly.
+  let open = !liveMode();
+  if (!open && managed) {
+    const account = await accountIdFor(venue.id).catch(() => null);
+    open = account !== null && (await transfersStatus(account).catch(() => "")) === "active";
+  }
+  if (managed) hours = await managedFreeHours(venue.id, date).catch((e) => { console.error("availability", venue.id, e); return null; });
   else if (venue.ta) hours = await freeHours(venue.ta, date);
   else if ((link = await connectionFor(venue.id))) hours = await link.connector.freeHours(link.connection, date).catch((e) => { console.error("availability", venue.id, e); return null; });
-  else return Response.json({ live: false });
-  if (!hours) return Response.json({ live: true, down: true, times: [] }, { status: 502 });
+  else return Response.json({ live: false, open });
+  if (!hours) return Response.json({ live: true, down: true, times: [], open }, { status: 502 });
   const now = new Date();
   // Only what ENKORT will accept: on the hour or half hour, inside the form's limits, at least an hour away.
   const times = hours.filter((h) => {
     const at = melbourneInstant(date, h.time);
     return at !== null && startProblem(at, now) === null;
   });
-  return Response.json({ live: true, times }, { headers: { "Cache-Control": "no-store" } });
+  return Response.json({ live: true, times, open }, { headers: { "Cache-Control": "no-store" } });
 }

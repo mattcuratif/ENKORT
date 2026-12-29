@@ -1,5 +1,5 @@
 import { db, playerFrom } from "@/lib/db";
-import { fail, feeBps, stripe } from "@/lib/stripe";
+import { fail, feeBps, liveMode, stripe } from "@/lib/stripe";
 import { accountFor, connectionFor } from "@/lib/connectors";
 import { isManaged, managedFreeHours } from "@/lib/managed";
 import { freeHours } from "@/lib/ta";
@@ -55,6 +55,10 @@ export async function POST(request: Request) {
     // Any other venue: ENKORT takes the payment, places the booking with the venue, and pays the venue itself.
     const accountId = await accountIdFor(venue.id);
     const direct = accountId !== null && (await transfersStatus(accountId)) === "active";
+
+    // With real money, a booking is only taken where ENKORT holds the venue's calendar and the venue is paid its share directly.
+    // Anywhere else ENKORT would be holding a player's money for a court nobody has reserved.
+    if (liveMode() && !(managed && direct)) return fail("Booking for this venue is not open yet");
 
     // Players made before the trigger existed have no profile row; a booking needs one.
     const profile = await db().from("players").upsert({ id: player.id }, { onConflict: "id", ignoreDuplicates: true });

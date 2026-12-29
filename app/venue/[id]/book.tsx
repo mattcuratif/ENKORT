@@ -65,6 +65,9 @@ export default function Book({ venueId, price, feed, children }: { venueId: stri
   const [free, setFree] = useState<FreeHour[] | "loading" | "down">("loading");
   // live: the picker shows the venue's real free hours. null until the server has said which kind of venue this is.
   const [live, setLive] = useState<boolean | null>(feed ? true : null);
+  // real: the site is taking real money. payable: the server says this venue can be paid for; with real money that is only a venue set up on ENKORT.
+  const real = Boolean(key?.startsWith("pk_live_"));
+  const [payable, setPayable] = useState<boolean | null>(null);
   const [stripe, setStripe] = useState<Promise<Stripe | null> | null>(null);
 
   // The list of days depends on today's date, so it is built in the browser after the page loads, not when the page is built.
@@ -102,6 +105,7 @@ export default function Book({ venueId, price, feed, children }: { venueId: stri
       .then((res) => res.json())
       .then((body) => {
         if (!current) return;
+        if (typeof body.open === "boolean") setPayable(body.open);
         if (body.live === false) return setLive(false);
         setLive(true);
         if (body.down || !Array.isArray(body.times)) return setFree("down");
@@ -118,8 +122,8 @@ export default function Book({ venueId, price, feed, children }: { venueId: stri
   // A venue with no price that is not live cannot be booked here. Until the server answers, show the same thing, so nothing flashes.
   if (price === null && live !== true) return <>{children}</>;
 
-  // Booking only shows where sandbox payments and sign in are both switched on.
-  if (!db || !key || !key.startsWith("pk_test_")) return <p className="lede vnote">Booking on Enkort opens soon. You will book and pay here, in one tap.</p>;
+  // Booking only shows where payments and sign in are both switched on. With real money it also waits for the server to say this venue is open.
+  if (!db || !key || !(key.startsWith("pk_test_") || real) || (real && payable !== true)) return <p className="lede vnote">Booking on Enkort opens soon. You will book and pay here, in one tap.</p>;
 
   function toSignIn() {
     try {
@@ -157,7 +161,7 @@ export default function Book({ venueId, price, feed, children }: { venueId: stri
   if (quote && stripe) {
     return (
       <div className="panel book">
-        <div className="eyebrow brass">Sandbox · test cards only</div>
+        {!real && <div className="eyebrow brass">Sandbox · test cards only</div>}
         <div className="kv"><span>{quote.venue}, court, one hour</span><strong>{money(quote.amount)}</strong></div>
         <div className="kv"><span>When</span><span>{quote.when}</span></div>
         <Elements stripe={stripe} options={{ clientSecret: quote.clientSecret, appearance: { theme: "flat", variables: { colorPrimary: "#0F3D2E", colorText: "#0A2C21", colorBackground: "#F4F0E6", borderRadius: "12px" } } }}>
@@ -179,7 +183,7 @@ export default function Book({ venueId, price, feed, children }: { venueId: stri
 
   return (
     <form className="panel book" onSubmit={start}>
-      <div className="eyebrow brass">{live ? "Live court times · sandbox, test cards only" : "Sandbox · test cards only"}</div>
+      {real ? live && <div className="eyebrow brass">Live court times</div> : <div className="eyebrow brass">{live ? "Live court times · sandbox, test cards only" : "Sandbox · test cards only"}</div>}
       <label htmlFor="day">Day</label>
       <select id="day" required value={date} onChange={(e) => { setDate(e.target.value); if (e.target.value === today.date && TIMES.some((t) => t.value === time && t.minutes < today.earliest)) setTime(""); }}>
         {days.map((d) => <option key={d.value} value={d.value}>{d.label}</option>)}
