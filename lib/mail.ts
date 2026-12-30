@@ -55,7 +55,7 @@ export async function sendBookingPaid(to: string, booking: PaidBooking): Promise
 <div style="font-size:13px;font-weight:700;letter-spacing:4px;color:#C9A96A">CONGRATULATIONS.</div>
 <div style="margin-top:10px;font-size:38px;font-weight:800;line-height:1.05;color:#F4F0E6">You're ENKORT.</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:26px;border-collapse:collapse">
-${row("Venue", booking.venue)}${booking.court ? row("Court", booking.court) : ""}${row("When", when)}${row("Court, one hour, paid", money(booking.amountCents))}${row("Booking reference", ref)}${booking.access?.code ? row("Gate code", booking.access.code) : ""}
+${row("Venue", booking.venue)}${booking.court ? row("Court", booking.court) : ""}${row("When", when)}${row("Paid, court and booking fee", money(booking.amountCents))}${row("Booking reference", ref)}${booking.access?.code ? row("Gate code", booking.access.code) : ""}
 </table>${booking.access?.notes ? `
 <p style="font-size:14px;line-height:1.5;margin:20px 0 0;color:#F4F0E6;white-space:pre-line"><span style="display:block;font-size:11px;font-weight:700;letter-spacing:2px;color:#C9A96A;margin-bottom:6px">GETTING IN</span>${esc(booking.access.notes)}</p>` : ""}
 <p style="font-size:14px;line-height:1.5;margin:24px 0;color:#D9D5CB">${note}</p>
@@ -101,7 +101,7 @@ export async function sendVenueBooking(to: string, b: { id: string; venue: strin
   if (!key) return;
   const when = sayWhen(b.startsAt);
   const who = [b.player, b.phone, b.email].filter(Boolean).join(", ") || "Player details not given";
-  const lines: [string, string][] = [["When", `${when}, one hour`], ["Court", b.court ?? "Court"], ["Player", who], ["Paid", money(b.amountCents)], ["Booking reference", b.id.slice(0, 8).toUpperCase()]];
+  const lines: [string, string][] = [["When", `${when}, one hour`], ["Court", b.court ?? "Court"], ["Player", who], ["Paid to you", money(b.amountCents)], ["Booking reference", b.id.slice(0, 8).toUpperCase()]];
   const text = [`New booking at ${b.venue}`, "", ...lines.map(([k, v]) => `${k}: ${v}`), "", `Your venue: ${SITE}/manage`, "", "ENKORT"].join("\n");
   const html = `<div style="margin:0;padding:32px 16px;background:#0A2C21;font-family:Arial,Helvetica,sans-serif">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;margin:0 auto;background:#0F3D2E;border-radius:16px"><tr><td style="padding:32px">

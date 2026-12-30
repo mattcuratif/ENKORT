@@ -38,7 +38,7 @@ const hhmm = (m: number) => `${String(Math.floor(m / 60)).padStart(2, "0")}:${St
 // Runs once, when a booking at a connected venue is first paid: places it in the venue's system and tells the player.
 // If the venue's system refuses it, the player is refunded in full straight away and told. Nobody at the venue or at ENKORT has to do anything.
 export async function placeBooking(bookingId: string): Promise<void> {
-  const { data: b, error } = await db().from("bookings").select("id, player_id, venue_id, starts_at, amount_cents, stripe_payment_intent_id, external_ref, venues(name)").eq("id", bookingId).single();
+  const { data: b, error } = await db().from("bookings").select("id, player_id, venue_id, starts_at, amount_cents, fee_cents, stripe_payment_intent_id, external_ref, venues(name)").eq("id", bookingId).single();
   if (error || !b || b.external_ref || !b.player_id) return;
   const link = await connectionFor(b.venue_id);
   if (!link) return;
@@ -52,7 +52,7 @@ export async function placeBooking(bookingId: string): Promise<void> {
     const placed = await link.connector.book(link.connection, account, melbourneDate(start), hhmm(melbourneMinutes(start)), `ENKORT booking ${b.id.slice(0, 8).toUpperCase()}`, false);
     const saved = await db().from("bookings").update({ external_platform: link.connection.platform, external_ref: placed.ref, placed_at: new Date().toISOString(), place_error: null }).eq("id", b.id);
     if (saved.error) console.error("place-booking", "placed but not recorded", b.id, placed.ref, saved.error.message);
-    await sendBookingPaid(email, { id: b.id, venue, startsAt: b.starts_at, amountCents: b.amount_cents, court: placed.court, booked: true });
+    await sendBookingPaid(email, { id: b.id, venue, startsAt: b.starts_at, amountCents: b.amount_cents + b.fee_cents, court: placed.court, booked: true });
   } catch (e) {
     const why = e instanceof Error ? e.message : "Unknown error";
     console.error("place-booking", b.id, why);
@@ -64,7 +64,7 @@ export async function placeBooking(bookingId: string): Promise<void> {
         // The Stripe refund event then marks the booking refunded.
         await stripe().refunds.create({ payment_intent: intent.id, ...(direct ? { reverse_transfer: true, refund_application_fee: true } : {}) }, { idempotencyKey: `enkort-unplaced-${b.id}` });
       }
-      if (email) await sendBookingNotPlaced(email, { id: b.id, venue, startsAt: b.starts_at, amountCents: b.amount_cents });
+      if (email) await sendBookingNotPlaced(email, { id: b.id, venue, startsAt: b.starts_at, amountCents: b.amount_cents + b.fee_cents });
     } catch (again) {
       console.error("place-booking", "REFUND FAILED, needs attention", b.id, again);
     }

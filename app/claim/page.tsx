@@ -20,7 +20,7 @@ export default function Claim() {
         <section>
           <div className="eyebrow brass">How it works</div>
           <h2>One email to start.</h2>
-          <p>Email us from an address at your venue with your name, your role and a phone number. We confirm you run the venue, then hand the page over. There is nothing to install and no system to replace.</p>
+          <p>Email us from an address at your venue with your name, your role and a phone number. We confirm you run the venue, then hand the page over. There is nothing to install and no system to replace, and it costs your venue nothing.</p>
           <a className="cta" href="mailto:info@enkort.com?subject=Claim%20our%20venue%20page">Email info@enkort.com</a>
         </section>
       </div>

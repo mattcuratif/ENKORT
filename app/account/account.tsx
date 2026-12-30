@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { supabase } from "@/lib/supabase";
 
-type Booking = { id: string; starts_at: string; status: string; amount_cents: number; venues: { name: string } | null };
+type Booking = { id: string; starts_at: string; status: string; amount_cents: number; fee_cents: number; venues: { name: string } | null };
 
 const STATUS: Record<string, string> = {
   pending: "Not paid",
@@ -63,7 +63,7 @@ export default function Account({ venues }: { venues: Venue[] }) {
       setEmail(user.email ?? "");
       const [player, booked] = await Promise.all([
         db.from("players").select("full_name, phone, address").eq("id", user.id).maybeSingle(),
-        db.from("bookings").select("id, starts_at, status, amount_cents, venues(name)").order("starts_at", { ascending: false }).limit(20),
+        db.from("bookings").select("id, starts_at, status, amount_cents, fee_cents, venues(name)").order("starts_at", { ascending: false }).limit(20),
       ]);
       setName(player.data?.full_name ?? "");
       setPhone(player.data?.phone ?? "");
@@ -160,7 +160,7 @@ export default function Account({ venues }: { venues: Venue[] }) {
           bookings.map((b) => (
             <div className="kv" key={b.id}>
               <span>{b.venues?.name ?? "Court"}, {when(b.starts_at)}</span>
-              <span>{"A$" + (b.amount_cents / 100).toFixed(2)} · {STATUS[b.status] ?? b.status}</span>
+              <span>{"A$" + ((b.amount_cents + b.fee_cents) / 100).toFixed(2)} · {STATUS[b.status] ?? b.status}</span>
             </div>
           ))
         )}

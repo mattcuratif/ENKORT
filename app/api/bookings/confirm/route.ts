@@ -24,7 +24,7 @@ export async function POST(request: Request) {
     // A court held on ENKORT is booked once paid. Only then, and only to the person holding this payment, is the way in shown.
     const booked = row.data.status === "paid" && Boolean(row.data.court_id);
     const court = (row.data.venue_courts as unknown as { name: string } | null)?.name ?? null;
-    return Response.json({ status: row.data.status, payment: intent.status, venue: venue?.name ?? "Court", when: sayWhen(row.data.starts_at), amount: row.data.amount_cents, booked, court, access: booked ? await accessFor(row.data.venue_id) : null });
+    return Response.json({ status: row.data.status, payment: intent.status, venue: venue?.name ?? "Court", when: sayWhen(row.data.starts_at), amount: intent.amount, booked, court, access: booked ? await accessFor(row.data.venue_id) : null });
   } catch (e) {
     console.error("booking-confirm", e);
     return fail("Could not check the payment. Your account page will show the booking once it is recorded.", 502);

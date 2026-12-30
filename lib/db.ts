@@ -58,7 +58,7 @@ export async function markBooking(paymentIntentId: string, status: BookingStatus
       const court = (row.venue_courts as unknown as { name: string } | null)?.name ?? null;
       // A court held on ENKORT's own calendar is booked the moment it is paid: nothing is left to confirm with the venue.
       const held = Boolean(row.court_id);
-      if (found.user?.email) await sendBookingPaid(found.user.email, { id: row.id, venue: venue?.name ?? "Court", startsAt: row.starts_at, amountCents: row.amount_cents, court, booked: held, access: held ? await accessFor(row.venue_id) : null });
+      if (found.user?.email) await sendBookingPaid(found.user.email, { id: row.id, venue: venue?.name ?? "Court", startsAt: row.starts_at, amountCents: row.amount_cents + row.fee_cents, court, booked: held, access: held ? await accessFor(row.venue_id) : null });
       if (held && venue?.claimed_by) {
         const [manager, player] = await Promise.all([
           db().auth.admin.getUserById(venue.claimed_by),

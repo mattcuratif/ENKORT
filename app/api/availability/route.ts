@@ -1,5 +1,6 @@
 import { type NextRequest } from "next/server";
 import { connectionFor } from "@/lib/connectors";
+import { bookingFee } from "@/lib/fee";
 import { isManaged, managedFreeHours } from "@/lib/managed";
 import { freeHours } from "@/lib/ta";
 import { liveMode } from "@/lib/stripe";
@@ -25,13 +26,14 @@ export async function GET(request: NextRequest) {
   if (managed) hours = await managedFreeHours(venue.id, date).catch((e) => { console.error("availability", venue.id, e); return null; });
   else if (venue.ta) hours = await freeHours(venue.ta, date);
   else if ((link = await connectionFor(venue.id))) hours = await link.connector.freeHours(link.connection, date).catch((e) => { console.error("availability", venue.id, e); return null; });
-  else return Response.json({ live: false, open });
+  else return Response.json({ live: false, open, fee: venue.price ? bookingFee(Math.round(venue.price * 100)) : null });
   if (!hours) return Response.json({ live: true, down: true, times: [], open }, { status: 502 });
   const now = new Date();
   // Only what ENKORT will accept: on the hour or half hour, inside the form's limits, at least an hour away.
+  // Each hour carries ENKORT's booking fee, so the player sees the full price before choosing.
   const times = hours.filter((h) => {
     const at = melbourneInstant(date, h.time);
     return at !== null && startProblem(at, now) === null;
-  });
+  }).map((h) => ({ ...h, fee: bookingFee(h.cents) }));
   return Response.json({ live: true, times, open }, { headers: { "Cache-Control": "no-store" } });
 }

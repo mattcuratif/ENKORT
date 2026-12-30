@@ -30,6 +30,14 @@ export default async function Home() {
       </div>
       <a className="more" href="/about">About Enkort</a>
     </section>
+    <section className="story">
+      <div className="eyebrow brass">Good for everyone on the court</div>
+      <div className="pillars">
+        <div><h2>Players.</h2><p>One account for every court. Book in a tap, add what you need, and play the same hour again next week.</p></div>
+        <div><h2>Clubs.</h2><p>Empty hours filled, players who come back, and more sold with every booking. It costs the venue nothing.</p><a className="more" href="/clubs">For clubs and venues</a></div>
+        <div><h2>Coaches.</h2><p>Your lessons offered at the moment a player books a court. Your rate, paid in full.</p><a className="more" href="/coaches">For coaches</a></div>
+      </div>
+    </section>
     </>
   );
 }

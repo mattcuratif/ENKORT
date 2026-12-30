@@ -21,11 +21,4 @@ export function stripe(): Stripe {
   return client;
 }
 
-// ENKORT's cut of each booking, in basis points. 1000 = 10%.
-export function feeBps(): number {
-  const n = Number(process.env.ENKORT_FEE_BPS ?? 1000);
-  if (!Number.isInteger(n) || n < 0 || n > 5000) throw new Error("ENKORT_FEE_BPS must be a whole number from 0 to 5000");
-  return n;
-}
-
 export const fail = (message: string, status = 400) => Response.json({ error: message }, { status });

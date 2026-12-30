@@ -43,13 +43,19 @@ export default function About() {
           <p>Enkort is in trial across Victoria. {venues.length} venues are listed today, with prices taken from each venue's own published rates. Booking on Enkort opens soon.</p>
           <a className="cta" href="/">Find a court</a>
         </section>
+        <section>
+          <div className="eyebrow brass">What it costs</div>
+          <h2>One fee, shown before you pay.</h2>
+          <p>You pay the venue&apos;s price for the court plus Enkort&apos;s booking fee: 10% of that price, with a minimum of A$1.50. The total is on the screen before you book.</p>
+          <p>The venue receives its price in full. The fee pays for the one account, the one tap and everything that brings you back to the court.</p>
+        </section>
         <section id="venues">
-          <div className="eyebrow brass">For venues</div>
+          <div className="eyebrow brass">For clubs and coaches</div>
           <h2>More players, more often.</h2>
-          <p>Enkort is frictionless for the people who run courts. There is nothing to install and no system to replace. Players find you, book you and pay you, and add what you already sell to the court they book.</p>
+          <p>Enkort costs a venue nothing. There is nothing to install and no system to replace. Players find you, book you and pay you, and add what you already sell to the court they book.</p>
           <p>More players, more often, means more of your court hours used. More funds to the club means better facilities, and a brighter future for the sport that we love.</p>
-          <p>Every venue already has a page here.</p>
-          <a className="cta" href="/claim">Claim your page</a>
+          <a className="cta" href="/clubs">For clubs and venues</a>
+          <a className="more" href="/coaches">For coaches</a>
         </section>
       </div>
     </div>

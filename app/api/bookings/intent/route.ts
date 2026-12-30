@@ -1,5 +1,6 @@
 import { db, playerFrom } from "@/lib/db";
-import { fail, feeBps, liveMode, stripe } from "@/lib/stripe";
+import { bookingFee } from "@/lib/fee";
+import { fail, liveMode, stripe } from "@/lib/stripe";
 import { accountFor, connectionFor } from "@/lib/connectors";
 import { isManaged, managedFreeHours } from "@/lib/managed";
 import { freeHours } from "@/lib/ta";
@@ -8,6 +9,7 @@ import { melbourneInstant, sayWhen, startProblem } from "@/lib/when";
 
 // Starts a booking: one hour of court at a venue, at the time the player asked for.
 // Every amount is worked out here from ENKORT's own venue data, in cents. Nothing about price comes from the browser.
+// The player pays the venue's price plus ENKORT's booking fee. The venue receives its price in full.
 // The booking is saved as pending first, then the payment is created against it, so a payment can never exist without its booking.
 export async function POST(request: Request) {
   const body = await request.json().catch(() => null);
@@ -49,9 +51,11 @@ export async function POST(request: Request) {
 
     const amount = live ?? Math.round((venue.price ?? 0) * 100);
     if (amount < 100) return fail("This venue has no published price");
-    const fee = Math.round((amount * feeBps()) / 10000);
+    // amount is the venue's price for the hour. fee is ENKORT's booking fee on top. total is what the player's card is charged.
+    const fee = bookingFee(amount);
+    const total = amount + fee;
 
-    // A venue that has finished Stripe onboarding is paid its share straight away (destination charge).
+    // A venue that has finished Stripe onboarding is paid its price straight away (destination charge); ENKORT keeps the booking fee.
     // Any other venue: ENKORT takes the payment, places the booking with the venue, and pays the venue itself.
     const accountId = await accountIdFor(venue.id);
     const direct = accountId !== null && (await transfersStatus(accountId)) === "active";
@@ -98,7 +102,7 @@ export async function POST(request: Request) {
 
     const intent = await stripe().paymentIntents.create(
       {
-        amount,
+        amount: total,
         currency: "aud",
         automatic_payment_methods: { enabled: true },
         ...(direct ? { application_fee_amount: fee, transfer_data: { destination: accountId } } : {}),
@@ -111,7 +115,7 @@ export async function POST(request: Request) {
     const linked = await db().from("bookings").update({ stripe_payment_intent_id: intent.id }).eq("id", row.data.id);
     if (linked.error) throw new Error(linked.error.message);
 
-    return Response.json({ clientSecret: intent.client_secret, venue: venue.name, when: sayWhen(start), amount, fee, toVenue: amount - fee, direct });
+    return Response.json({ clientSecret: intent.client_secret, venue: venue.name, when: sayWhen(start), amount: total, court: amount, fee, toVenue: amount, direct });
   } catch (e) {
     console.error("booking-intent", e);
     return fail("Could not start the booking. Try again shortly.", 502);

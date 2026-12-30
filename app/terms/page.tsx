@@ -31,11 +31,12 @@ export default function Terms() {
         <section>
           <h2>4. Listings and prices</h2>
           <p>Until a venue claims its page, its details and prices come from the venue's own public pages. We work to keep them right, but a venue can change its prices or hours without telling us. If something on a page is wrong, tell us and we will fix it.</p>
-          <p>All prices are in Australian dollars and include GST where it applies. The total you see before you pay, including any booking fee, is the total you are charged.</p>
+          <p>All prices are in Australian dollars and include GST where it applies. The total you see before you pay is the total you are charged.</p>
+          <p>Enkort adds a booking fee to each booking: 10% of the venue&apos;s price, with a minimum of A$1.50. The fee is shown before you pay and is included in the total. The venue receives its own price in full.</p>
         </section>
         <section>
           <h2>5. Booking and paying</h2>
-          <p>You pay Enkort in full when you book, and we pass the venue's share on to the venue. Payments are processed by Stripe. We do not see or store your card number.</p>
+          <p>You pay Enkort in full when you book. We pass the venue's price on to the venue and keep the booking fee. Payments are processed by Stripe. We do not see or store your card number.</p>
           <p>A booking is confirmed when you receive our confirmation. It is for the court, date and time shown on it. If you arrive late, your session still ends at the booked time.</p>
         </section>
         <section id="credit">

@@ -40,7 +40,7 @@ export default function Result() {
     <>
       <h1 className="title">{paid ? "Paid." : processing ? "Processing." : "Not paid."}</h1>
       <div className="results" style={{ marginTop: 22, maxWidth: 520 }}>
-        <div className="kv"><span>{outcome.venue}, court, one hour</span><strong>{"A$" + (outcome.amount / 100).toFixed(2)}</strong></div>
+        <div className="kv"><span>{outcome.venue}, court, one hour, with booking fee</span><strong>{"A$" + (outcome.amount / 100).toFixed(2)}</strong></div>
         <div className="kv"><span>When</span><span>{outcome.when}</span></div>
         {outcome.court && <div className="kv"><span>Court</span><span>{outcome.court}</span></div>}
         {outcome.access?.code && <div className="kv"><span>Gate code</span><strong>{outcome.access.code}</strong></div>}

@@ -8,10 +8,13 @@ import { supabase } from "@/lib/supabase";
 import { DAYS_AHEAD, FIRST_START, LAST_START, ZONE, melbourneDate, melbourneMinutes } from "@/lib/when";
 
 const money = (cents: number) => "A$" + (cents / 100).toFixed(2);
-type Quote = { clientSecret: string; venue: string; when: string; amount: number };
+import { bookingFee } from "@/lib/fee";
+
+// amount is the total charged: court is the venue's price, fee is ENKORT's booking fee on top.
+type Quote = { clientSecret: string; venue: string; when: string; amount: number; court: number; fee: number };
 type Day = { value: string; label: string };
-// A free hour at a venue with live availability: start time, price in cents, and how many courts are free then.
-type FreeHour = { time: string; cents: number; courts: number };
+// A free hour at a venue with live availability: start time, the venue's price in cents, ENKORT's booking fee, and how many courts are free then.
+type FreeHour = { time: string; cents: number; fee?: number; courts: number };
 
 const TIMES = Array.from({ length: (LAST_START - FIRST_START) / 30 + 1 }, (_, i) => {
   const m = FIRST_START + i * 30;
@@ -151,7 +154,7 @@ export default function Book({ venueId, price, feed, children }: { venueId: stri
       if (!res.ok) throw new Error(body.error);
       setStripe(loadStripe(key));
       setQuote(body as Quote);
-      track("begin_checkout", { venue: venueId, value: cents !== null ? cents / 100 : undefined });
+      track("begin_checkout", { venue: venueId, value: typeof body.amount === "number" ? body.amount / 100 : undefined });
     } catch (err) {
       setError(err instanceof Error && err.message ? err.message : "Something went wrong. Try again.");
     }
@@ -162,7 +165,9 @@ export default function Book({ venueId, price, feed, children }: { venueId: stri
     return (
       <div className="panel book">
         {!real && <div className="eyebrow brass">Sandbox · test cards only</div>}
-        <div className="kv"><span>{quote.venue}, court, one hour</span><strong>{money(quote.amount)}</strong></div>
+        <div className="kv"><span>{quote.venue}, court, one hour</span><span>{money(quote.court)}</span></div>
+        <div className="kv"><span>Booking fee</span><span>{money(quote.fee)}</span></div>
+        <div className="kv"><span>Total</span><strong>{money(quote.amount)}</strong></div>
         <div className="kv"><span>When</span><span>{quote.when}</span></div>
         <Elements stripe={stripe} options={{ clientSecret: quote.clientSecret, appearance: { theme: "flat", variables: { colorPrimary: "#0F3D2E", colorText: "#0A2C21", colorBackground: "#F4F0E6", borderRadius: "12px" } } }}>
           <Pay quote={quote} onBack={() => setQuote(null)} />
@@ -175,10 +180,13 @@ export default function Book({ venueId, price, feed, children }: { venueId: stri
   const hours = Array.isArray(free) ? free : [];
   // Live venues offer only the hours the venue has free. Other venues offer every time that has not already gone.
   const open = live
-    ? hours.map((h) => ({ value: h.time, label: `${label(h.time)} · ${money(h.cents)} · ${h.courts} ${h.courts === 1 ? "court" : "courts"} free` }))
+    ? hours.map((h) => ({ value: h.time, label: `${label(h.time)} · ${money(h.cents + (h.fee ?? bookingFee(h.cents)))} · ${h.courts} ${h.courts === 1 ? "court" : "courts"} free` }))
     : TIMES.filter((t) => date !== today.date || t.minutes >= today.earliest);
   const chosen = hours.find((h) => h.time === time);
   const cents = live ? chosen?.cents ?? null : price !== null ? Math.round(price * 100) : null;
+  // What the player pays: the venue's price plus the booking fee. Shown in full before they book.
+  const fee = cents !== null ? chosen?.fee ?? bookingFee(cents) : null;
+  const total = cents !== null && fee !== null ? cents + fee : null;
   const none = live && Array.isArray(free) && free.length === 0;
 
   return (
@@ -193,7 +201,8 @@ export default function Book({ venueId, price, feed, children }: { venueId: stri
         <option value="" disabled>{live && free === "loading" ? "Checking the courts…" : none ? "No free hour on this day" : "Pick a time"}</option>
         {open.map((t) => <option key={t.value} value={t.value}>{t.label}</option>)}
       </select>
-      <button className="cta" type="submit" disabled={busy || days.length === 0 || (live === true && !chosen)}>{busy ? "One moment…" : cents !== null ? `Book for ${money(cents)}` : "Book"}</button>
+      <button className="cta" type="submit" disabled={busy || days.length === 0 || (live === true && !chosen)}>{busy ? "One moment…" : total !== null ? `Book for ${money(total)}` : "Book"}</button>
+      {cents !== null && fee !== null && <p className="note">Court {money(cents)} plus a {money(fee)} booking fee. The venue receives its price in full.</p>}
       {none && <p className="formnote">No free hour on this day. Try another day.</p>}
       {live && free === "down" && <p className="formnote">Court times cannot be checked right now. Try again shortly.</p>}
       <p className="note">You are asking for this time. Enkort confirms the court with the venue, and refunds you in full if the venue cannot take it.</p>
