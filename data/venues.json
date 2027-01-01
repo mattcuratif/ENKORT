@@ -11885,8 +11885,8 @@
   "info": "Free to book",
   "extras": [],
   "bookingUrl": null,
-  "lat": 148.45448,
-  "lng": -37.7041,
+  "lat": -37.7041,
+  "lng": 148.45448,
   "also": [],
   "blurb": "One grass court, at Orbost Recreation Reserve.",
   "address": "Orbost Recreation Reserve",
@@ -16373,8 +16373,8 @@
   "info": null,
   "extras": [],
   "bookingUrl": null,
-  "lat": 40.36952,
-  "lng": -74.45401,
+  "lat": -38.14688,
+  "lng": 145.23281,
   "also": [
    "Coaching",
    "Cardio Tennis",
@@ -16383,7 +16383,7 @@
   ],
   "blurb": "Four courts: 2 hard, 2 synthetic grass, at 166 Browns Rd. Lights for night play.",
   "address": "166 Browns Rd",
-  "exact": true,
+  "exact": false,
   "from": false,
   "facilities": [
    "Lights"
@@ -16795,8 +16795,8 @@
   "info": null,
   "extras": [],
   "bookingUrl": null,
-  "lat": 145.39608,
-  "lng": -36.38493,
+  "lat": -36.38493,
+  "lng": 145.39608,
   "also": [
    "Coaching"
   ],

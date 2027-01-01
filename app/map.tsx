@@ -55,23 +55,23 @@ export default function CourtMap({ mapKey, courts, here, onFail }: {
     (async () => {
       try {
         const maps = await loadMaps(mapKey);
-        const [{ Map, InfoWindow }, { Marker }, { LatLngBounds }] = await Promise.all([
+        const [{ Map, InfoWindow }, { Marker }] = await Promise.all([
           maps.importLibrary("maps"), maps.importLibrary("marker"), maps.importLibrary("core"),
         ]);
         if (off || !box.current) return;
         const m = new Map(box.current, {
-          center: { lat: -37.8136, lng: 144.9631 }, zoom: 12, styles: STYLE, backgroundColor: "#0F3D2E",
+          center: { lat: -37.8136, lng: 144.9631 }, zoom: 11, styles: STYLE, backgroundColor: "#0F3D2E",
           disableDefaultUI: true, zoomControl: true, gestureHandling: "greedy", clickableIcons: false,
         });
         map.current = m;
         const card = new InfoWindow();
-        const bounds = new LatLngBounds();
         for (const c of courts) {
+          // A venue without a usable position is left off the map instead of dragging the view away.
+          if (!Number.isFinite(c.lat) || !Number.isFinite(c.lng) || c.lat > -33.9 || c.lat < -39.3 || c.lng < 140.9 || c.lng > 150.1) continue;
           const pin = new Marker({
             map: m, position: { lat: c.lat, lng: c.lng }, title: c.name,
             icon: { path: maps.SymbolPath.CIRCLE, scale: c.price ? 9 : 6, fillColor: "#C9A96A", fillOpacity: 1, strokeColor: "#0A2C21", strokeWeight: 2 },
           });
-          bounds.extend(pin.getPosition());
           pin.addListener("click", () => {
             const el = document.createElement("a");
             el.className = "mapcard";
@@ -85,7 +85,9 @@ export default function CourtMap({ mapKey, courts, here, onFail }: {
             card.open({ map: m, anchor: pin });
           });
         }
-        m.fitBounds(bounds, 40);
+        // Opens on the player's spot when it is known, otherwise on Melbourne. The venues cover all of Victoria,
+        // so fitting every one on screen would open the map too far out to read.
+        if (here) { m.setCenter(here); m.setZoom(13); }
         setReady(true);
       } catch {
         if (!off) onFail();
