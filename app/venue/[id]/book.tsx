@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { loadStripe, type Stripe } from "@stripe/stripe-js";
-import { Elements, PaymentElement, useElements, useStripe } from "@stripe/react-stripe-js";
+import { Elements, ExpressCheckoutElement, PaymentElement, useElements, useStripe } from "@stripe/react-stripe-js";
 import { track } from "@/lib/track";
 import { supabase } from "@/lib/supabase";
 import { DAYS_AHEAD, FIRST_START, LAST_START, ZONE, melbourneDate, melbourneMinutes } from "@/lib/when";
@@ -28,6 +28,20 @@ function Pay({ quote, onBack }: { quote: Quote; onBack: () => void }) {
   const elements = useElements();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  // True once Stripe says Apple Pay or Google Pay can be used on this device.
+  const [wallets, setWallets] = useState(false);
+
+  // Apple Pay and Google Pay: the player approves in the wallet's own sheet, and the payment is confirmed from there.
+  async function payByWallet() {
+    if (!stripe || !elements) return;
+    setBusy(true);
+    setError("");
+    const { error } = await stripe.confirmPayment({ elements, clientSecret: quote.clientSecret, confirmParams: { return_url: `${window.location.origin}/book/done` } });
+    if (error) {
+      setError(error.message || "The payment did not go through.");
+      setBusy(false);
+    }
+  }
 
   async function pay(e: React.FormEvent) {
     e.preventDefault();
@@ -43,7 +57,16 @@ function Pay({ quote, onBack }: { quote: Quote; onBack: () => void }) {
 
   return (
     <form onSubmit={pay}>
-      <div className="stripebox"><PaymentElement /></div>
+      {/* Apple Pay and Google Pay first, as one-tap buttons, shown only where the device has one. Card entry sits below. */}
+      <div style={wallets ? { marginBottom: 14 } : { display: "none" }}>
+        <ExpressCheckoutElement
+          options={{ buttonHeight: 50, buttonType: { applePay: "book", googlePay: "book" }, paymentMethods: { applePay: "always", googlePay: "always", link: "never", paypal: "never", amazonPay: "never", klarna: "never" } }}
+          onReady={(e) => setWallets(Boolean(e.availablePaymentMethods))}
+          onConfirm={payByWallet}
+        />
+      </div>
+      {wallets && <p className="note" style={{ textAlign: "center" }}>or pay by card</p>}
+      <div className="stripebox"><PaymentElement options={{ wallets: { applePay: "never", googlePay: "never" } }} /></div>
       <button className="cta" type="submit" disabled={!stripe || busy}>{busy ? "Paying…" : `Pay ${money(quote.amount)}`}</button>
       <button type="button" className="textlink" disabled={busy} onClick={onBack}>Change the time</button>
       <div role="status">{error && <p className="formnote">{error}</p>}</div>
